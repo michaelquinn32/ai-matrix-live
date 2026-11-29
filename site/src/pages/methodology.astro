@@ -49,11 +49,52 @@ import Base from '../layouts/Base.astro';
       <p>
         Access is calculated as:
       </p>
-      <pre><code>access = log₁₀(usage_count / population)</code></pre>
+      <pre><code>access = log₁₀(usage share / population share)</code></pre>
+      <p>
+        Usage share is the country's share of all sampled conversations. Population
+        share is its share of world population (World Bank, 2023). A score of 0
+        means the world average per person. A score of 1 means ten times the
+        average, and −1 means a tenth of it. The United States scores about 0.7,
+        or five times the world average. India scores about −0.4.
+      </p>
+      <p>
+        The paper writes access as log₁₀(usage count / population). Within one
+        release the two forms differ by a constant, so they rank countries
+        identically and place them in the same quadrants. We use the relative
+        form for two reasons. Releases from April 2026 onward publish shares,
+        not counts. And every release samples a similar number of conversations
+        (about 800,000 in each weekly release), so absolute counts per person
+        cannot rise over time. Any apparent change in them reflects the sample,
+        not adoption.
+      </p>
+      <p>
+        From April 2026 the published shares are rounded to two decimals, which
+        distorts small countries by up to 25%. We compute access from Anthropic's
+        usage index instead, which is published to the same precision but on a
+        larger scale. That index counts working-age people only, so we convert
+        it back to total population and anchor its level on the countries with
+        at least 1% of usage, whose shares are precise.
+      </p>
       <p>
         The log transform compresses the right-skewed distribution of per-capita
-        usage rates, making the scatter plot readable across several orders of
+        usage, making the scatter plot readable across several orders of
         magnitude.
+      </p>
+
+      <h2>Sampling, and the April 2026 break</h2>
+      <p>
+        Through February 2026, each release sampled one week of Claude.ai
+        conversations. From April 2026, Anthropic publishes each calendar month
+        and includes Cowork alongside chat. Monthly samples are larger and
+        smoother, and Cowork adds work-oriented sessions. The charts mark the
+        switch with a dashed line. Compare countries with each other inside a
+        wave. Treat movement across the line with caution.
+      </p>
+      <p>
+        Scores are also relative within each wave. The agency composite rescales
+        every component to the range of that wave, and the set of components
+        changes between waves (see the table below). A country's rank among other
+        countries is comparable over time. Its raw score is not.
       </p>
 
       <h2>Stage assignment</h2>
@@ -68,24 +109,30 @@ import Base from '../layouts/Base.astro';
         <li><strong>Residual:</strong> agency composite score &ge; 0.55 → Stage 2; &ge; 0.42 → Stage 3; otherwise Stage 1</li>
       </ol>
       <p>
-        When use-case data is not available (as in the September 2025 release),
+        When use-case data is not available (as in the August 2025 data),
         all countries are classified using the residual agency-score rules.
       </p>
 
-      <h2 id="variable-availability">Variable availability by release</h2>
+      <h2 id="variable-availability">Variable availability by wave</h2>
+      <p>
+        Waves are labelled by the month the data was collected, which runs a few
+        weeks ahead of the release date.
+      </p>
       <div class="table-wrapper">
         <table>
           <thead>
             <tr>
               <th>Variable</th>
-              <th>Sep 2025</th>
-              <th>Jan 2026</th>
-              <th>Mar 2026</th>
+              <th>Aug 2025</th>
+              <th>Nov 2025</th>
+              <th>Feb 2026</th>
+              <th>Apr–May 2026</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>Collaboration patterns</td>
+              <td class="available">Yes</td>
               <td class="available">Yes</td>
               <td class="available">Yes</td>
               <td class="available">Yes</td>
@@ -95,10 +142,12 @@ import Base from '../layouts/Base.astro';
               <td class="missing">No</td>
               <td class="available">Yes</td>
               <td class="available">Yes</td>
+              <td class="missing">No</td>
             </tr>
             <tr>
               <td>Use case shares</td>
               <td class="missing">No</td>
+              <td class="available">Yes</td>
               <td class="available">Yes</td>
               <td class="available">Yes</td>
             </tr>
@@ -106,13 +155,22 @@ import Base from '../layouts/Base.astro';
               <td>Education level</td>
               <td class="missing">No</td>
               <td class="available">Yes</td>
-              <td class="missing">No</td>
+              <td class="available">Yes</td>
+              <td class="available">Yes</td>
             </tr>
             <tr>
               <td>Agency components used</td>
               <td>2 of 4</td>
               <td>4 of 4</td>
+              <td>4 of 4</td>
               <td>3 of 4</td>
+            </tr>
+            <tr>
+              <td>Sample</td>
+              <td>Claude.ai, one week</td>
+              <td>Claude.ai, one week</td>
+              <td>Claude.ai, one week</td>
+              <td>Claude.ai and Cowork, each month</td>
             </tr>
           </tbody>
         </table>
@@ -122,7 +180,8 @@ import Base from '../layouts/Base.astro';
       <ul>
         <li><strong>Single platform.</strong> The AEI captures Claude only. Countries where ChatGPT or Gemini dominate will look lower-access than they are.</li>
         <li><strong>Selection bias.</strong> Claude skews English-speaking and higher-income. Anglophone access scores are likely inflated.</li>
-        <li><strong>One-week window.</strong> Each release samples a single week, which may not reflect longer-term patterns.</li>
+        <li><strong>Short windows before April 2026.</strong> The weekly releases sample a single week, which may not reflect longer-term patterns.</li>
+        <li><strong>Relative scores.</strong> Access and agency are measured against other countries in the same wave. They show where a country stands, not how much AI use grew.</li>
         <li><strong>Threshold sensitivity.</strong> Stage rules use fixed cutpoints from the paper. Small changes can move individual countries between stages.</li>
         <li><strong>Variable availability.</strong> Earlier releases have fewer agency components, so cross-wave comparisons are less precise.</li>
       </ul>

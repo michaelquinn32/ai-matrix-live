@@ -369,7 +369,7 @@
     "iso3":"ETH",
     "iso2":"ET",
     "region":"Sub-Saharan Africa ",
-    "income_level":"Not classified"
+    "income_level":"Low income"
   },
   {
     "iso3":"FIN",
@@ -399,7 +399,7 @@
     "iso3":"FSM",
     "iso2":"FM",
     "region":"East Asia & Pacific",
-    "income_level":"Lower middle income"
+    "income_level":"Upper middle income"
   },
   {
     "iso3":"GAB",
@@ -585,7 +585,7 @@
     "iso3":"JOR",
     "iso2":"JO",
     "region":"Middle East, North Africa, Afghanistan & Pakistan",
-    "income_level":"Lower middle income"
+    "income_level":"Upper middle income"
   },
   {
     "iso3":"JPN",
@@ -681,7 +681,7 @@
     "iso3":"LKA",
     "iso2":"LK",
     "region":"South Asia",
-    "income_level":"Lower middle income"
+    "income_level":"Upper middle income"
   },
   {
     "iso3":"LSO",
@@ -921,7 +921,7 @@
     "iso3":"PHL",
     "iso2":"PH",
     "region":"East Asia & Pacific",
-    "income_level":"Lower middle income"
+    "income_level":"Upper middle income"
   },
   {
     "iso3":"PLW",
@@ -1137,7 +1137,7 @@
     "iso3":"TGO",
     "iso2":"TG",
     "region":"Sub-Saharan Africa ",
-    "income_level":"Low income"
+    "income_level":"Lower middle income"
   },
   {
     "iso3":"THA",
@@ -1239,7 +1239,7 @@
     "iso3":"VEN",
     "iso2":"VE",
     "region":"Latin America & Caribbean ",
-    "income_level":"Not classified"
+    "income_level":"Lower middle income"
   },
   {
     "iso3":"VGB",
@@ -1257,7 +1257,7 @@
     "iso3":"VNM",
     "iso2":"VN",
     "region":"East Asia & Pacific",
-    "income_level":"Lower middle income"
+    "income_level":"Upper middle income"
   },
   {
     "iso3":"VUT",

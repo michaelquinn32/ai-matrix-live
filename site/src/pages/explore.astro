@@ -44,13 +44,16 @@ import Base from '../layouts/Base.astro';
     <div id="panels-intro" class="panels-intro frost" style="display:none;">
       <h2>How this country uses AI</h2>
       <p>
-        Four views of the same data. <strong>Access and Agency</strong> tracks
-        the two index scores across releases. <strong>Use Case Breakdown</strong>
-        shows what people use AI for: coursework, professional work, or personal
-        tasks. <strong>Collaboration Pattern</strong> measures whether interactions
-        are co-creative (iterating, learning, validating) or purely directive.
-        <strong>Task Success and Usage</strong> shows the task completion rate
-        alongside conversations per million people.
+        Four views of the same data. <strong>Rank among countries</strong> shows
+        the country's percentile on access and agency in each wave. Scores are
+        rescaled within each wave, so rank is the fair comparison over time.
+        <strong>Use Case Breakdown</strong> shows what people use AI for:
+        coursework, professional work, or personal tasks. <strong>Collaboration
+        Pattern</strong> measures whether interactions are co-creative (iterating,
+        learning, validating) or purely directive. <strong>Usage per person</strong>
+        compares the country's use of Claude with the world average. The dashed
+        line marks April 2026, when Anthropic switched from one-week samples of
+        Claude.ai to calendar months that also include Cowork.
       </p>
     </div>
     <div class="panels" id="panels" style="display:none;">
@@ -77,11 +80,33 @@ import Base from '../layouts/Base.astro';
   var waves = await resp.json();
   if (!waves || waves.length === 0) return;
 
-  var RELEASE_LABELS = {
-    '2025_09_15': 'Sep 2025',
-    '2026_01_15': 'Jan 2026',
-    '2026_03_24': 'Mar 2026',
-  };
+  // Waves are labelled by the month the data was collected.
+  function waveLabel(w) { return (w.metadata && w.metadata.label) || w.release; }
+
+  // Index of the first wave collected under a new sampling scheme, or -1.
+  var breakIndex = -1;
+  for (var b = 0; b < waves.length; b++) {
+    if (waves[b].metadata && waves[b].metadata.series_break) { breakIndex = b; break; }
+  }
+
+  function usageLabel(index) {
+    if (index == null) return '?';
+    return (index >= 10 ? index.toFixed(0) : index >= 1 ? index.toFixed(1) : index.toFixed(2)) + '×';
+  }
+
+  // Percentile rank (0-100) of each country's value within one wave. Scores are
+  // rescaled within each wave, so rank is what stays comparable across waves.
+  function percentileRanks(wave, field) {
+    var vals = wave.countries.filter(function(c) { return c[field] != null; })
+      .map(function(c) { return { iso3: c.iso3, v: c[field] }; })
+      .sort(function(a, b) { return a.v - b.v; });
+    var out = {};
+    var n = vals.length;
+    vals.forEach(function(x, i) { out[x.iso3] = n > 1 ? Math.round(100 * i / (n - 1)) : 50; });
+    return out;
+  }
+  var accessRanks = waves.map(function(w) { return percentileRanks(w, 'access_score'); });
+  var agencyRanks = waves.map(function(w) { return percentileRanks(w, 'agency_composite'); });
 
   // Build country list from all waves
   var countryMap = {};
@@ -143,17 +168,16 @@ import Base from '../layouts/Base.astro';
       zvals.push(quadrants.indexOf(q));
       var pop = c.population || 0;
       var popLabel = pop >= 1e9 ? (pop/1e9).toFixed(1)+'B' : pop >= 1e6 ? (pop/1e6).toFixed(1)+'M' : pop >= 1e3 ? (pop/1e3).toFixed(0)+'K' : '';
-      var perCapita = pop > 0 ? (c.usage_count / pop * 1000000).toFixed(0) : '?';
-      texts.push('<b>'+c.country_name+'</b><br>'+q+'<br>'+perCapita+' conversations per 1M<br>Pop: '+popLabel);
+      texts.push('<b>'+c.country_name+'</b><br>'+q+'<br>Usage per person: '+usageLabel(c.usage_index)+' world average<br>Pop: '+popLabel);
     }
     return [{ type:'choropleth', locations:iso3s, z:zvals, zmin:0, zmax:3, text:texts, hoverinfo:'text', colorscale:mapColorscale, marker:{line:{color:'rgba(235,230,220,0.1)',width:0.5}}, showscale:false, hoverlabel:{font:{family:'JetBrains Mono, monospace',size:12,color:'#f0ede6'},bgcolor:'rgba(10,10,14,0.95)',bordercolor:'rgba(235,230,220,0.3)'} }];
   }
 
   var mapFrames = waves.map(function(w) {
-    return { name: RELEASE_LABELS[w.release] || w.release, data: buildMapData(w) };
+    return { name: waveLabel(w), data: buildMapData(w) };
   });
   var mapSliderSteps = waves.map(function(w) {
-    var label = RELEASE_LABELS[w.release] || w.release;
+    var label = waveLabel(w);
     return { method:'animate', label:label, args:[[label],{mode:'immediate',transition:{duration:500},frame:{duration:500,redraw:true}}] };
   });
 
@@ -242,7 +266,7 @@ import Base from '../layouts/Base.astro';
     var releases = [];
     var data = [];
     for (var w = 0; w < waves.length; w++) {
-      var label = RELEASE_LABELS[waves[w].release] || waves[w].release;
+      var label = waveLabel(waves[w]);
       var found = null;
       for (var c = 0; c < waves[w].countries.length; c++) {
         if (waves[w].countries[c].iso3 === iso3) {
@@ -293,7 +317,7 @@ import Base from '../layouts/Base.astro';
     document.getElementById('card-quadrant').innerHTML = '<span class="card-label">Quadrant</span><span class="card-value">' + q + '</span>';
     document.getElementById('card-region').innerHTML = '<span class="card-label">Region</span><span class="card-value">' + (latest.region || '').replace(/,.*/, '') + '</span>';
     document.getElementById('card-population').innerHTML = '<span class="card-label">Population</span><span class="card-value">' + popLabel + '</span>';
-    document.getElementById('card-conversations').innerHTML = '<span class="card-label">Conversations (latest)</span><span class="card-value">' + (latest.usage_count || 0).toLocaleString() + '</span>';
+    document.getElementById('card-conversations').innerHTML = '<span class="card-label">Usage per person</span><span class="card-value">' + usageLabel(latest.usage_index) + ' world average</span>';
 
     // Shared layout settings
     var panelLayout = {
@@ -309,57 +333,62 @@ import Base from '../layouts/Base.astro';
     var panelConfig = { responsive: true, displayModeBar: false };
 
     function val(d, field) { return d ? d[field] : null; }
+
+    // A dashed line where the sampling changed (weekly Claude.ai to monthly
+    // Claude.ai and Cowork). Values on either side are not directly comparable.
+    function withBreak(layout) {
+      if (breakIndex < 1) return layout;
+      return Object.assign({}, layout, {
+        shapes: [{ type: 'line', xref: 'x', yref: 'paper', x0: breakIndex - 0.5, x1: breakIndex - 0.5, y0: 0, y1: 1,
+          line: { color: 'rgba(235,230,220,0.35)', width: 1, dash: 'dash' } }],
+        annotations: [{ xref: 'x', yref: 'paper', x: breakIndex - 0.5, y: 1, yanchor: 'bottom', showarrow: false,
+          text: 'new sampling', font: { family: 'JetBrains Mono, monospace', size: 9, color: 'rgba(235,230,220,0.6)' } }],
+      });
+    }
     function pct(d, field) { var v = val(d, field); return v != null ? +(v * 100).toFixed(1) : null; }
 
-    // Panel 1: Access and Agency scores over time
+    // Panel 1: where the country ranks among all countries, per wave
+    function rank(ranks) { return ranks.map(function(r) { return r[iso3] != null ? r[iso3] : null; }); }
     Plotly.newPlot('panel-access-agency', [
-      { x: releases, y: data.map(function(d) { return val(d, 'access_score'); }), name: 'Access', type: 'scatter', mode: 'lines+markers', line: { color: '#60a5fa', width: 2 }, marker: { size: 8 } },
-      { x: releases, y: data.map(function(d) { return val(d, 'agency_composite'); }), name: 'Agency', type: 'scatter', mode: 'lines+markers', line: { color: '#34d399', width: 2 }, marker: { size: 8 }, yaxis: 'y2' },
-    ], Object.assign({}, panelLayout, {
-      title: { text: 'Access and Agency', font: { size: 13 } },
-      margin: { l: 55, r: 75, t: 40, b: 85 },
-      yaxis: { title: 'Access', tickfont: { family: 'JetBrains Mono, monospace', size: 10 }, gridcolor: 'rgba(235,230,220,0.06)', titlefont: { size: 11, color: '#60a5fa' } },
-      yaxis2: { title: 'Agency', overlaying: 'y', side: 'right', tickfont: { family: 'JetBrains Mono, monospace', size: 10 }, gridcolor: 'rgba(235,230,220,0.03)', titlefont: { size: 11, color: '#34d399' } },
+      { x: releases, y: rank(accessRanks), name: 'Access', type: 'scatter', mode: 'lines+markers', line: { color: '#60a5fa', width: 2 }, marker: { size: 8 } },
+      { x: releases, y: rank(agencyRanks), name: 'Agency', type: 'scatter', mode: 'lines+markers', line: { color: '#34d399', width: 2 }, marker: { size: 8 } },
+    ], withBreak(Object.assign({}, panelLayout, {
+      title: { text: 'Rank among countries', font: { size: 13 } },
+      yaxis: Object.assign({}, panelLayout.yaxis, { title: 'Percentile', range: [0, 100] }),
       legend: { orientation: 'h', y: -0.12, font: { size: 10 } },
-    }), panelConfig);
+    })), panelConfig);
 
     // Panel 2: Use case breakdown (stacked bar)
     Plotly.newPlot('panel-usecase', [
       { x: releases, y: data.map(function(d) { return pct(d, 'usecase_coursework'); }), name: 'Coursework', type: 'bar', marker: { color: '#f87171' } },
       { x: releases, y: data.map(function(d) { return pct(d, 'usecase_work'); }), name: 'Work', type: 'bar', marker: { color: '#fbbf24' } },
       { x: releases, y: data.map(function(d) { return pct(d, 'usecase_personal'); }), name: 'Personal', type: 'bar', marker: { color: '#a78bfa' } },
-    ], Object.assign({}, panelLayout, {
+    ], withBreak(Object.assign({}, panelLayout, {
       title: { text: 'Use Case Breakdown', font: { size: 13 } },
       barmode: 'stack',
       yaxis: Object.assign({}, panelLayout.yaxis, { title: '%', range: [0, 100] }),
       legend: { orientation: 'h', y: -0.12, font: { size: 10 } },
-    }), panelConfig);
+    })), panelConfig);
 
     // Panel 3: Collaboration patterns
     Plotly.newPlot('panel-collaboration', [
       { x: releases, y: data.map(function(d) { return pct(d, 'co_creation'); }), name: 'Co-creation', type: 'scatter', mode: 'lines+markers', line: { color: '#34d399', width: 2 }, marker: { size: 8 } },
       { x: releases, y: data.map(function(d) { return pct(d, 'collab_directive'); }), name: 'Directive', type: 'scatter', mode: 'lines+markers', line: { color: '#f87171', width: 2 }, marker: { size: 8 } },
-    ], Object.assign({}, panelLayout, {
+    ], withBreak(Object.assign({}, panelLayout, {
       title: { text: 'Collaboration Pattern', font: { size: 13 } },
       yaxis: Object.assign({}, panelLayout.yaxis, { title: '%', range: [0, 100] }),
       legend: { orientation: 'h', y: -0.12, font: { size: 10 } },
-    }), panelConfig);
+    })), panelConfig);
 
-    // Panel 4: Task success + conversations per million
-    var perCapita = data.map(function(d) {
-      if (!d || !d.population || d.population <= 0) return null;
-      return +(d.usage_count / d.population * 1000000).toFixed(1);
-    });
+    // Panel 4: usage per person relative to the world average (log scale)
     Plotly.newPlot('panel-success', [
-      { x: releases, y: data.map(function(d) { return pct(d, 'task_success_rate'); }), name: 'Task success %', type: 'scatter', mode: 'lines+markers', line: { color: '#fbbf24', width: 2 }, marker: { size: 8 } },
-      { x: releases, y: perCapita, name: 'Per 1M people', type: 'scatter', mode: 'lines+markers', line: { color: '#60a5fa', width: 2, dash: 'dot' }, marker: { size: 8 }, yaxis: 'y2' },
-    ], Object.assign({}, panelLayout, {
-      title: { text: 'Task Success and Usage', font: { size: 13 } },
-      margin: { l: 55, r: 75, t: 40, b: 85 },
-      yaxis: { title: 'Success %', tickfont: { family: 'JetBrains Mono, monospace', size: 10 }, gridcolor: 'rgba(235,230,220,0.06)', titlefont: { size: 11, color: '#fbbf24' }, range: [0, 100] },
-      yaxis2: { title: 'Per 1M', overlaying: 'y', side: 'right', tickfont: { family: 'JetBrains Mono, monospace', size: 10 }, gridcolor: 'rgba(235,230,220,0.03)', titlefont: { size: 11, color: '#60a5fa' } },
-      legend: { orientation: 'h', y: -0.12, font: { size: 10 } },
-    }), panelConfig);
+      { x: releases, y: data.map(function(d) { return val(d, 'usage_index'); }), name: 'Usage per person', type: 'scatter', mode: 'lines+markers', line: { color: '#60a5fa', width: 2 }, marker: { size: 8 },
+        hovertemplate: '%{y:.2f}× world average<extra></extra>' },
+    ], withBreak(Object.assign({}, panelLayout, {
+      title: { text: 'Usage per person', font: { size: 13 } },
+      yaxis: Object.assign({}, panelLayout.yaxis, { title: '× world average', type: 'log' }),
+      showlegend: false,
+    })), panelConfig);
   }
 })();
 </script>
