@@ -30,6 +30,7 @@ const currentPath = Astro.url.pathname;
           <li><a href="/" class:list={[{ active: currentPath === '/' }]}>Home</a></li>
           <li><a href="/explore" class:list={[{ active: currentPath === '/explore' || currentPath === '/explore/' }]}>Explore</a></li>
           <li><a href="/updates" class:list={[{ active: currentPath === '/updates' || currentPath === '/updates/' }]}>Updates</a></li>
+          <li><a href="/compare" class:list={[{ active: currentPath === '/compare' || currentPath === '/compare/' }]}>Compare</a></li>
           <li><a href="/framework" class:list={[{ active: currentPath === '/framework' || currentPath === '/framework/' }]}>Framework</a></li>
           <li><a href="/methodology" class:list={[{ active: currentPath === '/methodology' || currentPath === '/methodology/' }]}>Methodology</a></li>
         </ul>
@@ -165,7 +166,7 @@ const currentPath = Astro.url.pathname;
         }
       }
 
-      /* Phones: logo on its own row, links share a second row as 44 px tap targets. */
+      /* Phones: logo on its own row, links below as 44 px tap targets. */
       @media (max-width: 600px) {
         .nav__inner {
           flex-wrap: wrap;
@@ -173,24 +174,17 @@ const currentPath = Astro.url.pathname;
           padding-top: 8px;
         }
 
+        /* Six links do not fit one row at 390 px: two rows of three. */
         .nav__links {
           width: 100%;
           gap: 0;
-          justify-content: space-between;
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
         }
 
         .nav__links li {
-          flex: 1 1 auto;
           display: flex;
           justify-content: center;
-        }
-
-        .nav__links li:first-child {
-          justify-content: flex-start;
-        }
-
-        .nav__links li:last-child {
-          justify-content: flex-end;
         }
 
         .nav__links a {
