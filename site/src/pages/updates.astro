@@ -1,0 +1,451 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Notes for each Anthropic Economic Index release, newest first. Every number
+// quoted here comes from site/public/data/waves.json. Releases the pipeline
+// ingests later appear automatically with computed figures and no notes.
+const notes = [
+  {
+    release: 'release_2026_06_26',
+    title: 'June 2026 release',
+    period: 'April and May 2026 data',
+    body: [
+      'Anthropic changed the format. Each wave now covers a full calendar month and includes Cowork as well as chat. The release also drops task success, so agency rests on three inputs instead of four. Botswana, Congo, Namibia, and Trinidad and Tobago join the map.',
+      'Mongolia is the standout. Its usage per person rose from 0.56 times the world average in February to 1.64 times in May, the largest access gain of any country. Its agency ranks last in both April and May. 43% of its conversations are one-shot directives, the second-highest share after Zimbabwe, and a third of its use is coursework. Uzbekistan, second from the bottom on agency, shows the same shape. The pattern holds across three waves, so it reads as a young, fast-growing user base rather than noise.',
+      'Several large countries changed quadrant across the sampling switch. Argentina, Colombia, and Peru moved into Full Empowerment. Indonesia, Algeria, and Morocco moved into Elite Empowerment. Brazil and Saudi Arabia moved into Passive Dependency. Some of this movement comes from the new sample rather than new behaviour, so treat these moves with care until a second release on the monthly format confirms them.',
+    ],
+  },
+  {
+    release: 'release_2026_03_24',
+    title: 'March 2026 release',
+    period: 'February 2026 data',
+    body: [
+      'The diagonal tightened. 97 of 115 countries sat in Full Empowerment or Full Dependency, the most of any weekly release. Haiti and Mongolia appear for the first time.',
+      'Ecuador and Peru each lost more than a quarter of the access ranking. Mexico fell from Elite Empowerment to Full Dependency, and Ukraine rose into Full Empowerment.',
+      'The biggest agency swings came from countries with few conversations. El Salvador climbed 64 percentile points in November and fell 50 in February. Among countries with less than 0.05% of all conversations, the agency rank moved 18 points on average. Among larger countries it moved 10.',
+    ],
+  },
+  {
+    release: 'release_2026_01_15',
+    title: 'January 2026 release',
+    period: 'November 2025 data',
+    body: [
+      'This release added task success, use-case shares, and education level. Agency went from two inputs to four, so part of the change from August reflects a better measure, not changed behaviour.',
+      'Argentina and Mexico moved into Elite Empowerment. Colombia and Peru moved into Passive Dependency. Brazil and Thailand fell into Full Dependency. Togo and Trinidad and Tobago join; Montenegro drops below the reporting threshold.',
+    ],
+  },
+  {
+    release: 'release_2025_09_15',
+    title: 'September 2025 release',
+    period: 'August 2025 data',
+    body: [
+      'The first release with country-level data covers 114 countries. Agency rests on two inputs: how often people co-create with Claude, and how rarely they issue one-shot directives.',
+      'The range is wide. Israel used Claude 9.3 times as much per person as the world average. Tanzania and Angola used it at one-twentieth of the average. Already, 92 of 114 countries sat on the diagonal.',
+    ],
+  },
+];
+---
+
+<Base title="Updates" description="What each Anthropic Economic Index release showed: quadrant changes, the biggest movers, and how to read movement in the charts.">
+  <section class="container page-content">
+    <div class="prose frost">
+      <h1>Updates</h1>
+      <p class="lede">
+        What changed with each data release. Each entry compares a release with
+        the one before it.
+      </p>
+
+      <h2>Reading the movements</h2>
+      <p>
+        Every score on this site is relative to the other countries in the same
+        wave. That makes rank the honest measure of movement. Distance on the
+        chart is a weaker one, for three reasons.
+      </p>
+      <ul>
+        <li>
+          <strong>One extreme moves everyone.</strong> Each agency input is
+          rescaled so the lowest country scores 0 and the highest scores 1. From
+          April to May 2026, Norway set a new high for co-creation and Uzbekistan
+          a new low for education. Every other country's agency score shrank
+          toward the middle, even though their own inputs spread out.
+        </li>
+        <li>
+          <strong>The inputs change.</strong> Agency used two inputs in August
+          2025, four from November, and three from April 2026. Averaging more
+          inputs narrows the spread.
+        </li>
+        <li>
+          <strong>Small samples are noisy.</strong> Countries with few
+          conversations swing further between waves. The movers charts below
+          draw them as hollow markers.
+        </li>
+      </ul>
+      <div class="chart-pair">
+        <figure>
+          <div id="chart-spread" class="mini-chart"></div>
+          <figcaption>
+            April to May 2026, the <span id="common-count">112</span> countries in both
+            waves. Raw inputs spread out; the plotted agency score narrowed.
+          </figcaption>
+        </figure>
+        <figure>
+          <div id="chart-corr" class="mini-chart"></div>
+          <figcaption>
+            Rank correlation between access and agency in each wave. The link
+            between the two has stayed steady.
+          </figcaption>
+        </figure>
+      </div>
+      <p>
+        So the chart on the home page looking steeper after April 2026 says more
+        about scaling than about countries. The home page now plots each wave on
+        its own scale: the median at the centre and a fixed width for the middle
+        half of countries. A dot that moves there moved against its peers.
+      </p>
+    </div>
+
+    <div class="updates">
+      {notes.map((n) => (
+        <article class="update frost" data-release={n.release}>
+          <header>
+            <h2>{n.title}</h2>
+            <p class="update__period">{n.period}</p>
+          </header>
+          <div class="update__stats" data-stats></div>
+          {n.body.map((para) => <p>{para}</p>)}
+          <div class="update__movers" data-movers></div>
+        </article>
+      ))}
+      <template id="auto-entry">
+        <article class="update frost">
+          <header>
+            <h2 data-title></h2>
+            <p class="update__period" data-period></p>
+          </header>
+          <div class="update__stats" data-stats></div>
+          <p class="update__auto">
+            No notes for this release yet. The figures below come straight from the data.
+          </p>
+          <div class="update__movers" data-movers></div>
+        </article>
+      </template>
+    </div>
+  </section>
+</Base>
+
+<script is:inline src="https://cdn.plot.ly/plotly-2.35.3.min.js"></script>
+<script is:inline>
+(async function () {
+  var waves;
+  try {
+    waves = await (await fetch('/data/waves.json')).json();
+  } catch (err) {
+    console.error('Could not load waves.json', err);
+    return;
+  }
+  if (!waves || !waves.length) return;
+
+  var SMALL_SHARE = 0.0005; // under 0.05% of all conversations
+  var ACCESS = '#60a5fa', AGENCY = '#34d399', PREV = 'rgba(235,230,220,0.45)';
+  var isPhone = window.matchMedia('(max-width: 600px)').matches;
+  var FONT = { color: 'rgba(240,237,230,0.95)', family: 'Instrument Sans, system-ui, sans-serif', size: 11 };
+  var MONO = { family: 'JetBrains Mono, monospace', size: 10 };
+  var HOVER = { font: { family: 'JetBrains Mono, monospace', size: 11, color: '#f0ede6' }, bgcolor: 'rgba(10,10,14,0.95)', bordercolor: 'rgba(235,230,220,0.3)' };
+  var CONFIG = { responsive: true, displayModeBar: false };
+
+  function label(w) { return (w.metadata && w.metadata.label) || w.release; }
+  function valid(w) {
+    return w.countries.filter(function (c) { return c.access_score != null && c.agency_composite != null; });
+  }
+  function median(v) { var s = v.slice().sort(function (a, b) { return a - b; }); return s[Math.floor(s.length / 2)]; }
+  function sd(v) {
+    var m = v.reduce(function (a, b) { return a + b; }, 0) / v.length;
+    return Math.sqrt(v.reduce(function (a, b) { return a + (b - m) * (b - m); }, 0) / v.length);
+  }
+  function ranks(rows, field) {
+    var s = rows.slice().sort(function (a, b) { return a[field] - b[field]; });
+    var out = {};
+    s.forEach(function (c, i) { out[c.iso3] = s.length > 1 ? Math.round(100 * i / (s.length - 1)) : 50; });
+    return out;
+  }
+  function quadrants(rows) {
+    var mx = median(rows.map(function (c) { return c.access_score; }));
+    var my = median(rows.map(function (c) { return c.agency_composite; }));
+    var out = {};
+    rows.forEach(function (c) {
+      var hiA = c.access_score >= mx, hiG = c.agency_composite >= my;
+      out[c.iso3] = hiA && hiG ? 'Full Empowerment' : !hiA && hiG ? 'Elite Empowerment' : hiA ? 'Passive Dependency' : 'Full Dependency';
+    });
+    return out;
+  }
+  var SHORT = {
+    'Korea, Republic of': 'South Korea', 'Tanzania, United Republic of': 'Tanzania', 'Viet Nam': 'Vietnam',
+    'Moldova, Republic of': 'Moldova', 'Bolivia, Plurinational State of': 'Bolivia', 'Russian Federation': 'Russia',
+    "Lao People's Democratic Republic": 'Laos', 'Bosnia and Herzegovina': 'Bosnia', 'Iran, Islamic Republic of': 'Iran',
+    'Taiwan, Province of China': 'Taiwan', 'Venezuela, Bolivarian Republic of': 'Venezuela',
+  };
+  function name(c) { return SHORT[c.country_name] || c.country_name; }
+
+  // ---------------------------------------------------------------------
+  // Explainer charts
+  // ---------------------------------------------------------------------
+  var byLabel = {};
+  waves.forEach(function (w) { byLabel[label(w)] = w; });
+  var apr = byLabel['Apr 2026'], may = byLabel['May 2026'];
+  if (apr && may) {
+    var aRows = {}; valid(apr).forEach(function (c) { aRows[c.iso3] = c; });
+    var common = valid(may).filter(function (c) { return aRows[c.iso3]; });
+    document.getElementById('common-count').textContent = common.length;
+    var fields = [
+      ['Co-creation (raw)', 'co_creation'],
+      ['Directive share (raw)', 'collab_directive'],
+      ['Education years (raw)', 'education_years_mean'],
+      ['Plotted agency score', 'agency_composite'],
+    ];
+    var idx = fields.map(function (f) {
+      var before = sd(common.map(function (c) { return aRows[c.iso3][f[1]]; }));
+      var after = sd(common.map(function (c) { return c[f[1]]; }));
+      return Math.round(100 * after / before);
+    });
+    Plotly.newPlot('chart-spread', [{
+      type: 'bar', orientation: 'h',
+      y: fields.map(function (f) { return f[0]; }), x: idx,
+      marker: { color: fields.map(function (f, i) { return i === 3 ? AGENCY : PREV; }) },
+      text: idx.map(function (v) { return String(v); }), textposition: 'outside', cliponaxis: false,
+      textfont: { family: MONO.family, size: 11, color: FONT.color },
+      hovertemplate: '%{y}: %{x} (April = 100)<extra></extra>',
+    }], {
+      title: { text: 'Spread in May (April = 100)', font: { size: 13 } },
+      plot_bgcolor: 'rgba(0,0,0,0)', paper_bgcolor: 'rgba(0,0,0,0)', font: FONT, hoverlabel: HOVER,
+      margin: { l: isPhone ? 140 : 150, r: 36, t: 40, b: 30 }, height: 240, bargap: 0.35,
+      xaxis: { range: [0, 130], tickfont: MONO, gridcolor: 'rgba(235,230,220,0.06)', zeroline: false },
+      yaxis: { autorange: 'reversed', tickfont: { size: 11 } },
+      shapes: [{ type: 'line', x0: 100, x1: 100, yref: 'paper', y0: 0, y1: 1, line: { color: 'rgba(235,230,220,0.35)', width: 1, dash: 'dot' } }],
+    }, CONFIG);
+  }
+
+  function spearman(rows) {
+    var ra = ranks(rows, 'access_score'), rg = ranks(rows, 'agency_composite');
+    var x = rows.map(function (c) { return ra[c.iso3]; }), y = rows.map(function (c) { return rg[c.iso3]; });
+    var mx = x.reduce(function (a, b) { return a + b; }, 0) / x.length, my = y.reduce(function (a, b) { return a + b; }, 0) / y.length;
+    var cov = 0; for (var i = 0; i < x.length; i++) cov += (x[i] - mx) * (y[i] - my);
+    return cov / x.length / sd(x) / sd(y);
+  }
+  var corr = waves.map(function (w) { return +spearman(valid(w)).toFixed(2); });
+  Plotly.newPlot('chart-corr', [{
+    type: 'scatter', mode: 'lines+markers', x: waves.map(label), y: corr,
+    line: { color: ACCESS, width: 2 }, marker: { size: 8 },
+    hovertemplate: '%{x}: %{y:.2f}<extra></extra>',
+  }], {
+    title: { text: 'Access–agency rank correlation', font: { size: 13 } },
+    plot_bgcolor: 'rgba(0,0,0,0)', paper_bgcolor: 'rgba(0,0,0,0)', font: FONT, hoverlabel: HOVER,
+    margin: { l: 40, r: 16, t: 40, b: 30 }, height: 240,
+    xaxis: { tickfont: MONO, gridcolor: 'rgba(0,0,0,0)' },
+    yaxis: { range: [0, 1], tickfont: MONO, gridcolor: 'rgba(235,230,220,0.06)', zeroline: false },
+  }, CONFIG);
+
+  // ---------------------------------------------------------------------
+  // One entry per source release, compared with the previous release
+  // ---------------------------------------------------------------------
+  var releases = [];
+  waves.forEach(function (w) {
+    var id = (w.metadata && w.metadata.source_release) || w.release;
+    var last = releases[releases.length - 1];
+    if (last && last.id === id) last.waves.push(w);
+    else releases.push({ id: id, waves: [w] });
+  });
+
+  var container = document.querySelector('.updates');
+  var template = document.getElementById('auto-entry');
+
+  releases.forEach(function (rel, i) {
+    var article = container.querySelector('[data-release="' + rel.id + '"]');
+    if (!article) {
+      // A release the pipeline ingested after these notes were written.
+      article = template.content.firstElementChild.cloneNode(true);
+      article.setAttribute('data-release', rel.id);
+      var m = rel.id.match(/(\d{4})_(\d{2})_(\d{2})/);
+      var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      article.querySelector('[data-title]').textContent = m ? months[+m[2] - 1] + ' ' + m[1] + ' release' : rel.id;
+      article.querySelector('[data-period]').textContent = rel.waves.map(label).join(' and ') + ' data';
+      container.insertBefore(article, container.firstChild);
+    }
+
+    var cur = rel.waves[rel.waves.length - 1];
+    var rows = valid(cur);
+    var q = quadrants(rows);
+    var onDiag = rows.filter(function (c) { return q[c.iso3] === 'Full Empowerment' || q[c.iso3] === 'Full Dependency'; }).length;
+    var stats = [
+      ['Countries', rows.length],
+      ['On the diagonal', onDiag + ' of ' + rows.length],
+      ['Agency inputs', (cur.metadata.agency_component_count || '?') + ' of 4'],
+    ];
+
+    var prev = i > 0 ? releases[i - 1].waves[releases[i - 1].waves.length - 1] : null;
+    if (prev) {
+      var pRows = valid(prev), pq = quadrants(pRows);
+      var switched = rows.filter(function (c) { return pq[c.iso3] && pq[c.iso3] !== q[c.iso3]; }).length;
+      var added = rows.filter(function (c) { return !pq[c.iso3]; }).length;
+      stats.splice(1, 0, ['Changed quadrant', switched], ['New countries', added]);
+    }
+    article.querySelector('[data-stats]').innerHTML = stats.map(function (s) {
+      return '<div class="stat"><span class="stat__label">' + s[0] + '</span><span class="stat__value">' + s[1] + '</span></div>';
+    }).join('');
+
+    var moversEl = article.querySelector('[data-movers]');
+    if (!prev) { moversEl.remove(); return; }
+    var heading = document.createElement('p');
+    heading.className = 'movers__heading';
+    heading.textContent = 'Biggest rank changes, ' + label(prev) + ' to ' + label(cur) + ' (percentile among countries)';
+    moversEl.appendChild(heading);
+    var grid = document.createElement('div');
+    grid.className = 'chart-pair';
+    moversEl.appendChild(grid);
+    [['access_score', 'Access', ACCESS], ['agency_composite', 'Agency', AGENCY]].forEach(function (spec) {
+      var div = document.createElement('div');
+      div.className = 'mini-chart';
+      grid.appendChild(div);
+      drawMovers(div, prev, cur, spec[0], spec[1], spec[2]);
+    });
+  });
+
+  function drawMovers(div, prev, cur, field, title, color) {
+    var before = ranks(valid(prev), field), after = ranks(valid(cur), field);
+    var rows = valid(cur).filter(function (c) { return before[c.iso3] != null; });
+    rows.sort(function (a, b) {
+      return Math.abs(after[b.iso3] - before[b.iso3]) - Math.abs(after[a.iso3] - before[a.iso3]);
+    });
+    var top = rows.slice(0, 8);
+    var names = top.map(function (c) { return name(c) + (c.usage_share < SMALL_SHARE ? ' °' : ''); });
+    var lx = [], ly = [];
+    top.forEach(function (c, k) { lx.push(before[c.iso3], after[c.iso3], null); ly.push(names[k], names[k], null); });
+    var small = top.map(function (c) { return c.usage_share < SMALL_SHARE; });
+    Plotly.newPlot(div, [
+      { type: 'scatter', mode: 'lines', x: lx, y: ly, line: { color: 'rgba(235,230,220,0.25)', width: 2 }, hoverinfo: 'skip', showlegend: false },
+      { type: 'scatter', mode: 'markers', name: label(prev), x: top.map(function (c) { return before[c.iso3]; }), y: names,
+        marker: { size: 9, color: PREV }, hovertemplate: '%{y}: %{x}th percentile in ' + label(prev) + '<extra></extra>' },
+      { type: 'scatter', mode: 'markers', name: label(cur), x: top.map(function (c) { return after[c.iso3]; }), y: names,
+        marker: { size: 10, color: small.map(function (s) { return s ? 'rgba(0,0,0,0)' : color; }), line: { color: color, width: 2 } },
+        hovertemplate: '%{y}: %{x}th percentile in ' + label(cur) + '<extra></extra>' },
+    ], {
+      title: { text: title, font: { size: 13 } },
+      plot_bgcolor: 'rgba(0,0,0,0)', paper_bgcolor: 'rgba(0,0,0,0)', font: FONT, hoverlabel: HOVER,
+      margin: { l: 110, r: 16, t: 40, b: 56 }, height: 320,
+      xaxis: { range: [-4, 104], tickvals: [0, 25, 50, 75, 100], tickfont: MONO, gridcolor: 'rgba(235,230,220,0.06)', zeroline: false },
+      yaxis: { autorange: 'reversed', tickfont: { size: 11 } },
+      legend: { orientation: 'h', y: -0.14, font: { size: 10 } },
+    }, CONFIG);
+  }
+})();
+</script>
+
+<style>
+  .page-content {
+    padding-block: var(--space-lg);
+  }
+
+  .prose {
+    max-width: var(--max-width-prose);
+    margin: 0 auto var(--space-xl);
+  }
+
+  .lede {
+    font-size: var(--text-h3);
+    color: var(--text-secondary);
+  }
+
+  .updates {
+    max-width: var(--max-width-prose);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+  }
+
+  .update header h2 {
+    margin-bottom: 0;
+  }
+
+  .update__period {
+    font-family: var(--font-mono);
+    font-size: var(--text-mono);
+    color: var(--text-muted);
+    margin-top: var(--space-xs);
+  }
+
+  .update__auto {
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  .update__stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: var(--space-sm);
+    margin: var(--space-md) 0;
+  }
+
+  .update__stats :global(.stat) {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: var(--space-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .update__stats :global(.stat__label) {
+    font-size: var(--text-small);
+    color: var(--text-muted);
+  }
+
+  .update__stats :global(.stat__value) {
+    font-family: var(--font-mono);
+    font-size: var(--text-body);
+  }
+
+  .update__movers :global(.movers__heading) {
+    font-size: var(--text-small);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-xs);
+  }
+
+  .chart-pair,
+  .update__movers :global(.chart-pair) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+  }
+
+  .chart-pair figure {
+    margin: 0;
+  }
+
+  figcaption,
+  .update__movers::after {
+    font-size: var(--text-small);
+    color: var(--text-muted);
+  }
+
+  .update__movers::after {
+    content: '° fewer than 0.05% of all conversations, drawn hollow: expect noise.';
+    display: block;
+    margin-top: var(--space-xs);
+  }
+
+  .mini-chart,
+  .update__movers :global(.mini-chart) {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    min-width: 0;
+  }
+
+  @media (max-width: 700px) {
+    .chart-pair,
+    .update__movers :global(.chart-pair) {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
