@@ -173,144 +173,178 @@ const currentPath = Astro.url.pathname;
 
     <script is:inline>
     (function() {
+      // Background dot globe. A gentle cap at the top of the page; it shrinks and
+      // rises with scroll until the whole disc shows. Inside the reading column the
+      // dots recede so text stays legible; .frost blocks blur what remains (global.css).
       var canvas = document.getElementById('globe-bg');
-      if (!canvas) return;
+      if (!canvas || !canvas.getContext) return;
       var ctx = canvas.getContext('2d');
-      var dpr = window.devicePixelRatio || 1;
-      var landRings = null;
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-      // Load land outlines
-      fetch('/land.json').then(function(r) { return r.json(); }).then(function(data) {
-        landRings = data;
+      var GREY = [150, 148, 142];
+      // Stage colours blended toward grey: the globe hints at the data without competing with the charts.
+      var STAGE_RGB = { 1: [248, 113, 113], 2: [251, 191, 36], 3: [96, 165, 250], 4: [52, 211, 153] };
+      var DOT_ALPHA = 0.34, NO_DATA_ALPHA = 0.13, DOT_SIZE = 4;
+      var COLUMN_FADE = 0.7, COLUMN_FEATHER = 140;
+      var ROTATION_DEG_PER_MS = 0.00025;
+
+      var dots = null, sprites = null;
+      var W = 0, H = 0, dpr = 1;
+      var rotation = 0, lastTime = 0, lastDraw = 0, lastScroll = -1;
+      var column = null;
+
+      function mix(rgb) {
+        return rgb.map(function(v, i) { return Math.round(v * 0.55 + GREY[i] * 0.45); });
+      }
+
+      function makeSprite(rgb) {
+        var s = document.createElement('canvas');
+        s.width = s.height = 16;
+        var g = s.getContext('2d');
+        var grad = g.createRadialGradient(8, 8, 0, 8, 8, 8);
+        grad.addColorStop(0, 'rgba(' + rgb + ',1)');
+        grad.addColorStop(0.45, 'rgba(' + rgb + ',0.85)');
+        grad.addColorStop(1, 'rgba(' + rgb + ',0)');
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 16, 16);
+        return s;
+      }
+
+      // Colour by the access/agency quadrant (median split), the same rule the
+      // scatter and the Explore map use, so a country's colour matches the charts.
+      // Keys follow the stage numbering: 1 Full Dependency, 2 Elite Empowerment,
+      // 3 Passive Dependency, 4 Full Empowerment.
+      function quadrantsByIso(countries) {
+        var out = {};
+        if (!countries || !countries.countries) return out;
+        var rows = countries.countries.filter(function(c) {
+          return c.access_score != null && c.agency_composite != null;
+        });
+        if (!rows.length) return out;
+        function median(key) {
+          var v = rows.map(function(c) { return c[key]; }).sort(function(a, b) { return a - b; });
+          return v[Math.floor(v.length / 2)];
+        }
+        var medX = median('access_score'), medY = median('agency_composite');
+        rows.forEach(function(c) {
+          var highAccess = c.access_score >= medX, highAgency = c.agency_composite >= medY;
+          out[c.iso3] = highAgency ? (highAccess ? 4 : 2) : (highAccess ? 3 : 1);
+        });
+        return out;
+      }
+
+      Promise.all([
+        fetch('/globe-dots.json').then(function(r) { return r.json(); }),
+        fetch('/data/countries.json').then(function(r) { return r.json(); }).catch(function() { return null; })
+      ]).then(function(res) {
+        var geo = res[0], countries = res[1];
+        var stageByIso = quadrantsByIso(countries);
+        sprites = [makeSprite(GREY)];
+        for (var st = 1; st <= 4; st++) sprites.push(makeSprite(mix(STAGE_RGB[st])));
+        dots = geo.dots.map(function(d) {
+          var stage = stageByIso[geo.iso3[d[2]]] || 0;
+          var lam = d[0] * Math.PI / 180, phi = d[1] * Math.PI / 180;
+          return [lam, Math.cos(phi), Math.sin(phi), stage];
+        });
         draw();
+      }).catch(function(err) {
+        console.warn('Globe background unavailable:', err);
       });
+
+      function measureColumn() {
+        var el = document.querySelector('.frost');
+        if (el) {
+          var rect = el.getBoundingClientRect();
+          column = { left: rect.left, right: rect.right };
+        } else {
+          column = { left: W / 2 - 400, right: W / 2 + 400 };
+        }
+      }
 
       function resize() {
-        canvas.width = window.innerWidth * dpr;
-        canvas.height = window.innerHeight * dpr;
-        canvas.style.width = window.innerWidth + 'px';
-        canvas.style.height = window.innerHeight + 'px';
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        dpr = window.devicePixelRatio || 1;
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+        measureColumn();
         draw();
       }
 
-      var rotOffset = 0;
+      function scrollProgress() {
+        if (reduceMotion.matches) return 0;
+        var s = window.scrollY / (H * 0.9);
+        s = Math.max(0, Math.min(1, s));
+        return s * s * (3 - 2 * s);
+      }
+
+      function headlineLine() {
+        var h1 = document.querySelector('main h1');
+        if (h1) return h1.getBoundingClientRect().bottom;
+        return H * 0.32 - window.scrollY;
+      }
 
       function draw() {
-        var w = window.innerWidth;
-        var h = window.innerHeight;
-        ctx.clearRect(0, 0, w, h);
-
-        // Globe sits in bottom third, center cut off by viewport bottom
-        var r = Math.max(w, h) * 0.6;
-        var cx = w * 0.5;
-        var cy = h + r * 0.35;
-
-        // Slow rotation: longitude drifts over time
-        var rotLon = (-10 + rotOffset) * Math.PI / 180;
-        var rotLat = 20 * Math.PI / 180;
-
-        // Clip to globe circle
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(cx, cy, r, 0, Math.PI * 2);
-        ctx.clip();
-
-        // Graticule: longitude lines every 10 degrees
-        ctx.strokeStyle = 'rgba(235, 230, 220, 0.045)';
-        ctx.lineWidth = 0.5;
-        for (var lon = -180; lon < 180; lon += 10) {
-          ctx.beginPath();
-          var first = true;
-          for (var lat = -90; lat <= 90; lat += 2) {
-            var p = project(lat, lon, rotLat, rotLon, cx, cy, r);
-            if (p) {
-              if (first) { ctx.moveTo(p[0], p[1]); first = false; }
-              else ctx.lineTo(p[0], p[1]);
-            } else { first = true; }
-          }
-          ctx.stroke();
-        }
-
-        // Graticule: latitude lines every 10 degrees
-        for (var lat2 = -80; lat2 <= 80; lat2 += 10) {
-          ctx.beginPath();
-          var first2 = true;
-          for (var lon2 = -180; lon2 <= 180; lon2 += 2) {
-            var p2 = project(lat2, lon2, rotLat, rotLon, cx, cy, r);
-            if (p2) {
-              if (first2) { ctx.moveTo(p2[0], p2[1]); first2 = false; }
-              else ctx.lineTo(p2[0], p2[1]);
-            } else { first2 = true; }
-          }
-          ctx.stroke();
-        }
-
-        // Land outlines
-        if (landRings) {
-          ctx.strokeStyle = 'rgba(235, 230, 220, 0.07)';
-          ctx.lineWidth = 0.5;
-          for (var i = 0; i < landRings.length; i++) {
-            var ring = landRings[i];
-            ctx.beginPath();
-            var firstPt = true;
-            for (var j = 0; j < ring.length; j++) {
-              var pt = project(ring[j][1], ring[j][0], rotLat, rotLon, cx, cy, r);
-              if (pt) {
-                if (firstPt) { ctx.moveTo(pt[0], pt[1]); firstPt = false; }
-                else ctx.lineTo(pt[0], pt[1]);
-              } else { firstPt = true; }
-            }
-            ctx.stroke();
-          }
-        }
-
-        // Globe outline (subtle)
-        ctx.beginPath();
-        ctx.arc(cx, cy, r, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(235, 230, 220, 0.06)';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-
-        // Horizon glow: faint radial gradient at the top edge of the globe
-        var glow = ctx.createRadialGradient(cx, cy - r * 0.3, r * 0.4, cx, cy, r);
-        glow.addColorStop(0, 'rgba(14, 165, 201, 0.03)');
-        glow.addColorStop(0.5, 'rgba(14, 165, 201, 0.01)');
-        glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        ctx.fillStyle = glow;
-        ctx.fill();
-
-        ctx.restore();
-      }
-
-      // Animation loop: slow rotation
-      function animate() {
-        rotOffset += 0.008;  // very slow drift
-        draw();
-        requestAnimationFrame(animate);
-      }
-
-      // Orthographic projection
-      function project(lat, lon, rotLat, rotLon, cx, cy, radius) {
-        var lam = lon * Math.PI / 180 + rotLon;
-        var phi = lat * Math.PI / 180;
-        var cosPhi = Math.cos(phi);
-        var x = cosPhi * Math.sin(lam);
-        var y = Math.sin(phi) * Math.cos(rotLat) - cosPhi * Math.cos(lam) * Math.sin(rotLat);
-        var z = Math.sin(phi) * Math.sin(rotLat) + cosPhi * Math.cos(lam) * Math.cos(rotLat);
-        if (z < 0) return null;
-        return [cx + x * radius, cy - y * radius];
-      }
-
-      window.addEventListener('resize', function() {
-        canvas.width = window.innerWidth * dpr;
-        canvas.height = window.innerHeight * dpr;
-        canvas.style.width = window.innerWidth + 'px';
-        canvas.style.height = window.innerHeight + 'px';
+        if (!dots || !W) return;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      });
+        ctx.clearRect(0, 0, W, H);
+
+        var s = scrollProgress();
+        var unit = Math.max(W, H * 1.5) / 1280;
+        var r = s < 1 ? (1000 * unit) * (1 - s) + (0.69 * H) * s : 0.69 * H;
+        var cx = W / 2;
+        var cy = (H + 560 * unit) * (1 - s) + (0.555 * H) * s;
+        var head = headlineLine();
+        var rotLon = (-15 + rotation) * Math.PI / 180;
+        var tilt = (38 - 16 * s) * Math.PI / 180;
+        var sinT = Math.sin(tilt), cosT = Math.cos(tilt);
+        var colStrength = COLUMN_FADE * s;
+        var colL = column.left, colR = column.right;
+        var half = DOT_SIZE / 2;
+
+        for (var i = 0; i < dots.length; i++) {
+          var d = dots[i];
+          var lam = d[0] + rotLon, cosPhi = d[1], sinPhi = d[2];
+          var cosLam = Math.cos(lam);
+          var z = sinPhi * sinT + cosPhi * cosLam * cosT;
+          if (z < 0.05) continue;
+          var x = cx + cosPhi * Math.sin(lam) * r;
+          var y = cy - (sinPhi * cosT - cosPhi * cosLam * sinT) * r;
+          if (y > H + half || y < -half || x < -half || x > W + half) continue;
+
+          var edge = Math.min(1, (z - 0.05) * 3);
+          var rise = Math.min(1, Math.max(0, (y - head) / 260));
+          var outside = x < colL ? colL - x : x > colR ? x - colR : 0;
+          var inCol = outside >= COLUMN_FEATHER ? 0 : 1 - outside / COLUMN_FEATHER;
+          inCol = inCol * inCol * (3 - 2 * inCol);
+
+          var alpha = (d[3] ? DOT_ALPHA : NO_DATA_ALPHA) * edge * rise * (1 - colStrength * inCol);
+          if (alpha < 0.01) continue;
+          ctx.globalAlpha = alpha;
+          ctx.drawImage(sprites[d[3]], x - half, y - half, DOT_SIZE, DOT_SIZE);
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      // Redraw on scroll at frame rate; otherwise ~25 fps is plenty for a slow rotation.
+      function frame(t) {
+        var dt = lastTime ? t - lastTime : 0;
+        lastTime = t;
+        if (!reduceMotion.matches) rotation += dt * ROTATION_DEG_PER_MS;
+        var scrolled = window.scrollY !== lastScroll;
+        if (scrolled || (!reduceMotion.matches && t - lastDraw > 40)) {
+          lastScroll = window.scrollY;
+          lastDraw = t;
+          draw();
+        }
+        requestAnimationFrame(frame);
+      }
+
+      window.addEventListener('resize', resize);
       resize();
-      animate();
+      requestAnimationFrame(frame);
     })();
     </script>
   </body>
