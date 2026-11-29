@@ -48,6 +48,19 @@ const notes = [
 
 <Base title="Updates" description="What each Anthropic Economic Index release showed: quadrant changes, the biggest movers, and how to read movement in the charts.">
   <section class="container page-content">
+    <div class="updates-layout">
+    <nav class="toc frost" aria-label="On this page">
+      <p class="toc__heading">On this page</p>
+      <ol class="toc__list">
+        <li><a href="#reading">Reading the movements</a></li>
+        {notes.map((n) => (
+          <li data-toc-release={n.release}>
+            <a href={`#${n.release}`}>{n.title}<span class="toc__period">{n.period}</span></a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+    <div class="updates-main">
     <div class="prose frost">
       <h1>Updates</h1>
       <p class="lede">
@@ -55,7 +68,7 @@ const notes = [
         the one before it.
       </p>
 
-      <h2>Reading the movements</h2>
+      <h2 id="reading" class="toc-target">Reading the movements</h2>
       <p>
         Every score on this site is relative to the other countries in the same
         wave. That makes rank the honest measure of movement. Distance on the
@@ -106,7 +119,7 @@ const notes = [
 
     <div class="updates">
       {notes.map((n) => (
-        <article class="update frost" data-release={n.release}>
+        <article class="update frost toc-target" id={n.release} data-release={n.release}>
           <header>
             <h2>{n.title}</h2>
             <p class="update__period">{n.period}</p>
@@ -117,7 +130,7 @@ const notes = [
         </article>
       ))}
       <template id="auto-entry">
-        <article class="update frost">
+        <article class="update frost toc-target">
           <header>
             <h2 data-title></h2>
             <p class="update__period" data-period></p>
@@ -129,6 +142,8 @@ const notes = [
           <div class="update__movers" data-movers></div>
         </article>
       </template>
+    </div>
+    </div>
     </div>
   </section>
 </Base>
@@ -256,6 +271,24 @@ const notes = [
   });
 
   var container = document.querySelector('.updates');
+
+  // Releases ingested after the notes were written get a TOC entry above the
+  // written ones, matching their position on the page.
+  function addTocEntry(article) {
+    var list = document.querySelector('.toc__list');
+    var first = list.querySelector('[data-toc-release]');
+    var li = document.createElement('li');
+    li.setAttribute('data-toc-release', article.id);
+    var a = document.createElement('a');
+    a.href = '#' + article.id;
+    a.textContent = article.querySelector('[data-title]').textContent;
+    var span = document.createElement('span');
+    span.className = 'toc__period';
+    span.textContent = article.querySelector('[data-period]').textContent;
+    a.appendChild(span);
+    li.appendChild(a);
+    list.insertBefore(li, first);
+  }
   var template = document.getElementById('auto-entry');
 
   releases.forEach(function (rel, i) {
@@ -268,7 +301,9 @@ const notes = [
       var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
       article.querySelector('[data-title]').textContent = m ? months[+m[2] - 1] + ' ' + m[1] + ' release' : rel.id;
       article.querySelector('[data-period]').textContent = rel.waves.map(label).join(' and ') + ' data';
+      article.id = rel.id;
       container.insertBefore(article, container.firstChild);
+      addTocEntry(article);
     }
 
     var cur = rel.waves[rel.waves.length - 1];
@@ -339,7 +374,124 @@ const notes = [
 })();
 </script>
 
+<script is:inline>
+  // Highlight the TOC entry for the last section whose top has scrolled past
+  // the sticky nav.
+  (function () {
+    var nav = document.querySelector('.nav');
+    var pending = false;
+    function update() {
+      pending = false;
+      // Generous margin: a section counts as current once its heading nears the top.
+      var line = (nav ? Math.max(nav.getBoundingClientRect().bottom, 0) : 0) + 96;
+      var targets = document.querySelectorAll('.toc-target');
+      var current = targets.length ? targets[0].id : null;
+      for (var i = 0; i < targets.length; i++) {
+        if (targets[i].getBoundingClientRect().top <= line) current = targets[i].id;
+      }
+      document.querySelectorAll('.toc__list a').forEach(function (a) {
+        if (a.getAttribute('href') === '#' + current) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    }
+    function schedule() {
+      if (!pending) { pending = true; requestAnimationFrame(update); }
+    }
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('load', schedule);
+    update();
+  })();
+</script>
+
 <style>
+  .updates-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-md);
+  }
+
+  .toc {
+    max-width: var(--max-width-prose);
+    width: 100%;
+    margin: 0 auto;
+    font-size: var(--text-small);
+  }
+
+  .toc__heading {
+    font-family: var(--font-mono);
+    font-size: var(--text-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin: 0 0 var(--space-xs);
+  }
+
+  .toc__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .toc__list :global(a) {
+    display: block;
+    padding: 6px 10px;
+    border-left: 2px solid var(--border);
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .toc__list :global(a:hover) {
+    color: var(--text-primary);
+  }
+
+  .toc__list :global(a[aria-current]) {
+    color: var(--text-primary);
+    border-left-color: var(--accent);
+  }
+
+  .toc__list :global(.toc__period) {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .toc-target {
+    scroll-margin-top: 100px;
+  }
+
+  /* Wide screens: the TOC floats beside the content. */
+  @media (min-width: 1180px) {
+    .updates-layout {
+      grid-template-columns: 200px minmax(0, var(--max-width-prose));
+      justify-content: center;
+      gap: var(--space-lg);
+    }
+
+    .toc {
+      position: sticky;
+      top: 80px;
+      align-self: start;
+      max-height: calc(100vh - 100px);
+      overflow-y: auto;
+    }
+  }
+
+  :global(html) {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html) {
+      scroll-behavior: auto;
+    }
+  }
+
   .page-content {
     padding-block: var(--space-lg);
   }
