@@ -37,8 +37,11 @@ import Base from '../layouts/Base.astro';
           how much people use Claude per person, compared with the world
           average. The vertical axis measures
           <strong>agency</strong>: whether those people co-create with AI or just
-          issue commands. Bigger dots mean larger populations. Press play to
-          watch countries shift between releases.
+          issue commands. Bigger dots mean larger populations. Each wave is
+          drawn on its own scale, with the median country at the centre, so a
+          dot that moves has moved against its peers. Press play to watch
+          countries shift between waves. The <a href="/updates">Updates</a> page
+          explains what changed in each release.
         </p>
         <p>
           The pattern so far: access and agency travel together. In the
@@ -159,9 +162,13 @@ import Base from '../layouts/Base.astro';
     }
     xs.sort(function(a,b){return a-b;});
     ys.sort(function(a,b){return a-b;});
+    function at(v, p) { return v[Math.round((v.length - 1) * p)]; }
     return {
       x: xs[Math.floor(xs.length/2)],
-      y: ys[Math.floor(ys.length/2)]
+      y: ys[Math.floor(ys.length/2)],
+      // Interquartile ranges, used to put every wave on a common scale.
+      ix: (at(xs, 0.75) - at(xs, 0.25)) || 1,
+      iy: (at(ys, 0.75) - at(ys, 0.25)) || 1
     };
   }
 
@@ -194,11 +201,13 @@ import Base from '../layouts/Base.astro';
     return REGION_ORDER.map(function (region) {
       var countries = byRegion[region] || [];
       return {
-        // Centre each wave on its own medians. Scores are rescaled within each
-        // wave, so raw levels jump between waves; position relative to the
-        // median is what the quadrants mean, and it stays comparable.
-        x: countries.map(function (c) { return c.access_score - wMed.x; }),
-        y: countries.map(function (c) { return c.agency_composite - wMed.y; }),
+        // Plot each wave relative to its own median, in units of its own
+        // interquartile range. Agency is min-max scaled within each wave, so a
+        // single new extreme squeezes every other country; raw distances are
+        // not comparable between waves. Quadrants depend only on the median
+        // split, which this keeps at 0.
+        x: countries.map(function (c) { return (c.access_score - wMed.x) / wMed.ix; }),
+        y: countries.map(function (c) { return (c.agency_composite - wMed.y) / wMed.iy; }),
         text: countries.map(function (c) { return c.country_name; }),
         customdata: countries.map(function (c) {
           var pop = c.population || 0;
@@ -262,15 +271,15 @@ import Base from '../layouts/Base.astro';
   // Layout
   // -----------------------------------------------------------------------
 
-  // Axis ranges over all waves, in median-centred units (see buildTraces).
+  // Axis ranges over all waves, in the scaled units of buildTraces.
   var allX = [], allY = [];
   for (var w = 0; w < waves.length; w++) {
     var med = waveMedians(waves[w]);
     for (var c = 0; c < waves[w].countries.length; c++) {
       var country = waves[w].countries[c];
       if (country.access_score == null || country.agency_composite == null) continue;
-      allX.push(country.access_score - med.x);
-      allY.push(country.agency_composite - med.y);
+      allX.push((country.access_score - med.x) / med.ix);
+      allY.push((country.agency_composite - med.y) / med.iy);
     }
   }
 

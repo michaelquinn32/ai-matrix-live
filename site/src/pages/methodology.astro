@@ -18,13 +18,15 @@ import Base from '../layouts/Base.astro';
       <p>
         The <a href="https://huggingface.co/datasets/Anthropic/EconomicIndex" target="_blank" rel="noopener">Anthropic Economic Index</a>
         is published roughly quarterly on HuggingFace. Each release contains
-        country-level data on Claude usage patterns collected over a one-week
-        sampling window: conversation counts, collaboration patterns, task
-        success rates, use case classifications, and education-level estimates.
+        country-level data on Claude usage patterns: usage shares, collaboration
+        patterns, use case classifications, and education-level estimates.
+        Releases through March 2026 cover one week each and also report task
+        success. From June 2026, each release covers whole calendar months.
       </p>
       <p>
-        Countries are included when they have at least 200 conversations in the
-        sampling window. Population data for per-capita calculations comes from
+        In the weekly releases, countries are included when they have at least
+        200 conversations in the sampling window. The monthly releases apply
+        Anthropic's own reporting threshold. Population data for per-capita calculations comes from
         the World Bank Open Data API.
       </p>
 
