@@ -237,8 +237,8 @@ import Base from '../layouts/Base.astro';
 
 <style>
   .page-content {
-    padding: var(--space-lg) 0;
-    max-width: var(--max-width-prose);
+    padding-block: var(--space-lg);
+    max-width: calc(var(--max-width-prose) + 2 * var(--padding-page));
     margin: 0 auto;
   }
 

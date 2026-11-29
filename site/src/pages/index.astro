@@ -212,7 +212,7 @@ import Base from '../layouts/Base.astro';
           opacity: 0.85,
           line: { width: 1, color: 'rgba(235,230,220,0.15)' },
         },
-        name: region,
+        name: legendName(region),
         type: 'scatter',
         mode: 'markers',
         hovertemplate:
@@ -223,6 +223,17 @@ import Base from '../layouts/Base.astro';
           '<extra></extra>',
       };
     });
+  }
+
+  // Phones: shorter region names so the two-column legend does not collide.
+  function legendName(region) {
+    if (!window.matchMedia('(max-width: 600px)').matches) return region;
+    return {
+      'Latin America & Caribbean': 'Latin America',
+      'Middle East & North Africa': 'Middle East & N. Africa',
+      'Middle East, North Africa, Afghanistan & Pakistan': 'Middle East & N. Africa',
+      'Europe & Central Asia': 'Europe & C. Asia',
+    }[region] || region;
   }
 
   // Initial data: first wave
@@ -423,6 +434,33 @@ import Base from '../layouts/Base.astro';
       steps: sliderSteps,
     }],
   };
+
+  // Phones: two-column legend, stacked quadrant labels, a taller plot, and the
+  // animation controls pushed clear of the x-axis title.
+  if (window.matchMedia('(max-width: 600px)').matches) {
+    layout.height = 640;
+    layout.margin = { l: 28, r: 8, t: 16, b: 150 };
+    layout.sliders[0].x = 0.04;
+    layout.sliders[0].len = 0.9;
+    layout.legend.font.size = 10;
+    layout.legend.itemwidth = 30;
+    layout.legend.entrywidth = 0.5;
+    layout.legend.entrywidthmode = 'fraction';
+    layout.xaxis.title.font.size = 11;
+    layout.yaxis.title.font.size = 11;
+    layout.xaxis.title.standoff = 8;
+    layout.yaxis.title.standoff = 4;
+    layout.annotations.forEach(function (a) {
+      a.font.size = 11;
+      a.text = a.text.replace(/^<b>(\d\.) (\S+) (\S+)<\/b>$/, '<b>$1 $2<br>$3</b>');
+      a.xshift = a.xshift > 0 ? 4 : -4;
+      a.yshift = a.yshift > 0 ? 4 : -4;
+    });
+    layout.updatemenus[0].y = -0.1;
+    layout.updatemenus[0].pad = { t: 0, r: 6 };
+    layout.sliders[0].y = -0.1;
+    layout.sliders[0].pad = { t: 52, b: 10 };
+  }
 
   // -----------------------------------------------------------------------
   // Render

@@ -279,3 +279,9 @@ code, pre {
     inset: -24px -16px;
   }
 }
+
+/* Frost backings overhang their blocks; clip them at the page edge so
+ * they never cause horizontal scrolling. `clip` keeps the nav sticky. */
+main {
+  overflow-x: clip;
+}

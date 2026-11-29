@@ -157,7 +157,7 @@ import Base from '../layouts/Base.astro';
     return { method:'animate', label:label, args:[[label],{mode:'immediate',transition:{duration:500},frame:{duration:500,redraw:true}}] };
   });
 
-  Plotly.newPlot('explore-map', buildMapData(waves[waves.length-1]), {
+  var mapLayout = {
     geo: { showframe:false, showcoastlines:false, showcountries:true, countrycolor:'rgba(235,230,220,0.08)', showland:true, landcolor:'#1e1f26', showocean:true, oceancolor:'#16171c', bgcolor:'#16171c', showlakes:false, projection:{type:'natural earth'},
       lataxis: { range: [-55, 80] },
     },
@@ -186,7 +186,25 @@ import Base from '../layouts/Base.astro';
       currentvalue:{prefix:'Release: ',visible:true,xanchor:'center',font:{family:'JetBrains Mono, monospace',size:12,color:'rgba(235,230,220,0.85)'}},
       transition:{duration:500}, steps:mapSliderSteps,
     }],
-  }, {responsive:true, displayModeBar:false, scrollZoom:false}).then(function() {
+  };
+
+  // Phones: the one-row legend collides, so lay it out in two columns above the map.
+  if (window.matchMedia('(max-width: 600px)').matches) {
+    var legendSlots = [[0, 1.42], [0.52, 1.42], [0, 1.26], [0.52, 1.26], [0, 1.10]];
+    mapLayout.annotations.forEach(function(a, i) {
+      a.x = legendSlots[i][0];
+      a.y = legendSlots[i][1];
+      a.font.size = 10;
+    });
+    mapLayout.margin = { l: 8, r: 8, t: 96, b: 150 };
+    mapLayout.height = 480;
+    mapLayout.sliders[0].x = 0.04;
+    mapLayout.sliders[0].len = 0.9;
+    mapLayout.updatemenus[0].y = -0.08;
+    mapLayout.sliders[0].y = -0.08;
+  }
+
+  Plotly.newPlot('explore-map', buildMapData(waves[waves.length-1]), mapLayout, {responsive:true, displayModeBar:false, scrollZoom:false}).then(function() {
     Plotly.addFrames('explore-map', mapFrames);
   });
 
@@ -348,7 +366,7 @@ import Base from '../layouts/Base.astro';
 
 <style>
   .page-content {
-    padding: var(--space-lg) 0;
+    padding-block: var(--space-lg);
   }
 
   .hero__header {
@@ -375,6 +393,13 @@ import Base from '../layouts/Base.astro';
     width: 100%;
     aspect-ratio: 16 / 9;
     min-height: 350px;
+  }
+
+  @media (max-width: 600px) {
+    #explore-map {
+      aspect-ratio: auto;
+      min-height: 480px;
+    }
   }
 
   #country-select {
