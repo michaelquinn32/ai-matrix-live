@@ -210,15 +210,35 @@ const currentPath = Astro.url.pathname;
         return s;
       }
 
+      // Colour by the access/agency quadrant (median split), the same rule the
+      // scatter and the Explore map use, so a country's colour matches the charts.
+      // Keys follow the stage numbering: 1 Full Dependency, 2 Elite Empowerment,
+      // 3 Passive Dependency, 4 Full Empowerment.
+      function quadrantsByIso(countries) {
+        var out = {};
+        if (!countries || !countries.countries) return out;
+        var rows = countries.countries.filter(function(c) {
+          return c.access_score != null && c.agency_composite != null;
+        });
+        if (!rows.length) return out;
+        function median(key) {
+          var v = rows.map(function(c) { return c[key]; }).sort(function(a, b) { return a - b; });
+          return v[Math.floor(v.length / 2)];
+        }
+        var medX = median('access_score'), medY = median('agency_composite');
+        rows.forEach(function(c) {
+          var highAccess = c.access_score >= medX, highAgency = c.agency_composite >= medY;
+          out[c.iso3] = highAgency ? (highAccess ? 4 : 2) : (highAccess ? 3 : 1);
+        });
+        return out;
+      }
+
       Promise.all([
         fetch('/globe-dots.json').then(function(r) { return r.json(); }),
         fetch('/data/countries.json').then(function(r) { return r.json(); }).catch(function() { return null; })
       ]).then(function(res) {
         var geo = res[0], countries = res[1];
-        var stageByIso = {};
-        if (countries && countries.countries) {
-          countries.countries.forEach(function(c) { stageByIso[c.iso3] = c.stage; });
-        }
+        var stageByIso = quadrantsByIso(countries);
         sprites = [makeSprite(GREY)];
         for (var st = 1; st <= 4; st++) sprites.push(makeSprite(mix(STAGE_RGB[st])));
         dots = geo.dots.map(function(d) {
