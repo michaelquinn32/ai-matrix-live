@@ -64,7 +64,7 @@
   --bg-surface: #16171c;
   --bg-elevated: #1e1f26;
   --text-primary: rgba(240, 237, 230, 0.95);
-  --text-secondary: rgba(235, 230, 220, 0.65);
+  --text-secondary: rgba(235, 230, 220, 0.78);
   --text-muted: rgba(235, 230, 220, 0.5);
   --border: rgba(235, 230, 220, 0.1);
   --border-strong: rgba(235, 230, 220, 0.2);
@@ -238,3 +238,44 @@ code, pre {
 
 .stage-badge--full-dependency { color: var(--stage-full-dependency); }
 .stage-badge--full-dependency::before { background: var(--stage-full-dependency); }
+
+/* ------------------------------------------------------------------ */
+/* Frost: blurs the background globe behind a block of prose            */
+/* ------------------------------------------------------------------ */
+
+/* The blur lives on a pseudo-element behind the content. A mask on the
+ * block itself would fade the text too. The layer overhangs the block so
+ * its feathered edge falls outside the words. */
+.frost {
+  position: relative;
+}
+
+.frost > * {
+  position: relative;
+  z-index: 1;
+}
+
+.frost::before {
+  --frost-fade-x: linear-gradient(to right, transparent, #000 110px, #000 calc(100% - 110px), transparent);
+  --frost-fade-y: linear-gradient(to bottom, transparent, #000 70px, #000 calc(100% - 70px), transparent);
+  content: '';
+  position: absolute;
+  inset: -40px -96px;
+  z-index: 0;
+  pointer-events: none;
+  background: rgba(15, 16, 20, 0.4);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  -webkit-mask-image: var(--frost-fade-x), var(--frost-fade-y);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--frost-fade-x), var(--frost-fade-y);
+  mask-composite: intersect;
+}
+
+@media (max-width: 700px) {
+  .frost::before {
+    --frost-fade-x: linear-gradient(to right, transparent, #000 14px, #000 calc(100% - 14px), transparent);
+    --frost-fade-y: linear-gradient(to bottom, transparent, #000 20px, #000 calc(100% - 20px), transparent);
+    inset: -24px -16px;
+  }
+}
