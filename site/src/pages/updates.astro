@@ -1,12 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 
-// Notes for each Anthropic Economic Index release, newest first. Every number
-// quoted here comes from site/public/data/waves.json. Releases the pipeline
-// ingests later appear automatically with computed figures and no notes.
-const notes = [
+// Notes for each Anthropic Economic Index release. Every number quoted here
+// comes from site/public/data/waves.json. Releases the pipeline ingests later
+// appear automatically at the top, with computed figures and no notes.
+const releases = [
   {
+    kind: 'release',
+    id: 'release_2026_06_26',
     release: 'release_2026_06_26',
+    date: '2026-06-26',
     title: 'June 2026 release',
     period: 'April and May 2026 data',
     body: [
@@ -16,7 +19,10 @@ const notes = [
     ],
   },
   {
+    kind: 'release',
+    id: 'release_2026_03_24',
     release: 'release_2026_03_24',
+    date: '2026-03-24',
     title: 'March 2026 release',
     period: 'February 2026 data',
     body: [
@@ -26,7 +32,10 @@ const notes = [
     ],
   },
   {
+    kind: 'release',
+    id: 'release_2026_01_15',
     release: 'release_2026_01_15',
+    date: '2026-01-15',
     title: 'January 2026 release',
     period: 'November 2025 data',
     body: [
@@ -35,7 +44,10 @@ const notes = [
     ],
   },
   {
+    kind: 'release',
+    id: 'release_2025_09_15',
     release: 'release_2025_09_15',
+    date: '2025-09-15',
     title: 'September 2025 release',
     period: 'August 2025 data',
     body: [
@@ -44,30 +56,100 @@ const notes = [
     ],
   },
 ];
+
+// Ewan Simpson's papers on the AI Matrix and the vendor usage reports.
+// Summaries paraphrase each paper's Zenodo abstract.
+const doi = (id) => `https://doi.org/10.5281/zenodo.${id}`;
+const research = [
+  {
+    kind: 'research',
+    id: 'research-2026-03-27',
+    date: '2026-03-27',
+    title: 'Decomposing the Capability Overhang',
+    papers: [
+      { title: 'Decomposing the Capability Overhang: Access, Agency, and the Geography of AI Adoption', url: doi('19250306') },
+    ],
+    body: [
+      'Ewan applies the AI Matrix to the Anthropic Economic Index, the same data this site tracks. The gap between what AI can do and what people do with it has two parts. Access fails when people cannot reach the tools. Agency fails when they reach them but do not use them productively. The two failures have different causes, move at different speeds, and need different policies.',
+      'Using the November 2025 release, he shows that countries cluster into the four quadrants. This site extends that analysis to every release since.',
+    ],
+  },
+  {
+    kind: 'research',
+    id: 'research-2026-03-03',
+    date: '2026-03-03',
+    title: 'Beyond Adoption',
+    papers: [
+      { title: "Beyond Adoption: Intensity and Integration as the Missing Link in Yotzov et al.'s 'Firm-Level AI Impact'", url: doi('18845259') },
+    ],
+    body: [
+      'An NBER survey found that most firms report little productivity or employment impact from AI so far. Ewan reads the same survey differently. For most of those firms, adoption means light use that never enters their workflows, which is exactly when little impact should appear. It is the agency axis at firm level: access without integration.',
+    ],
+  },
+  {
+    kind: 'research',
+    id: 'research-2026-01-21',
+    date: '2026-01-21',
+    title: 'Reading the vendor reports',
+    papers: [
+      { title: "Speed Is Not the Whole Story: Anthropic's Claude Study and Orchestrated Intelligence", url: doi('18322538'),
+        summary: 'Anthropic estimated that Claude cuts task time by about 80% at the median. Ewan argues that per-task speed misses the scarce skill: chaining many AI-assisted steps into governed workflows.' },
+      { title: "A Strategic Toolkit for Reading Microsoft's Copilot Usage Report 2025", url: doi('18322703'),
+        summary: 'Across 37.5 million Copilot conversations, desktop use looks like workflows taking shape. Mobile use concentrates the risk of passive dependency in health and advice.' },
+      { title: "A Strategic Toolkit for Reading OpenAI's State of Enterprise AI", url: doi('18322664'),
+        summary: 'Inside firms, broad technical access sits alongside passive or elite dependency. Most staff have the tools; few use them deeply.' },
+      { title: 'The LLM Usage Gap: Evidence from Anthropic, Microsoft and OpenAI', url: doi('18322837'),
+        summary: 'Read together, the three reports point one way. The binding constraint is not model capability but turning access into repeatable, governed workflows.' },
+    ],
+    body: [
+      'Four papers read the first wave of vendor usage reports through the AI Matrix. They apply it to firms and devices rather than countries, and they keep finding the same thing: access without agency. The <a href="/compare">Compare</a> page tests part of that claim with Microsoft and OpenAI country data.',
+    ],
+  },
+  {
+    kind: 'research',
+    id: 'research-2026-01-08',
+    date: '2026-01-08',
+    title: 'The AI Matrix as Diagnostic',
+    papers: [
+      { title: 'The AI Matrix as Diagnostic: Access, Agency, and Adoption', url: doi('18181372') },
+    ],
+    body: [
+      'Ewan turns the AI Matrix into a measurable diagnostic, using IMD digital competitiveness ranks for 69 economies. Adoption tracks the weaker of the two axes, not their average. No economy in the top quarter for adoption sits below the median on either axis. That bottleneck is why this site keeps access and agency as separate axes rather than one score.',
+    ],
+  },
+];
+
+// One timeline, newest first.
+const entries = [...releases, ...research].sort((a, b) => b.date.localeCompare(a.date));
+const fmtDate = (d) =>
+  new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 
 <Base title="Updates" description="What each Anthropic Economic Index release showed: quadrant changes, the biggest movers, and how to read movement in the charts.">
   <section class="container page-content">
     <div class="updates-layout">
-    <nav class="toc frost" aria-label="On this page">
-      <p class="toc__heading">On this page</p>
+    <header class="updates-header prose frost">
+      <h1>Updates</h1>
+      <p class="lede">
+        What each data release showed, alongside Ewan Simpson's research on the
+        AI Matrix. Each release entry compares the data with the release before it.
+      </p>
+    </header>
+
+    <details class="toc frost" open>
+      <summary class="toc__heading">On this page</summary>
       <ol class="toc__list">
         <li><a href="#reading">Reading the movements</a></li>
-        {notes.map((n) => (
-          <li data-toc-release={n.release}>
-            <a href={`#${n.release}`}>{n.title}<span class="toc__period">{n.period}</span></a>
+        {entries.map((n) => (
+          <li data-toc-release={n.kind === 'release' ? n.release : undefined} class={`toc__item toc__item--${n.kind}`}>
+            <a href={`#${n.id}`}>{n.title}<span class="toc__period">{n.kind === 'release' ? n.period : `Research · ${fmtDate(n.date)}`}</span></a>
           </li>
         ))}
       </ol>
-    </nav>
+    </details>
+
     <div class="updates-main">
     <div class="prose frost">
-      <h1>Updates</h1>
-      <p class="lede">
-        What changed with each data release. Each entry compares a release with
-        the one before it.
-      </p>
-
       <h2 id="reading" class="toc-target">Reading the movements</h2>
       <p>
         Every score on this site is relative to the other countries in the same
@@ -118,9 +200,10 @@ const notes = [
     </div>
 
     <div class="updates">
-      {notes.map((n) => (
-        <article class="update frost toc-target" id={n.release} data-release={n.release}>
+      {entries.map((n) => n.kind === 'release' ? (
+        <article class="update frost toc-target" id={n.id} data-release={n.release}>
           <header>
+            <p class="update__kind">Data release · {fmtDate(n.date)}</p>
             <h2>{n.title}</h2>
             <p class="update__period">{n.period}</p>
           </header>
@@ -128,10 +211,28 @@ const notes = [
           {n.body.map((para) => <p set:html={para} />)}
           <div class="update__movers" data-movers></div>
         </article>
+      ) : (
+        <article class="update update--research frost toc-target" id={n.id}>
+          <header>
+            <p class="update__kind">Research · {fmtDate(n.date)}</p>
+            <h2>{n.title}</h2>
+          </header>
+          {n.body.map((para) => <p set:html={para} />)}
+          <ul class="papers">
+            {n.papers.map((paper) => (
+              <li>
+                <a href={paper.url} target="_blank" rel="noopener">{paper.title}</a>
+                {paper.summary && <p>{paper.summary}</p>}
+              </li>
+            ))}
+          </ul>
+          <p class="papers__credit">Simpson, E. Zenodo working papers, CC BY 4.0.</p>
+        </article>
       ))}
       <template id="auto-entry">
         <article class="update frost toc-target">
           <header>
+            <p class="update__kind">Data release</p>
             <h2 data-title></h2>
             <p class="update__period" data-period></p>
           </header>
@@ -276,8 +377,9 @@ const notes = [
   // written ones, matching their position on the page.
   function addTocEntry(article) {
     var list = document.querySelector('.toc__list');
-    var first = list.querySelector('[data-toc-release]');
+    var first = list.querySelector('.toc__item');
     var li = document.createElement('li');
+    li.className = 'toc__item toc__item--release';
     li.setAttribute('data-toc-release', article.id);
     var a = document.createElement('a');
     a.href = '#' + article.id;
@@ -375,6 +477,19 @@ const notes = [
 </script>
 
 <script is:inline>
+  // The TOC is a collapsed list on narrow screens and always open beside the
+  // content on wide ones.
+  (function () {
+    var toc = document.querySelector('.toc');
+    var wide = window.matchMedia('(min-width: 1180px)');
+    function sync() { toc.open = wide.matches; }
+    sync();
+    wide.addEventListener('change', sync);
+    toc.addEventListener('click', function (e) {
+      if (!wide.matches && e.target.closest('a')) toc.open = false;
+    });
+  })();
+
   // Highlight the TOC entry for the last section whose top has scrolled past
   // the sticky nav.
   (function () {
@@ -408,10 +523,22 @@ const notes = [
   .updates-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'header' 'toc' 'main';
     gap: var(--space-md);
   }
 
+  .updates-header.prose {
+    grid-area: header;
+    margin-bottom: 0;
+  }
+
+  .updates-main {
+    grid-area: main;
+    min-width: 0;
+  }
+
   .toc {
+    grid-area: toc;
     max-width: var(--max-width-prose);
     width: 100%;
     margin: 0 auto;
@@ -419,6 +546,8 @@ const notes = [
   }
 
   .toc__heading {
+    cursor: pointer;
+    list-style: none;
     font-family: var(--font-mono);
     font-size: var(--text-mono);
     text-transform: uppercase;
@@ -465,18 +594,106 @@ const notes = [
     scroll-margin-top: 100px;
   }
 
+  /* Narrow screens: the summary is a full-width tap target. */
+  .toc__heading {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--space-sm);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  .toc__heading::-webkit-details-marker {
+    display: none;
+  }
+
+  .toc__heading::after {
+    content: '+';
+    margin-left: auto;
+    font-size: 16px;
+  }
+
+  .toc[open] .toc__heading::after {
+    content: '−';
+  }
+
+  .toc[open] .toc__heading {
+    margin-bottom: var(--space-xs);
+  }
+
+  .toc__item--research :global(a) {
+    font-style: italic;
+  }
+
+  .update__kind {
+    font-family: var(--font-mono);
+    font-size: var(--text-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 var(--space-xs);
+  }
+
+  .papers {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-md) 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .papers li {
+    border-left: 2px solid var(--border-strong);
+    padding-left: var(--space-sm);
+  }
+
+  .papers a {
+    font-weight: 600;
+  }
+
+  .papers p {
+    margin: 4px 0 0;
+    color: var(--text-secondary);
+    font-size: var(--text-small);
+  }
+
+  .papers__credit {
+    font-size: var(--text-small);
+    color: var(--text-muted);
+  }
+
   /* Wide screens: the TOC floats beside the content. */
   @media (min-width: 1180px) {
     .updates-layout {
       grid-template-columns: 200px minmax(0, var(--max-width-prose));
+      grid-template-areas: 'toc header' 'toc main';
       justify-content: center;
-      gap: var(--space-lg);
+      column-gap: var(--space-lg);
+      row-gap: var(--space-md);
+    }
+
+    .toc__heading {
+      pointer-events: none;
+    }
+
+    .toc__heading::after,
+    .toc[open] .toc__heading::after {
+      content: none;
+    }
+
+    .toc__heading {
+      border: 0;
+      padding: 0;
+      min-height: 0;
     }
 
     .toc {
       position: sticky;
       top: 80px;
       align-self: start;
+      grid-row: 1 / span 2;
       max-height: calc(100vh - 100px);
       overflow-y: auto;
     }
