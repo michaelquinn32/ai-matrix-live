@@ -151,13 +151,63 @@ const currentPath = Astro.url.pathname;
         color: var(--text-secondary);
       }
 
+      .nav__logo {
+        white-space: nowrap;
+      }
+
+      /* Touch screens of any width get 44 px nav targets. */
+      @media (pointer: coarse) {
+        .nav__links a {
+          display: flex;
+          align-items: center;
+          min-height: 44px;
+        }
+      }
+
+      /* Phones: logo on its own row, links share a second row as 44 px tap targets. */
       @media (max-width: 600px) {
+        .nav__inner {
+          flex-wrap: wrap;
+          height: auto;
+          padding-top: 8px;
+        }
+
         .nav__links {
-          gap: var(--space-sm);
+          width: 100%;
+          gap: 0;
+          justify-content: space-between;
+        }
+
+        .nav__links li {
+          flex: 1 1 auto;
+          display: flex;
+          justify-content: center;
+        }
+
+        .nav__links li:first-child {
+          justify-content: flex-start;
+        }
+
+        .nav__links li:last-child {
+          justify-content: flex-end;
         }
 
         .nav__links a {
-          font-size: var(--text-mono);
+          display: flex;
+          align-items: center;
+          min-height: 44px;
+          padding: 0 4px;
+          font-size: 14px;
+        }
+
+        .footer p {
+          line-height: 2.2;
+        }
+
+        .footer a {
+          display: inline-block;
+          padding: 6px 0;
+          line-height: 1.4;
         }
       }
       #globe-bg {
