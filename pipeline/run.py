@@ -25,7 +25,10 @@ from huggingface_hub import list_repo_tree
 from pipeline.methodology import (
     fetch_world_bank_country_metadata,
     fetch_world_bank_population,
+    fetch_world_bank_working_age_share,
+    is_monthly_schema,
     process_release,
+    split_periods,
 )
 
 logging.basicConfig(
@@ -48,59 +51,66 @@ LAST_RELEASE_FILE = ROOT / "pipeline" / "last_release.txt"
 # Release detection
 # ---------------------------------------------------------------------------
 
-# Only releases with country-level interaction data (not labor market releases)
-COUNTRY_RELEASE_PATTERN = re.compile(r"^release_(\d{4}_\d{2}_\d{2})$")
+# Release folders are named release_YYYY_MM_DD.
+RELEASE_PATTERN = re.compile(r"^release_(\d{4}_\d{2}_\d{2})$")
+
+# Releases before this one carry no country-level data and are ignored.
+# Any later release must contain a readable claude_ai CSV, or the run fails:
+# a silent skip once hid release_2026_06_26 for five months.
+FIRST_COUNTRY_RELEASE = "release_2025_09_15"
+
+# Weekly schema: aei_raw_claude_ai_<start>_to_<end>.csv
+# Monthly schema: aei_claude_ai_<release date>.csv
+CLAUDE_AI_CSV = re.compile(r"/aei_(?:raw_)?claude_ai_[^/]*\.csv$")
 
 
-def discover_releases() -> list[str]:
-    """List all AEI release folders on HuggingFace that contain country data.
+class ReleaseFormatError(RuntimeError):
+    """A release folder exists but holds no country data the pipeline can read."""
+
+
+def find_raw_csv_path(release: str, all_paths: set[str]) -> str | None:
+    """Find the claude_ai CSV within a release folder (searched recursively)."""
+    for path in sorted(all_paths):
+        if path.startswith(f"{release}/") and CLAUDE_AI_CSV.search(path):
+            return path
+    return None
+
+
+def discover_releases() -> tuple[list[str], set[str]]:
+    """List AEI release folders on HuggingFace that hold country data.
 
     Returns:
-        Sorted list of release folder names (e.g., ['release_2025_09_15', ...]).
-    """
-    items = list(
-        list_repo_tree("Anthropic/EconomicIndex", repo_type="dataset", recursive=False)
-    )
-    releases = []
-    for item in items:
-        if COUNTRY_RELEASE_PATTERN.match(item.path):
-            releases.append(item.path)
+        (sorted release folder names, every path in the dataset repo)
 
-    # Verify each has a raw CSV (country-level data, not just labor market)
-    valid = []
+    Raises:
+        ReleaseFormatError: a release newer than FIRST_COUNTRY_RELEASE has no
+            claude_ai CSV, which means the published layout changed.
+    """
     all_items = list(
         list_repo_tree("Anthropic/EconomicIndex", repo_type="dataset", recursive=True)
     )
     paths = {item.path for item in all_items}
-    for release in sorted(releases):
-        has_raw = any(
-            p.startswith(f"{release}/")
-            and "aei_raw_claude_ai_" in p
-            and p.endswith(".csv")
-            for p in paths
-        )
-        if has_raw:
+    folders = sorted(
+        {p.split("/")[0] for p in paths if RELEASE_PATTERN.match(p.split("/")[0])}
+    )
+
+    valid = []
+    unreadable = []
+    for release in folders:
+        if release < FIRST_COUNTRY_RELEASE:
+            continue
+        if find_raw_csv_path(release, paths) is None:
+            unreadable.append(release)
+        else:
             valid.append(release)
             logger.info("Found release: %s", release)
-        else:
-            logger.debug("Skipping %s (no country-level raw CSV)", release)
 
-    return valid
-
-
-def find_raw_csv_path(release: str, all_paths: set[str]) -> str | None:
-    """Find the raw claude_ai CSV path within a release folder.
-
-    The path structure varies across releases, so we search recursively.
-    """
-    for path in sorted(all_paths):
-        if (
-            path.startswith(f"{release}/")
-            and "aei_raw_claude_ai_" in path
-            and path.endswith(".csv")
-        ):
-            return path
-    return None
+    if unreadable:
+        raise ReleaseFormatError(
+            f"Release folder(s) with no recognisable claude_ai CSV: {unreadable}. "
+            "The published file layout has changed; update CLAUDE_AI_CSV."
+        )
+    return valid, paths
 
 
 def get_processed_releases() -> set[str]:
@@ -123,21 +133,30 @@ def save_processed_releases(releases: set[str]) -> None:
 
 def get_population() -> pd.DataFrame:
     """Fetch population data, using cache as fallback."""
-    cache_path = CACHE_DIR / "population.json"
+    return _cached_world_bank(fetch_world_bank_population, "population.json")
+
+
+def get_working_age_share() -> pd.DataFrame:
+    """Fetch working-age population shares, using cache as fallback."""
+    return _cached_world_bank(fetch_world_bank_working_age_share, "working_age.json")
+
+
+def _cached_world_bank(fetch, cache_name: str) -> pd.DataFrame:
+    cache_path = CACHE_DIR / cache_name
 
     try:
-        population = fetch_world_bank_population(year=2023)
+        population = fetch(year=2023)
         # Cache for resilience
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
         population.to_json(cache_path, orient="records", indent=2)
-        logger.info("Population data cached to %s", cache_path)
+        logger.info("World Bank data cached to %s", cache_path)
         return population
     except Exception:
         logger.warning("World Bank API failed, falling back to cache")
         if cache_path.exists():
             return pd.read_json(cache_path, orient="records")
         raise RuntimeError(
-            "World Bank API unreachable and no cached population data exists"
+            f"World Bank API unreachable and no cache at {cache_path}"
         )
 
 
@@ -159,7 +178,8 @@ COUNTRY_FIELDS = [
     "agency_composite",
     "usage_count",
     "population",
-    "usage_per_capita",
+    "usage_share",
+    "usage_index",
     "co_creation",
     "collab_directive",
     "task_success_rate",
@@ -202,12 +222,25 @@ def results_to_json(df: pd.DataFrame, release_id: str) -> list[dict]:
     return records
 
 
-def extract_date_range(release_id: str, raw_csv_path: str) -> dict:
-    """Extract the date range from the CSV filename."""
+def extract_date_range(raw_csv_path: str) -> tuple[str, str]:
+    """Extract the collection dates from a weekly-schema CSV file name."""
     match = re.search(r"(\d{4}-\d{2}-\d{2})_to_(\d{4}-\d{2}-\d{2})", raw_csv_path)
-    if match:
-        return {"date_start": match.group(1), "date_end": match.group(2)}
-    return {"date_start": None, "date_end": None}
+    if not match:
+        raise ValueError(f"No date range in file name: {raw_csv_path}")
+    return match.group(1), match.group(2)
+
+
+def period_label(date_start: str) -> str:
+    """Month the data was collected, e.g. '2025-08-04' -> 'Aug 2025'."""
+    return pd.Timestamp(date_start).strftime("%b %Y")
+
+
+# How each schema samples conversations. Shown on the site so readers can
+# see why the monthly waves are not directly comparable with the weekly ones.
+SAMPLES = {
+    "week": "Claude.ai conversations (Free, Pro, Max), one week",
+    "month": "Claude.ai and Cowork conversations (Free, Pro, Max), one calendar month",
+}
 
 
 def write_outputs(
@@ -232,6 +265,15 @@ def write_outputs(
             indent=2,
         )
     logger.info("Wrote %s (%d countries)", countries_path, len(countries))
+
+    # Flag each wave whose sampling period differs from the wave before it.
+    previous_period = None
+    for release_id in sorted(all_wave_data.keys()):
+        period = wave_metadata[release_id].get("period")
+        wave_metadata[release_id]["series_break"] = (
+            previous_period is not None and period != previous_period
+        )
+        previous_period = period
 
     # waves.json: all waves cumulative
     waves = []
@@ -271,7 +313,11 @@ def main() -> int:
 
     # Discover releases
     logger.info("Discovering AEI releases on HuggingFace...")
-    releases = discover_releases()
+    try:
+        releases, all_paths = discover_releases()
+    except ReleaseFormatError as err:
+        logger.error("%s", err)
+        return 1
     if not releases:
         logger.error("No country-level AEI releases found")
         return 1
@@ -291,14 +337,9 @@ def main() -> int:
 
     logger.info("Will process %d release(s): %s", len(to_process), to_process)
 
-    # Get all file paths for CSV discovery
-    all_items = list(
-        list_repo_tree("Anthropic/EconomicIndex", repo_type="dataset", recursive=True)
-    )
-    all_paths = {item.path for item in all_items}
-
     # Fetch population data and country metadata (region, income level)
     population = get_population()
+    working_age = get_working_age_share()
     metadata_cache_path = CACHE_DIR / "country_metadata.json"
     try:
         country_meta = fetch_world_bank_country_metadata()
@@ -327,65 +368,64 @@ def main() -> int:
 
     for release in to_process:
         logger.info("Processing %s...", release)
-
-        # Find the raw CSV
         csv_path = find_raw_csv_path(release, all_paths)
-        if csv_path is None:
-            logger.warning("No raw CSV found for %s, skipping", release)
-            continue
 
-        # Download
         from huggingface_hub import hf_hub_download
 
         local_path = hf_hub_download(
             "Anthropic/EconomicIndex", csv_path, repo_type="dataset"
         )
-        raw_df = pd.read_csv(local_path)
+        raw_df = pd.read_csv(local_path, low_memory=False)
         logger.info("Downloaded %s (%d rows)", csv_path, len(raw_df))
 
-        # Extract release ID (date portion)
-        release_id = release.replace("release_", "")
+        monthly = is_monthly_schema(raw_df)
+        for date_start, date_end, part in split_periods(raw_df):
+            # Weekly releases form one wave keyed by release date. Monthly
+            # releases form one wave per month, keyed by the month's start.
+            if monthly:
+                wave_id = date_start.replace("-", "_")
+            else:
+                wave_id = release.replace("release_", "")
+                date_start, date_end = extract_date_range(csv_path)
 
-        # Process
-        results = process_release(raw_df, population, release_id)
+            results = process_release(part, population, wave_id, working_age)
 
-        # Join region and income level metadata (by geo_id = ISO-2)
-        if len(country_meta) > 0 and "iso2" in country_meta.columns:
-            results = results.merge(
-                country_meta[["iso2", "region", "income_level"]],
-                left_on="geo_id",
-                right_on="iso2",
-                how="left",
+            # Join region and income level metadata (by geo_id = ISO-2)
+            if len(country_meta) > 0 and "iso2" in country_meta.columns:
+                results = results.merge(
+                    country_meta[["iso2", "region", "income_level"]],
+                    left_on="geo_id",
+                    right_on="iso2",
+                    how="left",
+                )
+                if "iso2" in results.columns:
+                    results = results.drop(columns=["iso2"])
+
+            agency_components = [c for c in results.columns if c.startswith("norm_")]
+            period = "month" if monthly else "week"
+            metadata = {
+                "date_start": date_start,
+                "date_end": date_end,
+                "label": period_label(date_start),
+                "period": period,
+                "sample": SAMPLES[period],
+                "source_release": release,
+                "country_count": len(
+                    results.dropna(subset=["access_score", "agency_composite"])
+                ),
+                "agency_components": agency_components,
+                "agency_component_count": len(agency_components),
+            }
+
+            all_wave_data[wave_id] = results_to_json(results, wave_id)
+            wave_metadata[wave_id] = metadata
+            logger.info(
+                "Processed %s (%s): %d countries, %d agency components",
+                wave_id,
+                metadata["label"],
+                metadata["country_count"],
+                len(agency_components),
             )
-            if "iso2_y" in results.columns:
-                results = results.drop(columns=["iso2_y"])
-            elif "iso2" in results.columns and "geo_id" in results.columns:
-                results = results.drop(columns=["iso2"])
-
-        # Determine which agency components were available
-        agency_components = [c for c in results.columns if c.startswith("norm_")]
-        dates = extract_date_range(release_id, csv_path)
-
-        metadata = {
-            **dates,
-            "country_count": len(
-                results.dropna(subset=["access_score", "agency_composite"])
-            ),
-            "agency_components": agency_components,
-            "agency_component_count": len(agency_components),
-        }
-
-        # Convert to JSON records
-        records = results_to_json(results, release_id)
-        all_wave_data[release_id] = records
-        wave_metadata[release_id] = metadata
-
-        logger.info(
-            "Processed %s: %d countries, %d agency components",
-            release,
-            metadata["country_count"],
-            len(agency_components),
-        )
 
     # Write outputs
     write_outputs(all_wave_data, wave_metadata)

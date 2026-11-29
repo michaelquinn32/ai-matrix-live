@@ -7,7 +7,7 @@
   {
     "iso2":"ZI",
     "country_name":"Africa Western and Central",
-    "population":509398589
+    "population":508318102
   },
   {
     "iso2":"1A",
@@ -47,22 +47,22 @@
   {
     "iso2":"XC",
     "country_name":"Euro area",
-    "population":349762722
+    "population":356209318
   },
   {
     "iso2":"Z7",
     "country_name":"Europe & Central Asia",
-    "population":924773523
+    "population":924805070
   },
   {
     "iso2":"7E",
     "country_name":"Europe & Central Asia (excluding high income)",
-    "population":248721385
+    "population":248718948
   },
   {
     "iso2":"T7",
     "country_name":"Europe & Central Asia (IDA & IBRD countries)",
-    "population":458602212
+    "population":458599775
   },
   {
     "iso2":"EU",
@@ -70,29 +70,29 @@
     "population":448897545
   },
   {
-    "iso2":"F1",
-    "country_name":"Fragile and conflict affected situations",
-    "population":1057033168
+    "iso2":"F2",
+    "country_name":"Fragility, Conflict, and Violence (FCV) situations",
+    "population":1054625719
   },
   {
     "iso2":"XE",
     "country_name":"Heavily indebted poor countries (HIPC)",
-    "population":917304254
+    "population":916223767
   },
   {
     "iso2":"XD",
     "country_name":"High income",
-    "population":1408190184
+    "population":1408138595
   },
   {
     "iso2":"XF",
     "country_name":"IBRD only",
-    "population":4952212190
+    "population":4952209753
   },
   {
     "iso2":"ZT",
     "country_name":"IDA & IBRD total",
-    "population":6858521511
+    "population":6857438587
   },
   {
     "iso2":"XH",
@@ -102,27 +102,27 @@
   {
     "iso2":"XI",
     "country_name":"IDA only",
-    "population":1241913429
+    "population":1240832942
   },
   {
     "iso2":"XG",
     "country_name":"IDA total",
-    "population":1906309321
+    "population":1905228834
   },
   {
     "iso2":"V3",
     "country_name":"Late-demographic dividend",
-    "population":2326296729
+    "population":2326294294
   },
   {
     "iso2":"ZJ",
     "country_name":"Latin America & Caribbean",
-    "population":657616517
+    "population":657616519
   },
   {
     "iso2":"XJ",
     "country_name":"Latin America & Caribbean (excluding high income)",
-    "population":589889543
+    "population":618190397
   },
   {
     "iso2":"T2",
@@ -132,22 +132,22 @@
   {
     "iso2":"XL",
     "country_name":"Least developed countries: UN classification",
-    "population":1160824674
+    "population":1159744187
   },
   {
     "iso2":"XO",
     "country_name":"Low & middle income",
-    "population":6498875200
+    "population":6654784822
   },
   {
     "iso2":"XM",
     "country_name":"Low income",
-    "population":607774703
+    "population":727162058
   },
   {
     "iso2":"XN",
     "country_name":"Lower middle income",
-    "population":3082002881
+    "population":2869695351
   },
   {
     "iso2":"ZQ",
@@ -167,17 +167,17 @@
   {
     "iso2":"XP",
     "country_name":"Middle income",
-    "population":5891100497
+    "population":5927622764
   },
   {
     "iso2":"XU",
     "country_name":"North America",
-    "population":376954413
+    "population":376868838
   },
   {
     "iso2":"OE",
     "country_name":"OECD members",
-    "population":1387897706
+    "population":1387846131
   },
   {
     "iso2":"S4",
@@ -192,12 +192,12 @@
   {
     "iso2":"V4",
     "country_name":"Post-demographic dividend",
-    "population":1121315547
+    "population":1121263972
   },
   {
     "iso2":"V1",
     "country_name":"Pre-demographic dividend",
-    "population":1078224044
+    "population":1077143557
   },
   {
     "iso2":"S1",
@@ -217,27 +217,27 @@
   {
     "iso2":"ZG",
     "country_name":"Sub-Saharan Africa",
-    "population":1259889959
+    "population":1258809472
   },
   {
     "iso2":"ZF",
     "country_name":"Sub-Saharan Africa (excluding high income)",
-    "population":1131078494
+    "population":1258689699
   },
   {
     "iso2":"T6",
     "country_name":"Sub-Saharan Africa (IDA & IBRD countries)",
-    "population":1259889959
+    "population":1258809472
   },
   {
     "iso2":"XT",
     "country_name":"Upper middle income",
-    "population":2809097616
+    "population":3057927413
   },
   {
     "iso2":"1W",
     "country_name":"World",
-    "population":8064057930
+    "population":8062923417
   },
   {
     "iso2":"AF",
@@ -247,7 +247,7 @@
   {
     "iso2":"AL",
     "country_name":"Albania",
-    "population":2414095
+    "population":2411658
   },
   {
     "iso2":"DZ",
@@ -417,7 +417,7 @@
   {
     "iso2":"CA",
     "country_name":"Canada",
-    "population":40083484
+    "population":40049088
   },
   {
     "iso2":"KY",
@@ -567,7 +567,7 @@
   {
     "iso2":"FO",
     "country_name":"Faroe Islands",
-    "population":54414
+    "population":54398
   },
   {
     "iso2":"FJ",
@@ -926,7 +926,7 @@
   },
   {
     "iso2":"NR",
-    "country_name":"Nauru",
+    "country_name":"Naoero",
     "population":11875
   },
   {
@@ -1032,7 +1032,7 @@
   {
     "iso2":"PR",
     "country_name":"Puerto Rico (US)",
-    "population":3203792
+    "population":3203794
   },
   {
     "iso2":"QA",
@@ -1212,7 +1212,7 @@
   {
     "iso2":"TG",
     "country_name":"Togo",
-    "population":9304337
+    "population":8223850
   },
   {
     "iso2":"TO",
@@ -1267,12 +1267,12 @@
   {
     "iso2":"GB",
     "country_name":"United Kingdom",
-    "population":68492000
+    "population":68526000
   },
   {
     "iso2":"US",
     "country_name":"United States",
-    "population":336806231
+    "population":336755052
   },
   {
     "iso2":"UY",

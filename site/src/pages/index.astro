@@ -9,8 +9,8 @@ import Base from '../layouts/Base.astro';
         <h1>Global AI Adoption</h1>
         <p class="hero__subtitle">
           When AI is adopted, who gains agency and who loses it? This dashboard
-          tracks the answer across 115 countries, updated with each Anthropic
-          Economic Index release.
+          tracks the answer across <span id="country-count">119</span> countries,
+          updated with each Anthropic Economic Index release.
         </p>
       </div>
       <div class="chart-container">
@@ -34,16 +34,22 @@ import Base from '../layouts/Base.astro';
         </p>
         <p>
           Each dot is a country. The horizontal axis measures <strong>access</strong>:
-          how many people per capita are using Claude. The vertical axis measures
+          how much people use Claude per person, compared with the world
+          average. The vertical axis measures
           <strong>agency</strong>: whether those people co-create with AI or just
           issue commands. Bigger dots mean larger populations. Press play to
           watch countries shift between releases.
         </p>
         <p>
-          The early trend: agency is rising faster than access. Between September
-          2025 and March 2026, mean agency scores climbed 25% while per-capita
-          access barely moved. The gap between who has AI and who uses it well
-          is closing. The gap between who has AI and who doesn't is not.
+          The pattern so far: access and agency travel together. In the
+          <span data-stat="label">May 2026</span> data,
+          <span data-stat="aligned">97</span> of <span data-stat="total">119</span>
+          countries sit in Full Empowerment or Full Dependency. Only
+          <span data-stat="split">22</span> break the pattern, and that share has
+          held at about one in five in every wave since August 2025. Where AI
+          reaches more people, those people also tend to use it more actively.
+          That makes the exceptions the interesting cases: countries with more
+          agency than access, and countries with more access than agency.
         </p>
       </div>
     </div>
@@ -99,11 +105,13 @@ import Base from '../layouts/Base.astro';
 
   const REGION_ORDER = Object.keys(REGION_COLORS);
 
-  const RELEASE_LABELS = {
-    '2025_09_15': 'Sep 2025',
-    '2026_01_15': 'Jan 2026',
-    '2026_03_24': 'Mar 2026',
-  };
+  // Waves are labelled by the month the data was collected.
+  function waveLabel(wave) { return (wave.metadata && wave.metadata.label) || wave.release; }
+
+  function usageLabel(index) {
+    if (index == null) return '?';
+    return (index >= 10 ? index.toFixed(0) : index >= 1 ? index.toFixed(1) : index.toFixed(2)) + '×';
+  }
 
   // -----------------------------------------------------------------------
   // Load data
@@ -186,8 +194,11 @@ import Base from '../layouts/Base.astro';
     return REGION_ORDER.map(function (region) {
       var countries = byRegion[region] || [];
       return {
-        x: countries.map(function (c) { return c.access_score; }),
-        y: countries.map(function (c) { return c.agency_composite; }),
+        // Centre each wave on its own medians. Scores are rescaled within each
+        // wave, so raw levels jump between waves; position relative to the
+        // median is what the quadrants mean, and it stays comparable.
+        x: countries.map(function (c) { return c.access_score - wMed.x; }),
+        y: countries.map(function (c) { return c.agency_composite - wMed.y; }),
         text: countries.map(function (c) { return c.country_name; }),
         customdata: countries.map(function (c) {
           var pop = c.population || 0;
@@ -195,13 +206,12 @@ import Base from '../layouts/Base.astro';
                        : pop >= 1e6 ? (pop/1e6).toFixed(1) + 'M'
                        : pop >= 1e3 ? (pop/1e3).toFixed(0) + 'K'
                        : pop.toFixed(0);
-          var perCapita = pop > 0 ? (c.usage_count / pop * 1000000) : 0;
           return [
             c.iso3,
             normalizeRegion(c.region),
             popLabel,
-            perCapita.toFixed(0),
-            c.usage_count,
+            usageLabel(c.usage_index),
+            null,
             (c.co_creation != null ? (c.co_creation * 100).toFixed(0) + '%' : ''),
             (c.task_success_rate != null ? (c.task_success_rate * 100).toFixed(0) + '%' : ''),
           ];
@@ -218,8 +228,7 @@ import Base from '../layouts/Base.astro';
         hovertemplate:
           '<b>%{text}</b><br>' +
           '%{customdata[1]}  Pop: %{customdata[2]}<br>' +
-          '%{customdata[3]} conversations per 1M people<br>' +
-          '%{customdata[4]:,.0f} total conversations' +
+          'Usage per person: %{customdata[3]} world average' +
           '<extra></extra>',
       };
     });
@@ -236,12 +245,12 @@ import Base from '../layouts/Base.astro';
     }[region] || region;
   }
 
-  // Initial data: first wave
-  var initialTraces = buildTraces(waves[0]);
+  // Open on the latest wave; Play runs every wave from the first.
+  var initialTraces = buildTraces(waves[waves.length - 1]);
 
   // Frames for animation
   var frames = waves.map(function (wave) {
-    var label = RELEASE_LABELS[wave.release] || wave.release;
+    var label = waveLabel(wave);
     var traces = buildTraces(wave);
     return {
       name: label,
@@ -253,37 +262,30 @@ import Base from '../layouts/Base.astro';
   // Layout
   // -----------------------------------------------------------------------
 
-  // Compute axis ranges from all waves
+  // Axis ranges over all waves, in median-centred units (see buildTraces).
   var allX = [], allY = [];
   for (var w = 0; w < waves.length; w++) {
+    var med = waveMedians(waves[w]);
     for (var c = 0; c < waves[w].countries.length; c++) {
       var country = waves[w].countries[c];
-      if (country.access_score != null) allX.push(country.access_score);
-      if (country.agency_composite != null) allY.push(country.agency_composite);
+      if (country.access_score == null || country.agency_composite == null) continue;
+      allX.push(country.access_score - med.x);
+      allY.push(country.agency_composite - med.y);
     }
   }
-  var xMin = Math.min.apply(null, allX), xMax = Math.max.apply(null, allX);
-  var yMin = Math.min.apply(null, allY), yMax = Math.max.apply(null, allY);
 
-  // Medians for quadrant crosshairs (from latest wave)
-  var latestCountries = waves[waves.length - 1].countries.filter(function (c) {
-    return c.access_score != null && c.agency_composite != null;
-  });
-  var sortedX = latestCountries.map(function (c) { return c.access_score; }).sort(function (a, b) { return a - b; });
-  var sortedY = latestCountries.map(function (c) { return c.agency_composite; }).sort(function (a, b) { return a - b; });
-  var medianX = sortedX[Math.floor(sortedX.length / 2)];
-  var medianY = sortedY[Math.floor(sortedY.length / 2)];
-
-  // Symmetric ranges around the median so the crosshairs sit at the visual center
-  var xSpread = Math.max(xMax - medianX, medianX - xMin) * 1.15;
-  var ySpread = Math.max(yMax - medianY, medianY - yMin) * 1.15;
-  var xRangeMin = medianX - xSpread;
-  var xRangeMax = medianX + xSpread;
-  var yRangeMin = medianY - ySpread;
-  var yRangeMax = medianY + ySpread;
+  // Quadrant crosshairs sit at 0: each wave's own median split.
+  var medianX = 0;
+  var medianY = 0;
+  var xSpread = Math.max.apply(null, allX.map(Math.abs)) * 1.15;
+  var ySpread = Math.max.apply(null, allY.map(Math.abs)) * 1.15;
+  var xRangeMin = -xSpread;
+  var xRangeMax = xSpread;
+  var yRangeMin = -ySpread;
+  var yRangeMax = ySpread;
 
   var sliderSteps = waves.map(function (wave, i) {
-    var label = RELEASE_LABELS[wave.release] || wave.release;
+    var label = waveLabel(wave);
     return {
       method: 'animate',
       label: label,
@@ -394,7 +396,7 @@ import Base from '../layouts/Base.astro';
           args: [
             null,
             {
-              fromcurrent: true,
+              fromcurrent: false,
               frame: { duration: 1500, redraw: false },
               transition: { duration: 800, easing: 'cubic-in-out' },
               mode: 'immediate',
@@ -417,7 +419,7 @@ import Base from '../layouts/Base.astro';
     }],
 
     sliders: [{
-      active: 0,
+      active: waves.length - 1,
       pad: { t: 30, b: 10 },
       x: 0,
       len: 1.0,
@@ -425,7 +427,7 @@ import Base from '../layouts/Base.astro';
       y: -0.12,
       yanchor: 'top',
       currentvalue: {
-        prefix: 'Release: ',
+        prefix: 'Data: ',
         visible: true,
         xanchor: 'center',
         font: { family: 'JetBrains Mono, monospace', size: 12, color: 'rgba(235,230,220,0.85)' },
@@ -481,10 +483,33 @@ import Base from '../layouts/Base.astro';
   var latest = waves[waves.length - 1];
   var dateEnd = latest.metadata && latest.metadata.date_end;
   var el = document.getElementById('last-updated');
-  if (el && dateEnd) {
-    var releaseLabel = RELEASE_LABELS[latest.release] || latest.release;
-    el.textContent = 'Last updated: ' + releaseLabel + ' release (' + dateEnd + ')';
+  if (el && latest.metadata) {
+    el.textContent = 'Latest data: ' + waveLabel(latest) + ' (' + latest.metadata.sample + ')';
   }
+
+  // Fill the counts quoted in the explainer from the latest wave.
+  var latestRows = latest.countries.filter(function (c) {
+    return c.access_score != null && c.agency_composite != null;
+  });
+  var accSorted = latestRows.map(function (c) { return c.access_score; }).sort(function (a, b) { return a - b; });
+  var agSorted = latestRows.map(function (c) { return c.agency_composite; }).sort(function (a, b) { return a - b; });
+  var medAcc = accSorted[Math.floor(accSorted.length / 2)];
+  var medAg = agSorted[Math.floor(agSorted.length / 2)];
+  var aligned = latestRows.filter(function (c) {
+    return (c.access_score >= medAcc) === (c.agency_composite >= medAg);
+  }).length;
+  var stats = {
+    label: waveLabel(latest),
+    aligned: aligned,
+    total: latestRows.length,
+    split: latestRows.length - aligned,
+  };
+  document.querySelectorAll('[data-stat]').forEach(function (node) {
+    var key = node.getAttribute('data-stat');
+    if (stats[key] != null) node.textContent = stats[key];
+  });
+  var countEl = document.getElementById('country-count');
+  if (countEl) countEl.textContent = latestRows.length;
 })();
 </script>
 

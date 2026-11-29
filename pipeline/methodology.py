@@ -60,17 +60,124 @@ QUADRANT_LABELS = {
 # ---------------------------------------------------------------------------
 
 
+# Columns that identify the monthly schema introduced in release_2026_06_26.
+MONTHLY_SCHEMA_COLUMNS = frozenset({"geo_level", "category_name", "metric_id", "value"})
+
+# Monthly-schema collaboration metric suffix -> weekly-schema cluster name.
+MONTHLY_COLLAB_CLUSTERS = {
+    "directive": "directive",
+    "feedback_loop": "feedback loop",
+    "task_iteration": "task iteration",
+    "learning": "learning",
+    "validation": "validation",
+    "none": "none",
+}
+
+# Monthly usage index anchoring: countries at or above this share of usage
+# have precise published shares, and at least this many must exist.
+ANCHOR_MIN_USAGE_SHARE = 0.01
+MIN_ANCHOR_COUNTRIES = 5
+
+# ISO-3 codes that pycountry does not know.
+ISO3_TO_ISO2_EXCEPTIONS = {"XKX": "XK"}
+
+
+def is_monthly_schema(df: pd.DataFrame) -> bool:
+    """True for the monthly schema (release_2026_06_26 onward)."""
+    return MONTHLY_SCHEMA_COLUMNS.issubset(df.columns)
+
+
+def split_periods(df: pd.DataFrame) -> list[tuple[str, str, pd.DataFrame]]:
+    """Split a raw release into its collection periods.
+
+    Weekly-schema releases hold one period and carry no date columns, so they
+    come back as a single part with empty dates; the caller takes the dates
+    from the file name. Monthly-schema releases hold one or more calendar
+    months, each returned separately.
+
+    Returns:
+        List of (date_start, date_end, part) in chronological order.
+    """
+    if not is_monthly_schema(df):
+        return [("", "", df)]
+    periods = df[["date_start", "date_end"]].drop_duplicates().sort_values("date_start")
+    return [
+        (str(row.date_start), str(row.date_end), df[df["date_start"] == row.date_start])
+        for row in periods.itertuples()
+    ]
+
+
+def _iso3_to_iso2(code: str) -> str | None:
+    import pycountry
+
+    if code in ISO3_TO_ISO2_EXCEPTIONS:
+        return ISO3_TO_ISO2_EXCEPTIONS[code]
+    country = pycountry.countries.get(alpha_3=code)
+    return country.alpha_2 if country else None
+
+
+def _extract_monthly_metrics(df: pd.DataFrame) -> pd.DataFrame:
+    """Extract country metrics from one period of the monthly schema.
+
+    The monthly schema publishes shares, not conversation counts, so
+    usage_count is absent and access comes from usage_share alone.
+    Task success is no longer published.
+    """
+    country = df[(df["geo_level"] == "country") & (df["category_name"] == "overall")]
+    wide = country.pivot_table(
+        index="geo_id", columns="metric_id", values="value", aggfunc="first"
+    )
+
+    records: list[dict[str, Any]] = []
+    for iso3, row in wide.iterrows():
+        if pd.isna(row.get("usage_pct")):
+            continue
+        iso2 = _iso3_to_iso2(str(iso3))
+        if iso2 is None:
+            logger.warning("Unmapped ISO-3 code in monthly data: %s", iso3)
+            continue
+        record: dict[str, Any] = {
+            "geo_id": iso2,
+            "usage_share": row["usage_pct"] / 100.0,
+            # Published to two decimals like usage_pct, but its values are
+            # larger, so its rounding error is far smaller (<4% vs up to 25%).
+            "usage_index_working_age": row.get("usage_per_capita_index"),
+        }
+        for suffix, cluster in MONTHLY_COLLAB_CLUSTERS.items():
+            value = row.get(f"collaboration_{suffix}_pct")
+            if pd.notna(value):
+                record[f"collab_{cluster}"] = value / 100.0
+        for use_case in ("coursework", "work", "personal"):
+            value = row.get(f"use_case_{use_case}_pct")
+            if pd.notna(value):
+                record[f"usecase_{use_case}"] = value / 100.0
+        education = row.get("human_education_years_mean")
+        if pd.notna(education):
+            record["education_years_mean"] = education
+        records.append(record)
+
+    result = pd.DataFrame(records)
+    logger.info("Extracted monthly-schema metrics for %d countries", len(result))
+    return result
+
+
 def extract_country_metrics(df: pd.DataFrame) -> pd.DataFrame:
     """Extract country-level metrics from a long-format AEI raw CSV.
 
-    Args:
-        df: Raw AEI DataFrame with columns: geo_id, geography, facet,
-            level, variable, cluster_name, value.
+    Handles both schemas: the weekly schema (geography/facet/variable
+    columns, through release_2026_03_24) and the monthly schema
+    (geo_level/metric_id columns, from release_2026_06_26). A monthly
+    release must be split with split_periods() first.
 
     Returns:
-        Wide DataFrame indexed by geo_id (ISO-2) with columns for each
-        metric needed by the methodology.
+        Wide DataFrame with one row per country, geo_id as ISO-2, and
+        columns for each metric needed by the methodology.
     """
+    if is_monthly_schema(df):
+        if df["date_start"].nunique() > 1:
+            raise ValueError("Monthly data spans several periods; split it first")
+        return _extract_monthly_metrics(df)
+
     country = df[(df["geography"] == "country") & (df["level"] == 0)].copy()
 
     records: list[dict[str, Any]] = []
@@ -85,6 +192,10 @@ def extract_country_metrics(df: pd.DataFrame) -> pd.DataFrame:
             record["usage_count"] = usage["value"].iloc[0]
         else:
             continue  # Skip countries with no usage data
+
+        share = group[(group["facet"] == "country") & (group["variable"] == "usage_pct")]
+        if len(share) > 0:
+            record["usage_share"] = share["value"].iloc[0] / 100.0
 
         # Collaboration cluster percentages
         collab = group[
@@ -126,6 +237,15 @@ def extract_country_metrics(df: pd.DataFrame) -> pd.DataFrame:
         records.append(record)
 
     result = pd.DataFrame(records)
+
+    # usage_pct is rounded to two decimals, which distorts small countries.
+    # Recover the sample size from the largest country (least rounding) and
+    # derive exact shares from the counts.
+    if "usage_share" in result.columns and len(result) > 0:
+        top = result.loc[result["usage_count"].idxmax()]
+        sample_size = top["usage_count"] / top["usage_share"]
+        result["usage_share"] = result["usage_count"] / sample_size
+
     logger.info("Extracted metrics for %d countries", len(result))
     return result
 
@@ -231,17 +351,41 @@ def compute_agency_composite(df: pd.DataFrame) -> pd.DataFrame:
 def compute_access_score(
     df: pd.DataFrame,
     population: pd.DataFrame,
+    working_age: pd.DataFrame | None = None,
 ) -> pd.DataFrame:
-    """Compute the access score (log per-capita usage).
+    """Compute the access score: log per-capita usage relative to the world.
+
+    access = log10(usage_share / population_share)
+
+    usage_share is the country's share of all sampled conversations and
+    population_share its share of world population. 0 means the world
+    average per person; 1 means ten times it.
+
+    The paper's form, log10(usage_count / population), differs from this by
+    log10(sample_size / world_population), a constant within a release. So
+    rankings and median-split quadrants are identical. The relative form is
+    needed because the monthly schema publishes shares, not counts. It is
+    also more honest across releases: every release samples a similar
+    number of conversations, so absolute per-capita counts cannot grow.
 
     Args:
-        df: Country metrics DataFrame with usage_count.
-        population: DataFrame with columns: iso2, population.
+        df: Country metrics DataFrame with usage_share.
+        population: DataFrame with columns: iso2, population. The World
+            Bank aggregate "1W" (World) supplies world population.
+        working_age: DataFrame with columns: iso2, working_age_share (percent
+            of population aged 15-64), including "1W". Needed for monthly
+            data, whose precise usage index is per working-age person; it is
+            converted back to the total-population basis the paper uses.
 
     Returns:
-        DataFrame with added columns: population, usage_per_capita,
-        access_score.
+        DataFrame with added columns: population, usage_index (1.0 = world
+        average per person), access_score.
     """
+    world = population.loc[population["iso2"] == "1W", "population"]
+    if len(world) == 0:
+        raise ValueError("Population data lacks the World aggregate (iso2 '1W')")
+    world_population = float(world.iloc[0])
+
     result = df.merge(
         population[["iso2", "population"]],
         left_on="geo_id",
@@ -251,11 +395,49 @@ def compute_access_score(
     if "iso2" in result.columns:
         result = result.drop(columns=["iso2"])
 
-    result["usage_per_capita"] = result["usage_count"] / result["population"]
+    result["usage_index"] = result["usage_share"] / (result["population"] / world_population)
 
-    # Log-transform (add small epsilon to avoid log(0))
-    result["access_score"] = result["usage_per_capita"].apply(
-        lambda x: math.log10(x + 1e-12) if pd.notna(x) and x > 0 else np.nan
+    if "usage_index_working_age" in result.columns:
+        if working_age is None:
+            raise ValueError("Monthly data needs working-age population shares")
+        world_wa = working_age.loc[working_age["iso2"] == "1W", "working_age_share"]
+        if len(world_wa) == 0:
+            raise ValueError("Working-age data lacks the World aggregate (iso2 '1W')")
+        result = result.merge(
+            working_age[["iso2", "working_age_share"]],
+            left_on="geo_id",
+            right_on="iso2",
+            how="left",
+        ).drop(columns=["iso2"])
+        converted = result["usage_index_working_age"] * (
+            result["working_age_share"] / float(world_wa.iloc[0])
+        )
+        # Anthropic's index is relative to the population of the countries it
+        # covers, not the world, so its level is off by a constant factor.
+        # Countries with >= 1% of usage have precise shares (rounding < 0.5%);
+        # anchor the level on them and keep the index's precision elsewhere.
+        anchors = result["usage_share"] >= ANCHOR_MIN_USAGE_SHARE
+        ratio = (result.loc[anchors, "usage_index"] / converted[anchors]).dropna()
+        if len(ratio) < MIN_ANCHOR_COUNTRIES:
+            raise ValueError(
+                f"Only {len(ratio)} countries with >= {ANCHOR_MIN_USAGE_SHARE:.0%} "
+                "of usage; cannot anchor the usage index"
+            )
+        scale = float(ratio.median())
+        logger.info(
+            "Anchored usage index on %d countries: scale %.3f (spread %.3f-%.3f)",
+            len(ratio),
+            scale,
+            ratio.min(),
+            ratio.max(),
+        )
+        converted = converted * scale
+        # Fall back to the share-based index where the conversion is missing.
+        result["usage_index"] = converted.where(converted.notna(), result["usage_index"])
+        result = result.drop(columns=["working_age_share"])
+
+    result["access_score"] = result["usage_index"].apply(
+        lambda x: math.log10(x) if pd.notna(x) and x > 0 else np.nan
     )
 
     logger.info(
@@ -401,16 +583,27 @@ def map_iso2_to_iso3(df: pd.DataFrame) -> pd.DataFrame:
 def fetch_world_bank_population(year: int = 2023) -> pd.DataFrame:
     """Fetch country population data from the World Bank API.
 
-    Args:
-        year: The year for population data.
+    Returns:
+        DataFrame with columns: iso2, country_name, population.
+    """
+    return _fetch_world_bank_indicator("SP.POP.TOTL", "population", year)
+
+
+def fetch_world_bank_working_age_share(year: int = 2023) -> pd.DataFrame:
+    """Fetch the percent of population aged 15-64 from the World Bank API.
 
     Returns:
-        DataFrame with columns: iso2, iso3, country_name, population.
+        DataFrame with columns: iso2, country_name, working_age_share.
     """
+    return _fetch_world_bank_indicator("SP.POP.1564.TO.ZS", "working_age_share", year)
+
+
+def _fetch_world_bank_indicator(indicator: str, column: str, year: int) -> pd.DataFrame:
+    """Fetch one World Bank indicator for every country and aggregate."""
     import requests
 
     url = (
-        f"https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL"
+        f"https://api.worldbank.org/v2/country/all/indicator/{indicator}"
         f"?format=json&per_page=400&date={year}"
     )
 
@@ -430,7 +623,7 @@ def fetch_world_bank_population(year: int = 2023) -> pd.DataFrame:
                     {
                         "iso2": record["country"]["id"],
                         "country_name": record["country"]["value"],
-                        "population": record["value"],
+                        column: record["value"],
                     }
                 )
 
@@ -440,7 +633,7 @@ def fetch_world_bank_population(year: int = 2023) -> pd.DataFrame:
         page += 1
 
     result = pd.DataFrame(all_records)
-    logger.info("Fetched population data for %d countries (year=%d)", len(result), year)
+    logger.info("Fetched %s for %d countries (year=%d)", indicator, len(result), year)
     return result
 
 
@@ -496,6 +689,7 @@ def process_release(
     raw_df: pd.DataFrame,
     population: pd.DataFrame,
     release_id: str,
+    working_age: pd.DataFrame | None = None,
 ) -> pd.DataFrame:
     """Run the full methodology pipeline on a single AEI release.
 
@@ -511,13 +705,15 @@ def process_release(
     # Extract wide-format metrics
     metrics = extract_country_metrics(raw_df)
 
-    # Filter by minimum observations
-    metrics = metrics[metrics["usage_count"] >= MIN_OBSERVATIONS].copy()
-    logger.info(
-        "After MIN_OBSERVATIONS filter (%d): %d countries",
-        MIN_OBSERVATIONS,
-        len(metrics),
-    )
+    # Filter by minimum observations. The monthly schema has no counts;
+    # Anthropic applies its own sample floor before publishing a country.
+    if "usage_count" in metrics.columns:
+        metrics = metrics[metrics["usage_count"] >= MIN_OBSERVATIONS].copy()
+        logger.info(
+            "After MIN_OBSERVATIONS filter (%d): %d countries",
+            MIN_OBSERVATIONS,
+            len(metrics),
+        )
 
     # Add ISO-3 codes and names
     metrics = map_iso2_to_iso3(metrics)
@@ -526,7 +722,7 @@ def process_release(
     metrics = compute_agency_composite(metrics)
 
     # Compute access score
-    metrics = compute_access_score(metrics, population)
+    metrics = compute_access_score(metrics, population, working_age)
 
     # Filter out microstates where per-capita metrics are unreliable
     before = len(metrics)
