@@ -11,7 +11,7 @@ const notes = [
     period: 'April and May 2026 data',
     body: [
       'Anthropic changed the format. Each wave now covers a full calendar month and includes Cowork as well as chat. The release also drops task success, so agency rests on three inputs instead of four. Botswana, Congo, Namibia, and Trinidad and Tobago join the map.',
-      'Mongolia is the standout. Its usage per person rose from 0.56 times the world average in February to 1.64 times in May, the largest access gain of any country. Its agency ranks last in both April and May. 43% of its conversations are one-shot directives, the second-highest share after Zimbabwe, and a third of its use is coursework. Uzbekistan, second from the bottom on agency, shows the same shape. The pattern holds across three waves, so it reads as a young, fast-growing user base rather than noise.',
+      'Mongolia is the standout. Its usage per person rose from 0.56 times the world average in February to 1.64 times in May, the largest access gain of any country. Its agency ranks last in both April and May. 43% of its conversations are one-shot directives, the second-highest share after Zimbabwe, and a third of its use is coursework. Uzbekistan, second from the bottom on agency, shows the same shape. The pattern holds across three waves, so it is not noise. But ChatGPT messages from Mongolia look ordinary (see <a href="/compare">Beyond Claude</a>), so the pattern belongs to the people using Claude there, not to the country as a whole.',
       'Several large countries changed quadrant across the sampling switch. Argentina, Colombia, and Peru moved into Full Empowerment. Indonesia, Algeria, and Morocco moved into Elite Empowerment. Brazil and Saudi Arabia moved into Passive Dependency. Some of this movement comes from the new sample rather than new behaviour, so treat these moves with care until a second release on the monthly format confirms them.',
     ],
   },
@@ -112,7 +112,7 @@ const notes = [
             <p class="update__period">{n.period}</p>
           </header>
           <div class="update__stats" data-stats></div>
-          {n.body.map((para) => <p>{para}</p>)}
+          {n.body.map((para) => <p set:html={para} />)}
           <div class="update__movers" data-movers></div>
         </article>
       ))}

@@ -1,0 +1,311 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Beyond Claude" description="Does the AI Matrix's Claude-only view match Microsoft's and OpenAI's country data? A cross-check of access and agency.">
+  <section class="container page-content">
+    <div class="prose frost">
+      <h1>Beyond Claude</h1>
+      <p class="lede">
+        The AI Matrix measures one platform. Microsoft and OpenAI now publish
+        country data too. This page checks whether they tell the same story.
+      </p>
+
+      <h2>Access: three vendors, one ranking</h2>
+      <p>
+        Microsoft counts the share of people aged 15 to 64 who used any
+        generative AI product. OpenAI ranks countries by ChatGPT messages per
+        person. Neither number measures Claude, yet both rank countries almost
+        the same way our access score does.
+      </p>
+      <div class="stats" id="access-stats"></div>
+      <div id="chart-access" class="chart"></div>
+      <p class="caption">
+        Each dot is a country, Microsoft data for June 2026 against Claude data
+        for May 2026. Both axes use a log scale. Dots above the line use Claude
+        more than their overall AI use predicts.
+      </p>
+      <p>
+        Claude use climbs faster than AI use in general. Where twice as many
+        people use AI, people use Claude about three times as much. Some
+        countries sit well off that line. Armenia, Ukraine, Tunisia, and Sri
+        Lanka use Claude far more than their overall AI use predicts. Zambia,
+        Jordan, Vietnam, India, and South Africa use it far less, so their low
+        access scores understate how much AI reaches people there.
+      </p>
+      <p>
+        For the quadrants, what matters is which side of the median a country
+        falls on. Most countries land on the same side whichever source you use.
+        Kuwait, Lebanon, Mongolia, and Tunisia switch sides under both other
+        sources. Their access position reflects Claude in particular.
+      </p>
+
+      <h2>Agency: delegation shows up on ChatGPT too</h2>
+      <p>
+        OpenAI labels each message as asking for information, asking ChatGPT to
+        do a task, or expressing something. That is not the same as our agency
+        score, but it comes close to one input. Countries where people give
+        Claude one-shot directives also ask ChatGPT to do tasks for them more
+        often.
+      </p>
+      <div class="stats" id="agency-stats"></div>
+      <div id="chart-agency" class="chart"></div>
+      <p class="caption">
+        Share of consumer ChatGPT messages that ask it to do a task (April and
+        May 2026) against the share of Claude conversations that are one-shot
+        directives (May 2026).
+      </p>
+      <p>
+        Greece and Japan delegate less than most countries on both platforms.
+        Bolivia and Nigeria delegate more than most on both. Mongolia is the
+        exception. It has the second-highest directive share on Claude, but its
+        ChatGPT messages sit near the middle. Its low agency belongs to the
+        people using Claude there, not to the country as a whole.
+      </p>
+
+      <h2>What this means for the matrix</h2>
+      <ul>
+        <li>
+          <strong>The access ranking holds.</strong> A country's place on the
+          horizontal axis mostly reflects AI reach in general, not only Claude's
+          market share.
+        </li>
+        <li>
+          <strong>The agency signal is not a Claude quirk.</strong> The pattern
+          of delegation appears in a second, much larger user base.
+        </li>
+        <li>
+          <strong>Check outliers against other sources.</strong> When a country
+          looks unusual, see whether ChatGPT and Microsoft agree before reading
+          much into it.
+        </li>
+      </ul>
+
+      <h2>Caveats</h2>
+      <ul>
+        <li>The three sources measure different things over slightly different months.</li>
+        <li>
+          Microsoft reports one shared regional value for several groups of
+          countries, mostly in Africa. We leave those out of every comparison.
+        </li>
+        <li>
+          OpenAI's data covers consumer accounts aged 18 and over, excludes
+          enterprise use, and adds random noise to protect privacy. It publishes
+          only the per-capita rank, not the rate.
+        </li>
+        <li>OpenAI does not operate in China or Russia, and neither does Claude.</li>
+      </ul>
+
+      <h2>Sources</h2>
+      <ul class="sources">
+        <li>
+          Microsoft AI Economy Institute,
+          <a href="https://github.com/microsoft/ai-diffusion-report" target="_blank" rel="noopener">Global AI Diffusion Report</a>,
+          Q2 2026 edition. MIT licence.
+        </li>
+        <li>
+          <a href="https://openai.com/signals/data/" target="_blank" rel="noopener">OpenAI Signals v3.0</a>
+          (Chatterji, Cunningham, Deming, Hitzig, Johnston, Richmond, Ong, Shan,
+          Wadman, 2026). CC BY 4.0.
+        </li>
+        <li>
+          Anthropic Economic Index, as processed on this site. See
+          <a href="/methodology">Methodology</a>.
+        </li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<script is:inline src="https://cdn.plot.ly/plotly-2.35.3.min.js"></script>
+<script is:inline>
+(async function () {
+  var waves, ext;
+  try {
+    var res = await Promise.all([fetch('/data/waves.json'), fetch('/data/external.json')]);
+    waves = await res[0].json();
+    ext = await res[1].json();
+  } catch (err) {
+    console.error('Could not load comparison data', err);
+    return;
+  }
+  var wave = waves.filter(function (w) { return w.release === ext.claude_wave; })[0];
+  if (!wave) { console.error('Claude wave ' + ext.claude_wave + ' not found'); return; }
+
+  var byIso = {};
+  ext.countries.forEach(function (c) { byIso[c.iso3] = c; });
+  var claude = wave.countries.filter(function (c) { return c.access_score != null && byIso[c.iso3]; });
+
+  var SHORT = {
+    'Korea, Republic of': 'South Korea', 'Viet Nam': 'Vietnam', 'Moldova, Republic of': 'Moldova',
+    'Bolivia, Plurinational State of': 'Bolivia', 'Tanzania, United Republic of': 'Tanzania',
+    'Iran, Islamic Republic of': 'Iran', 'Taiwan, Province of China': 'Taiwan',
+  };
+  function name(c) { return SHORT[c.country_name] || c.country_name; }
+
+  function rank(v) {
+    var idx = v.map(function (x, i) { return i; }).sort(function (a, b) { return v[a] - v[b]; });
+    var r = new Array(v.length);
+    idx.forEach(function (i, k) { r[i] = k; });
+    return r;
+  }
+  function pearson(x, y) {
+    var n = x.length, mx = 0, my = 0;
+    for (var i = 0; i < n; i++) { mx += x[i]; my += y[i]; }
+    mx /= n; my /= n;
+    var sxy = 0, sxx = 0, syy = 0;
+    for (var j = 0; j < n; j++) { sxy += (x[j] - mx) * (y[j] - my); sxx += (x[j] - mx) * (x[j] - mx); syy += (y[j] - my) * (y[j] - my); }
+    return sxy / Math.sqrt(sxx * syy);
+  }
+  function spearman(x, y) { return pearson(rank(x), rank(y)); }
+  function median(v) { var s = v.slice().sort(function (a, b) { return a - b; }); return s[Math.floor(s.length / 2)]; }
+  function sameSide(a, b) {
+    var ma = median(a), mb = median(b), n = 0;
+    for (var i = 0; i < a.length; i++) if ((a[i] >= ma) === (b[i] >= mb)) n++;
+    return n;
+  }
+  function tiles(id, items) {
+    document.getElementById(id).innerHTML = items.map(function (t) {
+      return '<div class="stat"><span class="stat__label">' + t[0] + '</span><span class="stat__value">' + t[1] + '</span></div>';
+    }).join('');
+  }
+
+  // Access
+  var ms = claude.filter(function (c) { var e = byIso[c.iso3]; return e.ms_user_share != null && !e.ms_shared; });
+  var oa = claude.filter(function (c) { return byIso[c.iso3].openai_rank != null; });
+  var msX = ms.map(function (c) { return byIso[c.iso3].ms_user_share; });
+  var msY = ms.map(function (c) { return c.access_score; });
+  var oaX = oa.map(function (c) { return -byIso[c.iso3].openai_rank; });
+  var oaY = oa.map(function (c) { return c.access_score; });
+  tiles('access-stats', [
+    ['Rank correlation with Microsoft', spearman(msX, msY).toFixed(2)],
+    ['Same side of median', sameSide(msX, msY) + ' of ' + ms.length],
+    ['Rank correlation with OpenAI', spearman(oaX, oaY).toFixed(2)],
+    ['Same side of median', sameSide(oaX, oaY) + ' of ' + oa.length],
+  ]);
+
+  // Least-squares line of log10(Claude usage index) on log10(Microsoft share).
+  var lx = msX.map(Math.log10);
+  var n = lx.length, mx = lx.reduce(function (a, b) { return a + b; }, 0) / n, my = msY.reduce(function (a, b) { return a + b; }, 0) / n;
+  var sxy = 0, sxx = 0;
+  for (var i = 0; i < n; i++) { sxy += (lx[i] - mx) * (msY[i] - my); sxx += (lx[i] - mx) * (lx[i] - mx); }
+  var slope = sxy / sxx, icpt = my - slope * mx;
+  var resid = ms.map(function (c, k) { return msY[k] - (icpt + slope * lx[k]); });
+  var order = resid.map(function (r, k) { return k; }).sort(function (a, b) { return resid[a] - resid[b]; });
+  var labelled = order.slice(0, 4).concat(order.slice(-4));
+  var xMin = Math.min.apply(null, msX), xMax = Math.max.apply(null, msX);
+
+  var FONT = { color: 'rgba(240,237,230,0.95)', family: 'Instrument Sans, system-ui, sans-serif', size: 11 };
+  var MONO = { family: 'JetBrains Mono, monospace', size: 10 };
+  var HOVER = { font: { family: 'JetBrains Mono, monospace', size: 11, color: '#f0ede6' }, bgcolor: 'rgba(10,10,14,0.95)', bordercolor: 'rgba(235,230,220,0.3)' };
+  var GRID = 'rgba(235,230,220,0.06)';
+  var isPhone = window.matchMedia('(max-width: 600px)').matches;
+  var CONFIG = { responsive: true, displayModeBar: false };
+
+  // On log axes Plotly places annotations in log10 units.
+  function labels(rows, xs, ys, picks, log) {
+    return picks.map(function (k) {
+      return { x: log ? Math.log10(xs[k]) : xs[k], y: log ? Math.log10(ys[k]) : ys[k], text: name(rows[k]), showarrow: false, xanchor: 'left', xshift: 7,
+        font: { size: 10, color: 'rgba(240,237,230,0.85)' } };
+    });
+  }
+
+  Plotly.newPlot('chart-access', [
+    { type: 'scatter', mode: 'lines', x: [xMin, xMax], y: [icpt + slope * Math.log10(xMin), icpt + slope * Math.log10(xMax)].map(function (v) { return Math.pow(10, v); }),
+      line: { color: 'rgba(235,230,220,0.35)', width: 1, dash: 'dot' }, hoverinfo: 'skip', showlegend: false },
+    { type: 'scatter', mode: 'markers', x: msX, y: ms.map(function (c) { return c.usage_index; }),
+      text: ms.map(name), marker: { size: 9, color: '#60a5fa', opacity: 0.8, line: { color: '#16171c', width: 1 } },
+      hovertemplate: '<b>%{text}</b><br>Any AI: %{x:.0%} of adults<br>Claude: %{y:.2f}× world average<extra></extra>', showlegend: false },
+  ], {
+    plot_bgcolor: '#16171c', paper_bgcolor: '#16171c', font: FONT, hoverlabel: HOVER,
+    margin: { l: 60, r: 20, t: 16, b: 56 }, height: isPhone ? 380 : 460,
+    xaxis: { type: 'log', title: 'Microsoft: share of adults using any AI', tickvals: [0.05, 0.1, 0.2, 0.3, 0.5, 0.7], tickformat: '.0%', tickfont: MONO, gridcolor: GRID },
+    yaxis: { type: 'log', title: 'Claude use per person (× world)', tickvals: [0.1, 0.2, 0.5, 1, 2, 5, 10], ticktext: ['0.1×', '0.2×', '0.5×', '1×', '2×', '5×', '10×'], tickfont: MONO, gridcolor: GRID },
+    annotations: isPhone ? [] : labels(ms, msX, ms.map(function (c) { return c.usage_index; }), labelled, true),
+  }, CONFIG);
+
+  // Agency
+  var ag = claude.filter(function (c) { return byIso[c.iso3].openai_doing != null && c.collab_directive != null; });
+  var agX = ag.map(function (c) { return byIso[c.iso3].openai_doing; });
+  var agY = ag.map(function (c) { return c.collab_directive; });
+  tiles('agency-stats', [
+    ['Rank correlation, doing vs directive', spearman(agX, agY).toFixed(2)],
+    ['Countries compared', ag.length],
+  ]);
+  var picks = [];
+  ['JPN', 'GRC', 'BOL', 'NGA', 'MNG', 'USA', 'IND'].forEach(function (iso) {
+    for (var k = 0; k < ag.length; k++) if (ag[k].iso3 === iso) picks.push(k);
+  });
+  var mongolia = ag.map(function (c) { return c.iso3 === 'MNG'; });
+  Plotly.newPlot('chart-agency', [
+    { type: 'scatter', mode: 'markers', x: agX, y: agY, text: ag.map(name),
+      marker: { size: 9, color: mongolia.map(function (m) { return m ? '#fbbf24' : '#34d399'; }), opacity: 0.8, line: { color: '#16171c', width: 1 } },
+      hovertemplate: '<b>%{text}</b><br>ChatGPT doing: %{x:.0%}<br>Claude directive: %{y:.0%}<extra></extra>', showlegend: false },
+  ], {
+    plot_bgcolor: '#16171c', paper_bgcolor: '#16171c', font: FONT, hoverlabel: HOVER,
+    margin: { l: 60, r: 20, t: 16, b: 56 }, height: isPhone ? 380 : 460,
+    xaxis: { title: 'ChatGPT: share of messages asking it to do a task', tickformat: '.0%', tickfont: MONO, gridcolor: GRID, zeroline: false },
+    yaxis: { title: 'Claude: directive share', tickformat: '.0%', tickfont: MONO, gridcolor: GRID, zeroline: false },
+    annotations: labels(ag, agX, agY, picks),
+  }, CONFIG);
+})();
+</script>
+
+<style>
+  .page-content {
+    padding-block: var(--space-lg);
+  }
+
+  .prose {
+    max-width: var(--max-width-prose);
+    margin: 0 auto;
+  }
+
+  .lede {
+    font-size: var(--text-h3);
+    color: var(--text-secondary);
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--space-sm);
+    margin: var(--space-md) 0;
+  }
+
+  .stats :global(.stat) {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: var(--space-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stats :global(.stat__label) {
+    font-size: var(--text-small);
+    color: var(--text-muted);
+  }
+
+  .stats :global(.stat__value) {
+    font-family: var(--font-mono);
+    font-size: var(--text-body);
+  }
+
+  .chart {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    min-width: 0;
+  }
+
+  .caption {
+    font-size: var(--text-small);
+    color: var(--text-muted);
+  }
+
+  .sources li {
+    font-size: var(--text-small);
+  }
+</style>
