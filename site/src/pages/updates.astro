@@ -121,6 +121,8 @@ const research = [
 
 // One timeline, newest first.
 const entries = [...releases, ...research].sort((a, b) => b.date.localeCompare(a.date));
+const fmtShort = (d) =>
+  new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 const fmtDate = (d) =>
   new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
@@ -138,14 +140,16 @@ const fmtDate = (d) =>
 
     <details class="toc frost" open>
       <summary class="toc__heading">On this page</summary>
+      <div class="toc__scroll">
       <ol class="toc__list">
         <li><a href="#reading">Reading the movements</a></li>
         {entries.map((n) => (
           <li data-toc-release={n.kind === 'release' ? n.release : undefined} class={`toc__item toc__item--${n.kind}`}>
-            <a href={`#${n.id}`}>{n.title}<span class="toc__period">{n.kind === 'release' ? n.period : `Research · ${fmtDate(n.date)}`}</span></a>
+            <a href={`#${n.id}`}>{n.title}<span class="toc__period">{n.kind === 'release' ? n.period : `Research · ${fmtShort(n.date)}`}</span></a>
           </li>
         ))}
       </ol>
+      </div>
     </details>
 
     <div class="updates-main">
@@ -667,7 +671,7 @@ const fmtDate = (d) =>
   /* Wide screens: the TOC floats beside the content. */
   @media (min-width: 1180px) {
     .updates-layout {
-      grid-template-columns: 200px minmax(0, var(--max-width-prose));
+      grid-template-columns: 220px minmax(0, var(--max-width-prose));
       grid-template-areas: 'toc header' 'toc main';
       justify-content: center;
       column-gap: var(--space-lg);
@@ -694,8 +698,17 @@ const fmtDate = (d) =>
       top: 80px;
       align-self: start;
       grid-row: 1 / span 2;
-      max-height: calc(100vh - 100px);
+    }
+
+    /* Scroll inside the frosted box, never the box itself: its backdrop
+       extends past its edges and would otherwise add scrollbars. Only short
+       viewports need the scroll at all. */
+    .toc__scroll {
+      max-height: calc(100vh - 150px);
       overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
     }
   }
 
