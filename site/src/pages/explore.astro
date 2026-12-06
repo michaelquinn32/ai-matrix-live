@@ -23,13 +23,23 @@ import Base from '../layouts/Base.astro';
     <p>
       Select a country to see how its metrics have changed across Anthropic
       Economic Index releases. Click a country on the map or use the dropdown.
+      Pick a benchmark to draw it beside the country in every chart.
     </p>
 
     <div class="controls">
-      <label for="country-select" class="sr-only">Select a country</label>
-      <select id="country-select">
-        <option value="">Select a country...</option>
-      </select>
+      <div class="control">
+        <label for="country-select" class="control__label">Country</label>
+        <select id="country-select">
+          <option value="">Select a country...</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="benchmark-select" class="control__label">Compare with</label>
+        <select id="benchmark-select">
+          <option value="WORLD">World average</option>
+          <option value="NONE">No benchmark</option>
+        </select>
+      </div>
     </div>
 
     <div id="country-summary" class="country-summary" style="display:none;">
@@ -51,9 +61,18 @@ import Base from '../layouts/Base.astro';
         coursework, professional work, or personal tasks. <strong>Collaboration
         Pattern</strong> measures whether interactions are co-creative (iterating,
         learning, validating) or purely directive. <strong>Usage per person</strong>
-        compares the country's use of Claude with the world average. The dashed
-        line marks April 2026, when Anthropic switched from one-week samples of
-        Claude.ai to calendar months that also include Cowork.
+        compares the country's use of Claude with the world average. The shaded
+        band covers releases built from one-week samples of Claude.ai. From
+        April 2026, Anthropic samples calendar months that also include Cowork,
+        so values on either side of the band edge are not directly comparable.
+      </p>
+      <p id="benchmark-note">
+        The benchmark appears as dotted lines and faded bars. The world
+        average weights each country by its share of Claude conversations, so
+        large users such as the United States count for more. It covers only
+        the countries in the index. On rank, the world benchmark is the median
+        country, which is also the quadrant boundary. On usage per person, the
+        world average is 1× by definition.
       </p>
     </div>
     <div class="panels" id="panels" style="display:none;">
@@ -127,6 +146,41 @@ import Base from '../layouts/Base.astro';
     opt.textContent = sorted[i][1];
     select.appendChild(opt);
   }
+
+  // Benchmark options: world average, the United States pinned, then every country.
+  var benchSelect = document.getElementById('benchmark-select');
+  if (countryMap.USA) {
+    var usOpt = document.createElement('option');
+    usOpt.value = 'USA';
+    usOpt.textContent = countryMap.USA;
+    benchSelect.insertBefore(usOpt, benchSelect.options[1]);
+  }
+  var benchGroup = document.createElement('optgroup');
+  benchGroup.label = 'All countries';
+  sorted.forEach(function(entry) {
+    var o = document.createElement('option');
+    o.value = entry[0];
+    o.textContent = entry[1];
+    benchGroup.appendChild(o);
+  });
+  benchSelect.appendChild(benchGroup);
+
+  // Conversation-weighted mean of a share across the countries in one wave.
+  function worldMean(wave, field) {
+    var num = 0, den = 0;
+    wave.countries.forEach(function(c) {
+      if (c[field] == null || c.usage_share == null) return;
+      num += c[field] * c.usage_share;
+      den += c.usage_share;
+    });
+    return den > 0 ? num / den : null;
+  }
+  var WORLD_FIELDS = ['co_creation', 'collab_directive', 'usecase_coursework', 'usecase_work', 'usecase_personal'];
+  var worldRows = waves.map(function(w) {
+    var row = { iso3: 'WORLD', country_name: 'World average', usage_index: 1 };
+    WORLD_FIELDS.forEach(function(f) { row[f] = worldMean(w, f); });
+    return row;
+  });
 
   // Quadrant helpers
   var QUADRANT_COLORS = {
@@ -238,45 +292,57 @@ import Base from '../layouts/Base.astro';
       var iso3 = eventData.points[0].location;
       if (iso3 && countryMap[iso3]) {
         select.value = iso3;
-        window.location.hash = iso3;
-        renderCountry(iso3);
+        render();
       }
     }
   });
 
-  // Default country or hash
+  // State lives in the hash: #KEN, or #KEN/USA with a benchmark.
   var defaultCountry = 'USA';
+  var defaultBench = 'WORLD';
   if (window.location.hash) {
-    var hash = window.location.hash.slice(1).toUpperCase();
-    if (countryMap[hash]) defaultCountry = hash;
+    var parts = window.location.hash.slice(1).toUpperCase().split('/');
+    if (countryMap[parts[0]]) defaultCountry = parts[0];
+    if (parts[1] && (countryMap[parts[1]] || parts[1] === 'WORLD' || parts[1] === 'NONE')) defaultBench = parts[1];
   }
   select.value = defaultCountry;
-  renderCountry(defaultCountry);
+  benchSelect.value = defaultBench;
+  render();
 
-  select.addEventListener('change', function() {
-    var iso3 = this.value;
-    if (iso3) {
-      window.location.hash = iso3;
-      renderCountry(iso3);
+  select.addEventListener('change', function() { if (this.value) render(); });
+  benchSelect.addEventListener('change', render);
+
+  function render() {
+    var iso3 = select.value;
+    if (!iso3) return;
+    var bench = benchSelect.value;
+    var hash = bench === defaultBench && bench === 'WORLD' ? iso3 : iso3 + '/' + bench;
+    history.replaceState(null, '', '#' + hash);
+    renderCountry(iso3, bench === iso3 ? 'NONE' : bench);
+  }
+
+  function findRow(wave, iso3) {
+    for (var c = 0; c < wave.countries.length; c++) {
+      if (wave.countries[c].iso3 === iso3) return wave.countries[c];
     }
-  });
+    return null;
+  }
 
-  function renderCountry(iso3) {
+  function renderCountry(iso3, bench) {
     // Collect data across waves
     var releases = [];
     var data = [];
     for (var w = 0; w < waves.length; w++) {
-      var label = waveLabel(waves[w]);
-      var found = null;
-      for (var c = 0; c < waves[w].countries.length; c++) {
-        if (waves[w].countries[c].iso3 === iso3) {
-          found = waves[w].countries[c];
-          break;
-        }
-      }
-      releases.push(label);
-      data.push(found);
+      releases.push(waveLabel(waves[w]));
+      data.push(findRow(waves[w], iso3));
     }
+    var hasBench = bench !== 'NONE';
+    var benchName = bench === 'WORLD' ? 'World' : (countryMap[bench] || bench);
+    var benchData = waves.map(function(w, i) {
+      if (bench === 'WORLD') return worldRows[i];
+      return hasBench ? findRow(w, bench) : null;
+    });
+    document.getElementById('benchmark-note').style.display = bench === 'WORLD' ? 'block' : 'none';
 
     var hasData = data.some(function(d) { return d !== null; });
     document.getElementById('panels').style.display = hasData ? 'block' : 'none';
@@ -286,10 +352,11 @@ import Base from '../layouts/Base.astro';
     if (!hasData) return;
 
     // Summary cards (from latest available data)
-    var latest = null;
-    for (var i = data.length - 1; i >= 0; i--) {
-      if (data[i]) { latest = data[i]; break; }
+    function latestOf(rows) {
+      for (var i = rows.length - 1; i >= 0; i--) { if (rows[i]) return rows[i]; }
+      return null;
     }
+    var latest = latestOf(data);
 
     // Compute quadrant from latest wave medians
     var latestWave = waves[waves.length - 1];
@@ -302,22 +369,28 @@ import Base from '../layouts/Base.astro';
     }
     xs.sort(function(a,b){return a-b}); ys.sort(function(a,b){return a-b});
     var medX = xs[Math.floor(xs.length/2)], medY = ys[Math.floor(ys.length/2)];
-    var q = 'Unknown';
-    if (latest && latest.access_score != null && latest.agency_composite != null) {
-      var ha = latest.access_score >= medX, hag = latest.agency_composite >= medY;
-      if (ha && hag) q = 'Full Empowerment';
-      else if (!ha && hag) q = 'Elite Empowerment';
-      else if (ha && !hag) q = 'Passive Dependency';
-      else q = 'Full Dependency';
+    function quadrantOf(row) {
+      if (!row || row.access_score == null || row.agency_composite == null) return 'Unknown';
+      return quadrantLabel(row.access_score, row.agency_composite, medX, medY);
+    }
+    function popLabelOf(row) {
+      var pop = (row && row.population) || 0;
+      return pop >= 1e9 ? (pop/1e9).toFixed(1) + 'B' : pop >= 1e6 ? (pop/1e6).toFixed(1) + 'M' : pop >= 1e3 ? (pop/1e3).toFixed(0) + 'K' : '';
     }
 
-    var pop = latest.population || 0;
-    var popLabel = pop >= 1e9 ? (pop/1e9).toFixed(1) + 'B' : pop >= 1e6 ? (pop/1e6).toFixed(1) + 'M' : pop >= 1e3 ? (pop/1e3).toFixed(0) + 'K' : '';
+    // Cards show a country benchmark underneath. The world average has no
+    // quadrant or population, and its usage is 1× by definition.
+    var benchLatest = bench !== 'WORLD' && hasBench ? latestOf(benchData) : null;
+    function card(id, label, value, benchValue) {
+      var sub = benchLatest ? '<span class="card-sub">' + benchName + ': ' + benchValue + '</span>' : '';
+      document.getElementById(id).innerHTML = '<span class="card-label">' + label + '</span><span class="card-value">' + value + '</span>' + sub;
+    }
+    function regionOf(row) { return ((row && row.region) || '').replace(/,.*/, ''); }
 
-    document.getElementById('card-quadrant').innerHTML = '<span class="card-label">Quadrant</span><span class="card-value">' + q + '</span>';
-    document.getElementById('card-region').innerHTML = '<span class="card-label">Region</span><span class="card-value">' + (latest.region || '').replace(/,.*/, '') + '</span>';
-    document.getElementById('card-population').innerHTML = '<span class="card-label">Population</span><span class="card-value">' + popLabel + '</span>';
-    document.getElementById('card-conversations').innerHTML = '<span class="card-label">Usage per person</span><span class="card-value">' + usageLabel(latest.usage_index) + ' world average</span>';
+    card('card-quadrant', 'Quadrant', quadrantOf(latest), quadrantOf(benchLatest));
+    card('card-region', 'Region', regionOf(latest), regionOf(benchLatest));
+    card('card-population', 'Population', popLabelOf(latest), popLabelOf(benchLatest));
+    card('card-conversations', 'Usage per person', usageLabel(latest.usage_index) + ' world average', usageLabel(benchLatest && benchLatest.usage_index));
 
     // Shared layout settings
     var panelLayout = {
@@ -334,60 +407,127 @@ import Base from '../layouts/Base.astro';
 
     function val(d, field) { return d ? d[field] : null; }
 
-    // A dashed line where the sampling changed (weekly Claude.ai to monthly
-    // Claude.ai and Cowork). Values on either side are not directly comparable.
-    function withBreak(layout) {
-      if (breakIndex < 1) return layout;
+    // A shaded band over the waves sampled weekly from Claude.ai. Later waves
+    // are calendar months of Claude.ai and Cowork, so the two are not directly
+    // comparable. Shading keeps dotted lines free for the benchmark.
+    // perWave: categories per wave on the x axis (2 on a two-level axis).
+    function withBreak(layout, extraAnnotations, perWave) {
+      var k = perWave || 1;
+      var annotations = (extraAnnotations || []).slice();
+      if (breakIndex < 1) return Object.assign({}, layout, { annotations: annotations });
+      annotations.push({ xref: 'x', yref: 'paper', x: -0.45, y: 1, xanchor: 'left', yanchor: 'bottom', showarrow: false,
+        text: 'weekly samples', font: { family: 'JetBrains Mono, monospace', size: 9, color: 'rgba(235,230,220,0.55)' } });
+      annotations.push({ xref: 'x', yref: 'paper', x: breakIndex * k - 0.45, y: 1, xanchor: 'left', yanchor: 'bottom', showarrow: false,
+        text: 'monthly samples', font: { family: 'JetBrains Mono, monospace', size: 9, color: 'rgba(235,230,220,0.55)' } });
       return Object.assign({}, layout, {
-        shapes: [{ type: 'line', xref: 'x', yref: 'paper', x0: breakIndex - 0.5, x1: breakIndex - 0.5, y0: 0, y1: 1,
-          line: { color: 'rgba(235,230,220,0.35)', width: 1, dash: 'dash' } }],
-        annotations: [{ xref: 'x', yref: 'paper', x: breakIndex - 0.5, y: 1, yanchor: 'bottom', showarrow: false,
-          text: 'new sampling', font: { family: 'JetBrains Mono, monospace', size: 9, color: 'rgba(235,230,220,0.6)' } }],
+        shapes: [{ type: 'rect', xref: 'x', yref: 'paper', x0: -0.5, x1: breakIndex * k - 0.5, y0: 0, y1: 1,
+          fillcolor: 'rgba(235,230,220,0.05)', line: { width: 0 }, layer: 'below' }],
+        annotations: annotations,
       });
     }
     function pct(d, field) { var v = val(d, field); return v != null ? +(v * 100).toFixed(1) : null; }
 
     // Panel 1: where the country ranks among all countries, per wave
-    function rank(ranks) { return ranks.map(function(r) { return r[iso3] != null ? r[iso3] : null; }); }
-    Plotly.newPlot('panel-access-agency', [
-      { x: releases, y: rank(accessRanks), name: 'Access', type: 'scatter', mode: 'lines+markers', line: { color: '#60a5fa', width: 2 }, marker: { size: 8 } },
-      { x: releases, y: rank(agencyRanks), name: 'Agency', type: 'scatter', mode: 'lines+markers', line: { color: '#34d399', width: 2 }, marker: { size: 8 } },
-    ], withBreak(Object.assign({}, panelLayout, {
+    // With a benchmark, legend labels name both places, and each place gets
+    // its own legend row: entries take a fixed fraction of the width, so a
+    // row holds exactly one place's metrics.
+    var countryName = countryMap[iso3] || iso3;
+    function countryLabel(metric) { return hasBench ? countryName + ' ' + metric.toLowerCase() : metric; }
+    function countryTrace(t) { return Object.assign(t, { legendgroup: 'country' }); }
+    function legendRows(perRow) {
+      return { orientation: 'h', y: -0.12, font: { size: 10 }, traceorder: 'normal', entrywidthmode: 'fraction', entrywidth: 0.98 / perRow };
+    }
+
+    // Benchmark traces: same colour as the country's metric, dotted.
+    function benchLine(name, y, color, extra) {
+      return Object.assign({ x: releases, y: y, name: benchName + ' ' + name.toLowerCase(), type: 'scatter', mode: 'lines+markers',
+        line: { color: color, width: 2, dash: 'dot' }, marker: { size: 6, symbol: 'circle-open' }, legendgroup: 'bench',
+        hovertemplate: benchName + ' ' + name.toLowerCase() + ': %{y}<extra></extra>' }, extra || {});
+    }
+    function benchVals(field) { return benchData.map(function(d) { return pct(d, field); }); }
+
+    function rank(ranks, code) { return ranks.map(function(r) { return r[code] != null ? r[code] : null; }); }
+    var rankTraces = [
+      countryTrace({ x: releases, y: rank(accessRanks, iso3), name: countryLabel('Access'), type: 'scatter', mode: 'lines+markers', line: { color: '#60a5fa', width: 2 }, marker: { size: 8 } }),
+      countryTrace({ x: releases, y: rank(agencyRanks, iso3), name: countryLabel('Agency'), type: 'scatter', mode: 'lines+markers', line: { color: '#34d399', width: 2 }, marker: { size: 8 } }),
+    ];
+    if (bench === 'WORLD') {
+      rankTraces.push({ x: releases, y: releases.map(function() { return 50; }), name: 'Median country', legendgroup: 'bench', type: 'scatter', mode: 'lines',
+        line: { color: 'rgba(235,230,220,0.6)', width: 2, dash: 'dot' }, hovertemplate: 'Median country: 50th percentile<extra></extra>' });
+    } else if (hasBench) {
+      rankTraces.push(benchLine('Access', rank(accessRanks, bench), '#60a5fa'));
+      rankTraces.push(benchLine('Agency', rank(agencyRanks, bench), '#34d399'));
+    }
+    Plotly.newPlot('panel-access-agency', rankTraces, withBreak(Object.assign({}, panelLayout, {
       title: { text: 'Rank among countries', font: { size: 13 } },
       yaxis: Object.assign({}, panelLayout.yaxis, { title: 'Percentile', range: [0, 100] }),
-      legend: { orientation: 'h', y: -0.12, font: { size: 10 } },
+      legend: legendRows(2),
     })), panelConfig);
 
     // Panel 2: Use case breakdown (stacked bar)
-    Plotly.newPlot('panel-usecase', [
-      { x: releases, y: data.map(function(d) { return pct(d, 'usecase_coursework'); }), name: 'Coursework', type: 'bar', marker: { color: '#f87171' } },
-      { x: releases, y: data.map(function(d) { return pct(d, 'usecase_work'); }), name: 'Work', type: 'bar', marker: { color: '#fbbf24' } },
-      { x: releases, y: data.map(function(d) { return pct(d, 'usecase_personal'); }), name: 'Personal', type: 'bar', marker: { color: '#a78bfa' } },
-    ], withBreak(Object.assign({}, panelLayout, {
+    // With a benchmark, each wave gets two stacked bars, labelled on the axis
+    // by country code (a two-level category axis). The legend then names only
+    // the use cases.
+    var USECASES = [['usecase_coursework', 'Coursework', '#f87171'], ['usecase_work', 'Work', '#fbbf24'], ['usecase_personal', 'Personal', '#a78bfa']];
+    var places = hasBench
+      ? [{ code: iso3, name: countryName, rows: data }, { code: bench === 'WORLD' ? 'World' : bench, name: benchName, rows: benchData }]
+      : [{ code: iso3, name: countryName, rows: data }];
+    var perWave = places.length;
+    var waveLevel = [], placeLevel = [], placeNames = [];
+    releases.forEach(function(r) {
+      places.forEach(function(pl) { waveLevel.push(r); placeLevel.push(pl.code); placeNames.push(pl.name); });
+    });
+    var usecaseTraces = USECASES.map(function(u) {
+      var y = [];
+      releases.forEach(function(r, i) { places.forEach(function(pl) { y.push(pct(pl.rows[i], u[0])); }); });
+      return { x: hasBench ? [waveLevel, placeLevel] : releases, y: y, name: u[1], type: 'bar', customdata: placeNames,
+        hovertemplate: '%{customdata} ' + u[1].toLowerCase() + ': %{y:.1f}%<extra></extra>',
+        // Benchmark bars are translucent. The country comes first in each
+        // pair, so the legend swatch keeps full colour.
+        marker: { color: u[2], opacity: placeLevel.map(function(c, j) { return j % perWave ? 0.4 : 1; }) } };
+    });
+    var noUsecase = [];
+    data.forEach(function(d, i) {
+      if (!d || d.usecase_work == null) noUsecase.push({ xref: 'x', yref: 'paper', x: i * perWave + (perWave - 1) / 2, y: 0.5, showarrow: false, textangle: -90,
+        text: 'no data', font: { family: 'JetBrains Mono, monospace', size: 10, color: 'rgba(235,230,220,0.45)' } });
+    });
+    Plotly.newPlot('panel-usecase', usecaseTraces, withBreak(Object.assign({}, panelLayout, {
       title: { text: 'Use Case Breakdown', font: { size: 13 } },
-      barmode: 'stack',
+      barmode: 'stack', bargap: 0.25,
+      xaxis: Object.assign({}, panelLayout.xaxis, hasBench ? { type: 'multicategory', dividerwidth: 0 } : {}),
       yaxis: Object.assign({}, panelLayout.yaxis, { title: '%', range: [0, 100] }),
-      legend: { orientation: 'h', y: -0.12, font: { size: 10 } },
-    })), panelConfig);
+      legend: Object.assign(legendRows(3), hasBench ? { y: -0.2 } : {}),
+    }), noUsecase, perWave), panelConfig);
 
     // Panel 3: Collaboration patterns
-    Plotly.newPlot('panel-collaboration', [
-      { x: releases, y: data.map(function(d) { return pct(d, 'co_creation'); }), name: 'Co-creation', type: 'scatter', mode: 'lines+markers', line: { color: '#34d399', width: 2 }, marker: { size: 8 } },
-      { x: releases, y: data.map(function(d) { return pct(d, 'collab_directive'); }), name: 'Directive', type: 'scatter', mode: 'lines+markers', line: { color: '#f87171', width: 2 }, marker: { size: 8 } },
-    ], withBreak(Object.assign({}, panelLayout, {
+    var collabTraces = [
+      countryTrace({ x: releases, y: data.map(function(d) { return pct(d, 'co_creation'); }), name: countryLabel('Co-creation'), type: 'scatter', mode: 'lines+markers', line: { color: '#34d399', width: 2 }, marker: { size: 8 } }),
+      countryTrace({ x: releases, y: data.map(function(d) { return pct(d, 'collab_directive'); }), name: countryLabel('Directive'), type: 'scatter', mode: 'lines+markers', line: { color: '#f87171', width: 2 }, marker: { size: 8 } }),
+    ];
+    if (hasBench) {
+      collabTraces.push(benchLine('Co-creation', benchVals('co_creation'), '#34d399'));
+      collabTraces.push(benchLine('Directive', benchVals('collab_directive'), '#f87171'));
+    }
+    Plotly.newPlot('panel-collaboration', collabTraces, withBreak(Object.assign({}, panelLayout, {
       title: { text: 'Collaboration Pattern', font: { size: 13 } },
       yaxis: Object.assign({}, panelLayout.yaxis, { title: '%', range: [0, 100] }),
-      legend: { orientation: 'h', y: -0.12, font: { size: 10 } },
+      legend: legendRows(2),
     })), panelConfig);
 
     // Panel 4: usage per person relative to the world average (log scale)
-    Plotly.newPlot('panel-success', [
-      { x: releases, y: data.map(function(d) { return val(d, 'usage_index'); }), name: 'Usage per person', type: 'scatter', mode: 'lines+markers', line: { color: '#60a5fa', width: 2 }, marker: { size: 8 },
-        hovertemplate: '%{y:.2f}× world average<extra></extra>' },
-    ], withBreak(Object.assign({}, panelLayout, {
+    var usageTraces = [
+      { x: releases, y: data.map(function(d) { return val(d, 'usage_index'); }), name: countryName, type: 'scatter', mode: 'lines+markers', line: { color: '#60a5fa', width: 2 }, marker: { size: 8 },
+        hovertemplate: countryName + ': %{y:.2f}× world average<extra></extra>' },
+    ];
+    if (hasBench) {
+      usageTraces.push(benchLine('Usage', benchData.map(function(d) { return val(d, 'usage_index'); }), '#60a5fa',
+        { name: benchName, hovertemplate: benchName + ': %{y:.2f}× world average<extra></extra>' }));
+    }
+    Plotly.newPlot('panel-success', usageTraces, withBreak(Object.assign({}, panelLayout, {
       title: { text: 'Usage per person', font: { size: 13 } },
       yaxis: Object.assign({}, panelLayout.yaxis, { title: '× world average', type: 'log' }),
-      showlegend: false,
+      showlegend: hasBench,
+      legend: legendRows(2),
     })), panelConfig);
   }
 })();
@@ -411,7 +551,26 @@ import Base from '../layouts/Base.astro';
   }
 
   .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-md);
     margin-bottom: var(--space-md);
+  }
+
+  .control {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1 1 260px;
+    max-width: 400px;
+  }
+
+  .control__label {
+    font-family: var(--font-mono);
+    font-size: var(--text-mono);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
   }
 
   .chart-container + h2 {
@@ -431,7 +590,8 @@ import Base from '../layouts/Base.astro';
     }
   }
 
-  #country-select {
+  #country-select,
+  #benchmark-select {
     font-family: var(--font-body);
     font-size: var(--text-body);
     padding: 12px 40px 12px 16px;
@@ -449,7 +609,8 @@ import Base from '../layouts/Base.astro';
     background-position: right 14px center;
   }
 
-  #country-select:focus {
+  #country-select:focus,
+  #benchmark-select:focus {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
@@ -471,7 +632,7 @@ import Base from '../layouts/Base.astro';
     gap: 4px;
   }
 
-  .card-label {
+  .summary-card :global(.card-label) {
     font-family: var(--font-mono);
     font-size: var(--text-mono);
     color: var(--text-muted);
@@ -479,7 +640,13 @@ import Base from '../layouts/Base.astro';
     letter-spacing: 0.05em;
   }
 
-  .card-value {
+  .summary-card :global(.card-sub) {
+    font-family: var(--font-mono);
+    font-size: var(--text-mono);
+    color: var(--text-secondary);
+  }
+
+  .summary-card :global(.card-value) {
     font-family: var(--font-display);
     font-size: var(--text-h3);
     color: var(--text-primary);
