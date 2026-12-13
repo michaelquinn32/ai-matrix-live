@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Auto-updating global AI adoption dashboard"
 requires-python = ">=3.12"
 dependencies = [
+    "duckdb>=2.0.1",
     "huggingface-hub>=1.10.1",
     "marimo>=0.23.1",
     "numpy>=2.0",

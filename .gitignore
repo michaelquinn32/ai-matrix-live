@@ -13,3 +13,6 @@ site/dist/
 site/.astro/
 site/.vscode/
 site/README.md
+
+# Anthropic Interviewer transcripts (275 MB), downloaded by pipeline/interviews.py
+pipeline/cache/*.parquet
