@@ -1,0 +1,321 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="In their words" description="What people on Claude say they want from AI, by country, set against where the AI Matrix places them.">
+  <section class="container page-content">
+    <div class="prose frost">
+      <h1>In their words</h1>
+      <p class="lede">
+        The AI Matrix measures what people do with Claude. In October 2026,
+        Anthropic asked them what they want. This page puts the two side by side.
+      </p>
+      <p>
+        Anthropic Interviewer, a version of Claude, held structured interviews
+        with people on Claude from September 29 to October 7, 2026. Of 490,074
+        participants, 187,098 agreed to make their interviews public. Anthropic
+        tagged every answer. We count those tags by country and compare them
+        with the May 2026 matrix.
+      </p>
+
+      <h2>Where access is low, people ask for access</h2>
+      <p>
+        One question asked what people would want Anthropic to do. Worldwide,
+        the most common answer was to develop AI more safely. Country by
+        country, the answer tracks the access axis closely. Where Claude reaches
+        few people, the top ask is better access: more product features, lower
+        prices, and higher usage limits. Where it reaches many, the top ask is
+        safety.
+      </p>
+      <div class="stats" id="ask-stats"></div>
+      <div id="chart-ask" class="chart"></div>
+      <p class="caption">
+        Each dot is a country with at least 200 public interviews. Share of
+        interviews whose main ask of Anthropic was better access, against the
+        May 2026 access score. Colour shows the stage: red for Full Dependency,
+        amber for Elite Empowerment, blue for Passive Dependency.
+      </p>
+      <p>
+        Nigeria and Ghana sit at one end. More than 40% of people there asked
+        for better access. Denmark, Norway, and Australia sit at the other, near
+        15%, with safety asked for nearly three times as often. Some countries
+        sit off the line. Saudi Arabia, the United Arab Emirates, and South Korea
+        ask for access more than their access scores predict. Angola and
+        Bangladesh have very low access scores but ask for access less than
+        that predicts.
+      </p>
+      <p>
+        Income explains part of this. Richer countries have both higher access
+        scores and fewer requests for access. Within each World Bank income
+        group the link is weaker but remains: the correlation falls by about
+        half. The ask also follows the agency axis almost as closely, because
+        the two axes move together across countries. Read it as a signal about
+        a country's position in the matrix, not about one axis alone.
+      </p>
+
+      <h2>What people say they use AI for</h2>
+      <p>
+        The interview opened by asking about the last thing each person used AI
+        for. That is a second, independent account of the use cases the
+        Economic Index observes. Where it overlaps, the two agree. Countries
+        where more people say they used AI to learn are the countries where
+        more Claude conversations are coursework.
+      </p>
+      <div class="stats" id="use-stats"></div>
+      <div id="chart-use" class="chart"></div>
+      <p class="caption">
+        Share of interviews whose last use of AI was learning and research,
+        against the share of May 2026 Claude conversations classified as
+        coursework.
+      </p>
+      <p>
+        Software is the exception. The share of people who say they last used
+        AI for software work does not track the share of conversations that are
+        work. People may describe the same activity differently from how the
+        Economic Index classifies it, or a single last use may be too small a
+        sample of what someone does. We have not tested which.
+      </p>
+
+      <h2>What this means for the matrix</h2>
+      <ul>
+        <li>
+          <strong>The access axis matches what people ask for.</strong> People
+          in low-access countries name access as their first problem when asked
+          in their own words.
+        </li>
+        <li>
+          <strong>Learning use is confirmed by self-report.</strong> One input
+          to stage assignment, the coursework share, agrees with what people say.
+        </li>
+        <li>
+          <strong>Concerns shift with position.</strong> Once access is solved,
+          people ask about safety. That is a pattern across countries, not a
+          forecast for any one of them.
+        </li>
+      </ul>
+
+      <h2>Caveats</h2>
+      <ul>
+        <li>
+          Everyone interviewed already uses Claude, and only 38% of participants
+          made their interviews public. The data says what Claude users want,
+          not what a whole population wants.
+        </li>
+        <li>
+          Anthropic does not say how it assigns an interview to a country. The
+          interviews ran in October 2026; the matrix uses May 2026.
+        </li>
+        <li>
+          The tags come from Anthropic's own model-based analysis. We use the
+          main top-level tag for each answer and never the transcript text.
+        </li>
+        <li>Countries with fewer than 200 public interviews are left out.</li>
+      </ul>
+
+      <h2>Sources</h2>
+      <ul class="sources">
+        <li>
+          Anthropic,
+          <a href="https://institute.anthropic.com/your-thoughts-on-ai/" target="_blank" rel="noopener">Your thoughts on AI</a>,
+          public interview dataset version 1, released December 10, 2026.
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.
+          We aggregated the tags to country-level shares.
+        </li>
+        <li>
+          Anthropic Economic Index, as processed on this site. See
+          <a href="/methodology">Methodology</a>.
+        </li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<script is:inline src="https://cdn.plot.ly/plotly-2.35.3.min.js"></script>
+<script is:inline>
+(async function () {
+  var waves, iv;
+  try {
+    var res = await Promise.all([fetch('/data/waves.json'), fetch('/data/interviews.json')]);
+    waves = await res[0].json();
+    iv = await res[1].json();
+  } catch (err) {
+    console.error('Could not load interview data', err);
+    return;
+  }
+  var wave = waves.filter(function (w) { return w.release === iv.claude_wave; })[0];
+  if (!wave) { console.error('Claude wave ' + iv.claude_wave + ' not found'); return; }
+
+  var byIso = {};
+  iv.countries.forEach(function (c) { byIso[c.iso3] = c; });
+
+  var SHORT = {
+    'Korea, Republic of': 'South Korea', 'Viet Nam': 'Vietnam', 'Moldova, Republic of': 'Moldova',
+    'Bolivia, Plurinational State of': 'Bolivia', 'Tanzania, United Republic of': 'Tanzania',
+    'Iran, Islamic Republic of': 'Iran', 'Taiwan, Province of China': 'Taiwan',
+    'United Arab Emirates': 'UAE',
+  };
+  function name(c) { return SHORT[c.country_name] || c.country_name; }
+
+  function rank(v) {
+    var idx = v.map(function (x, i) { return i; }).sort(function (a, b) { return v[a] - v[b]; });
+    var r = new Array(v.length);
+    idx.forEach(function (i, k) { r[i] = k; });
+    return r;
+  }
+  function pearson(x, y) {
+    var n = x.length, mx = 0, my = 0;
+    for (var i = 0; i < n; i++) { mx += x[i]; my += y[i]; }
+    mx /= n; my /= n;
+    var sxy = 0, sxx = 0, syy = 0;
+    for (var j = 0; j < n; j++) { sxy += (x[j] - mx) * (y[j] - my); sxx += (x[j] - mx) * (x[j] - mx); syy += (y[j] - my) * (y[j] - my); }
+    return sxy / Math.sqrt(sxx * syy);
+  }
+  function spearman(x, y) { return pearson(rank(x), rank(y)); }
+  // Pearson correlation after removing each income group's mean from both series.
+  function withinGroups(rows, x, y, group) {
+    var sums = {};
+    rows.forEach(function (r, i) {
+      var g = group(r); sums[g] = sums[g] || { x: 0, y: 0, n: 0 };
+      sums[g].x += x[i]; sums[g].y += y[i]; sums[g].n++;
+    });
+    var dx = [], dy = [];
+    rows.forEach(function (r, i) { var s = sums[group(r)]; dx.push(x[i] - s.x / s.n); dy.push(y[i] - s.y / s.n); });
+    return pearson(dx, dy);
+  }
+  function tiles(id, items) {
+    document.getElementById(id).innerHTML = items.map(function (t) {
+      return '<div class="stat"><span class="stat__label">' + t[0] + '</span><span class="stat__value">' + t[1] + '</span></div>';
+    }).join('');
+  }
+
+  var STAGE_COLORS = { 'Full Dependency': '#f87171', 'Elite Empowerment': '#fbbf24', 'Passive Dependency': '#60a5fa', 'Full Empowerment': '#34d399' };
+  var FONT = { color: 'rgba(240,237,230,0.95)', family: 'Instrument Sans, system-ui, sans-serif', size: 11 };
+  var MONO = { family: 'JetBrains Mono, monospace', size: 10 };
+  var HOVER = { font: { family: 'JetBrains Mono, monospace', size: 11, color: '#f0ede6' }, bgcolor: 'rgba(10,10,14,0.95)', bordercolor: 'rgba(235,230,220,0.3)' };
+  var GRID = 'rgba(235,230,220,0.06)';
+  var isPhone = window.matchMedia('(max-width: 600px)').matches;
+  var CONFIG = { responsive: true, displayModeBar: false };
+
+  function labels(rows, xs, ys, isos) {
+    var out = [];
+    rows.forEach(function (r, k) {
+      if (isos.indexOf(r.iso3) < 0) return;
+      out.push({ x: xs[k], y: ys[k], text: name(r), showarrow: false, xanchor: 'left', xshift: 7,
+        font: { size: 10, color: 'rgba(240,237,230,0.85)' } });
+    });
+    return out;
+  }
+  function layout(xTitle, yTitle, annotations) {
+    return {
+      plot_bgcolor: '#16171c', paper_bgcolor: '#16171c', font: FONT, hoverlabel: HOVER,
+      margin: { l: 60, r: 20, t: 16, b: 56 }, height: isPhone ? 380 : 460,
+      xaxis: { title: xTitle, tickfont: MONO, gridcolor: GRID, zeroline: false },
+      yaxis: { title: yTitle, tickformat: '.0%', tickfont: MONO, gridcolor: GRID, zeroline: false },
+      annotations: isPhone ? [] : annotations,
+    };
+  }
+
+  // Asks
+  var ACCESS = 'Improve access to it', SAFETY = 'Develop AI more safely';
+  var ask = wave.countries.filter(function (c) { return c.access_score != null && byIso[c.iso3] && byIso[c.iso3].asks; });
+  var askX = ask.map(function (c) { return c.access_score; });
+  var askY = ask.map(function (c) { return byIso[c.iso3].asks[ACCESS]; });
+  var safeY = ask.map(function (c) { return byIso[c.iso3].asks[SAFETY]; });
+  tiles('ask-stats', [
+    ['Countries compared', ask.length],
+    ['Rank correlation, access ask vs access', spearman(askX, askY).toFixed(2)],
+    ['Linear correlation within income groups', withinGroups(ask, askX, askY, function (c) { return c.income_level; }).toFixed(2)],
+    ['Rank correlation, safety ask vs access', spearman(askX, safeY).toFixed(2)],
+  ]);
+  Plotly.newPlot('chart-ask', [{
+    type: 'scatter', mode: 'markers', x: askX, y: askY, text: ask.map(name),
+    customdata: ask.map(function (c, k) { return [c.stage_name, safeY[k], byIso[c.iso3].asks_n]; }),
+    marker: { size: 9, color: ask.map(function (c) { return STAGE_COLORS[c.stage_name] || '#9ca3af'; }), opacity: 0.85, line: { color: '#16171c', width: 1 } },
+    hovertemplate: '<b>%{text}</b> (%{customdata[0]})<br>Asked for access: %{y:.0%}<br>Asked for safety: %{customdata[1]:.0%}<br>Access score: %{x:.2f}<br>%{customdata[2]} interviews<extra></extra>',
+    showlegend: false,
+  }], layout('Access score, May 2026', 'Main ask: better access',
+    labels(ask, askX, askY, ['NGA', 'GHA', 'DNK', 'NOR', 'AUS', 'SAU', 'ARE', 'KOR', 'AGO', 'BGD', 'USA', 'IND'])), CONFIG);
+
+  // Uses
+  var LEARN = 'Learning and research';
+  var use = wave.countries.filter(function (c) { return c.usecase_coursework != null && byIso[c.iso3] && byIso[c.iso3].uses; });
+  var useX = use.map(function (c) { return c.usecase_coursework; });
+  var useY = use.map(function (c) { return byIso[c.iso3].uses[LEARN]; });
+  var swY = use.map(function (c) { return byIso[c.iso3].uses['Software and automation']; });
+  var workX = use.map(function (c) { return c.usecase_work; });
+  tiles('use-stats', [
+    ['Countries compared', use.length],
+    ['Rank correlation, learning vs coursework', spearman(useX, useY).toFixed(2)],
+    ['Rank correlation, software vs work', spearman(workX, swY).toFixed(2)],
+  ]);
+  var useLayout = layout('Claude conversations that are coursework, May 2026', 'Last use: learning and research',
+    labels(use, useX, useY, ['NPL', 'BGD', 'FIN', 'GEO', 'BEL', 'USA', 'IND', 'NGA']));
+  useLayout.xaxis.tickformat = '.0%';
+  Plotly.newPlot('chart-use', [{
+    type: 'scatter', mode: 'markers', x: useX, y: useY, text: use.map(name),
+    customdata: use.map(function (c) { return byIso[c.iso3].uses_n; }),
+    marker: { size: 9, color: '#a78bfa', opacity: 0.8, line: { color: '#16171c', width: 1 } },
+    hovertemplate: '<b>%{text}</b><br>Said learning: %{y:.0%}<br>Coursework share: %{x:.0%}<br>%{customdata} interviews<extra></extra>',
+    showlegend: false,
+  }], useLayout, CONFIG);
+})();
+</script>
+
+<style>
+  .page-content {
+    padding-block: var(--space-lg);
+  }
+
+  .prose {
+    max-width: var(--max-width-prose);
+    margin: 0 auto;
+  }
+
+  .lede {
+    font-size: var(--text-h3);
+    color: var(--text-secondary);
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--space-sm);
+    margin: var(--space-md) 0;
+  }
+
+  .stats :global(.stat) {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: var(--space-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stats :global(.stat__label) {
+    font-size: var(--text-small);
+    color: var(--text-muted);
+  }
+
+  .stats :global(.stat__value) {
+    font-family: var(--font-mono);
+    font-size: var(--text-body);
+  }
+
+  .chart {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    min-width: 0;
+  }
+
+  .caption {
+    font-size: var(--text-small);
+    color: var(--text-muted);
+  }
+
+  .sources li {
+    font-size: var(--text-small);
+  }
+</style>

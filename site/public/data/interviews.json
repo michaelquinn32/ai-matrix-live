@@ -1,0 +1,2322 @@
+{
+ "claude_wave": "2026_05_01",
+ "source": {
+  "name": "Anthropic, Your thoughts on AI",
+  "version": "1",
+  "released": "2026-12-10",
+  "period": "2026-09-29 to 2026-10-07",
+  "url": "https://institute.anthropic.com/your-thoughts-on-ai/download/transcripts.parquet",
+  "sha256": "c6a4adeccad7c77bf381f6081ddfc36222e8c66aa836340e70b9acd4529a6e70",
+  "page": "https://institute.anthropic.com/your-thoughts-on-ai/",
+  "license": "CC BY 4.0",
+  "changes": "Country-level shares of Anthropic's top-level main tags; no transcript text is used."
+ },
+ "min_interviews": 200,
+ "questions": {
+  "asks": {
+   "tag_list": "What they want from Anthropic",
+   "categories": [
+    "Develop AI more safely",
+    "Help people and society",
+    "Improve Claude's responses",
+    "Improve access to it",
+    "Keep things as they are",
+    "Other",
+    "Rethink company direction",
+    "Speed up development and remove restrictions"
+   ]
+  },
+  "uses": {
+   "tag_list": "What they used AI for",
+   "categories": [
+    "AI products",
+    "Business and careers",
+    "Creativity and play",
+    "Documents and writing",
+    "Home and daily life",
+    "Learning and research",
+    "Money and admin",
+    "Other",
+    "Society and AI",
+    "Software and automation",
+    "Wellbeing and relationships"
+   ]
+  }
+ },
+ "countries": [
+  {
+   "iso3": "AGO",
+   "asks_n": 245,
+   "asks": {
+    "Develop AI more safely": 0.1143,
+    "Help people and society": 0.2286,
+    "Improve Claude's responses": 0.1347,
+    "Improve access to it": 0.3551,
+    "Keep things as they are": 0.0653,
+    "Other": 0.0653,
+    "Rethink company direction": 0.0,
+    "Speed up development and remove restrictions": 0.0367
+   },
+   "uses_n": 278,
+   "uses": {
+    "AI products": 0.0,
+    "Business and careers": 0.1151,
+    "Creativity and play": 0.0863,
+    "Documents and writing": 0.2338,
+    "Home and daily life": 0.0108,
+    "Learning and research": 0.2662,
+    "Money and admin": 0.036,
+    "Other": 0.0468,
+    "Society and AI": 0.0036,
+    "Software and automation": 0.1799,
+    "Wellbeing and relationships": 0.0216
+   }
+  },
+  {
+   "iso3": "ARE",
+   "asks_n": 777,
+   "asks": {
+    "Develop AI more safely": 0.2162,
+    "Help people and society": 0.1673,
+    "Improve Claude's responses": 0.121,
+    "Improve access to it": 0.2947,
+    "Keep things as they are": 0.0798,
+    "Other": 0.0502,
+    "Rethink company direction": 0.018,
+    "Speed up development and remove restrictions": 0.0528
+   },
+   "uses_n": 891,
+   "uses": {
+    "AI products": 0.0,
+    "Business and careers": 0.138,
+    "Creativity and play": 0.0505,
+    "Documents and writing": 0.2043,
+    "Home and daily life": 0.0415,
+    "Learning and research": 0.1178,
+    "Money and admin": 0.0651,
+    "Other": 0.0281,
+    "Society and AI": 0.0045,
+    "Software and automation": 0.3131,
+    "Wellbeing and relationships": 0.037
+   }
+  },
+  {
+   "iso3": "ARG",
+   "asks_n": 3519,
+   "asks": {
+    "Develop AI more safely": 0.2575,
+    "Help people and society": 0.1833,
+    "Improve Claude's responses": 0.0915,
+    "Improve access to it": 0.2569,
+    "Keep things as they are": 0.1037,
+    "Other": 0.0571,
+    "Rethink company direction": 0.0088,
+    "Speed up development and remove restrictions": 0.0412
+   },
+   "uses_n": 4255,
+   "uses": {
+    "AI products": 0.0024,
+    "Business and careers": 0.1027,
+    "Creativity and play": 0.0653,
+    "Documents and writing": 0.1521,
+    "Home and daily life": 0.0491,
+    "Learning and research": 0.2176,
+    "Money and admin": 0.0592,
+    "Other": 0.0439,
+    "Society and AI": 0.0021,
+    "Software and automation": 0.2658,
+    "Wellbeing and relationships": 0.0397
+   }
+  },
+  {
+   "iso3": "AUS",
+   "asks_n": 2212,
+   "asks": {
+    "Develop AI more safely": 0.4277,
+    "Help people and society": 0.1415,
+    "Improve Claude's responses": 0.0701,
+    "Improve access to it": 0.1551,
+    "Keep things as they are": 0.0628,
+    "Other": 0.0547,
+    "Rethink company direction": 0.0321,
+    "Speed up development and remove restrictions": 0.0561
+   },
+   "uses_n": 2414,
+   "uses": {
+    "AI products": 0.0083,
+    "Business and careers": 0.0791,
+    "Creativity and play": 0.0621,
+    "Documents and writing": 0.1222,
+    "Home and daily life": 0.0886,
+    "Learning and research": 0.1756,
+    "Money and admin": 0.075,
+    "Other": 0.0406,
+    "Society and AI": 0.005,
+    "Software and automation": 0.2941,
+    "Wellbeing and relationships": 0.0493
+   }
+  },
+  {
+   "iso3": "AUT",
+   "asks_n": 829,
+   "asks": {
+    "Develop AI more safely": 0.4089,
+    "Help people and society": 0.0893,
+    "Improve Claude's responses": 0.0543,
+    "Improve access to it": 0.1749,
+    "Keep things as they are": 0.0881,
+    "Other": 0.0917,
+    "Rethink company direction": 0.035,
+    "Speed up development and remove restrictions": 0.0579
+   },
+   "uses_n": 915,
+   "uses": {
+    "AI products": 0.0022,
+    "Business and careers": 0.0525,
+    "Creativity and play": 0.0514,
+    "Documents and writing": 0.1071,
+    "Home and daily life": 0.0514,
+    "Learning and research": 0.1716,
+    "Money and admin": 0.059,
+    "Other": 0.047,
+    "Society and AI": 0.0033,
+    "Software and automation": 0.4153,
+    "Wellbeing and relationships": 0.0393
+   }
+  },
+  {
+   "iso3": "AZE",
+   "asks_n": 407,
+   "asks": {
+    "Develop AI more safely": 0.1425,
+    "Help people and society": 0.113,
+    "Improve Claude's responses": 0.1548,
+    "Improve access to it": 0.3686,
+    "Keep things as they are": 0.0885,
+    "Other": 0.0909,
+    "Rethink company direction": 0.0147,
+    "Speed up development and remove restrictions": 0.027
+   },
+   "uses_n": 453,
+   "uses": {
+    "AI products": 0.0088,
+    "Business and careers": 0.0464,
+    "Creativity and play": 0.0684,
+    "Documents and writing": 0.1104,
+    "Home and daily life": 0.0199,
+    "Learning and research": 0.2428,
+    "Money and admin": 0.0508,
+    "Other": 0.0309,
+    "Society and AI": 0.0022,
+    "Software and automation": 0.3819,
+    "Wellbeing and relationships": 0.0375
+   }
+  },
+  {
+   "iso3": "BEL",
+   "asks_n": 959,
+   "asks": {
+    "Develop AI more safely": 0.4067,
+    "Help people and society": 0.1418,
+    "Improve Claude's responses": 0.0636,
+    "Improve access to it": 0.1595,
+    "Keep things as they are": 0.0782,
+    "Other": 0.0657,
+    "Rethink company direction": 0.0271,
+    "Speed up development and remove restrictions": 0.0574
+   },
+   "uses_n": 1084,
+   "uses": {
+    "AI products": 0.0046,
+    "Business and careers": 0.0655,
+    "Creativity and play": 0.0507,
+    "Documents and writing": 0.1347,
+    "Home and daily life": 0.0775,
+    "Learning and research": 0.1587,
+    "Money and admin": 0.0812,
+    "Other": 0.0295,
+    "Society and AI": 0.0037,
+    "Software and automation": 0.3376,
+    "Wellbeing and relationships": 0.0563
+   }
+  },
+  {
+   "iso3": "BEN",
+   "asks_n": 217,
+   "asks": {
+    "Develop AI more safely": 0.1382,
+    "Help people and society": 0.212,
+    "Improve Claude's responses": 0.1198,
+    "Improve access to it": 0.3779,
+    "Keep things as they are": 0.0737,
+    "Other": 0.0599,
+    "Rethink company direction": 0.0,
+    "Speed up development and remove restrictions": 0.0184
+   },
+   "uses_n": 276,
+   "uses": {
+    "AI products": 0.0,
+    "Business and careers": 0.1123,
+    "Creativity and play": 0.0761,
+    "Documents and writing": 0.2355,
+    "Home and daily life": 0.029,
+    "Learning and research": 0.25,
+    "Money and admin": 0.0217,
+    "Other": 0.0688,
+    "Society and AI": 0.0,
+    "Software and automation": 0.1993,
+    "Wellbeing and relationships": 0.0072
+   }
+  },
+  {
+   "iso3": "BGD",
+   "asks_n": 895,
+   "asks": {
+    "Develop AI more safely": 0.2034,
+    "Help people and society": 0.1598,
+    "Improve Claude's responses": 0.1352,
+    "Improve access to it": 0.3553,
+    "Keep things as they are": 0.0447,
+    "Other": 0.0592,
+    "Rethink company direction": 0.0134,
+    "Speed up development and remove restrictions": 0.0291
+   },
+   "uses_n": 1022,
+   "uses": {
+    "AI products": 0.0049,
+    "Business and careers": 0.1008,
+    "Creativity and play": 0.0812,
+    "Documents and writing": 0.1595,
+    "Home and daily life": 0.0235,
+    "Learning and research": 0.2642,
+    "Money and admin": 0.0382,
+    "Other": 0.0342,
+    "Society and AI": 0.0039,
+    "Software and automation": 0.2691,
+    "Wellbeing and relationships": 0.0205
+   }
+  },
+  {
+   "iso3": "BGR",
+   "asks_n": 364,
+   "asks": {
+    "Develop AI more safely": 0.3214,
+    "Help people and society": 0.1181,
+    "Improve Claude's responses": 0.1016,
+    "Improve access to it": 0.2225,
+    "Keep things as they are": 0.0907,
+    "Other": 0.0632,
+    "Rethink company direction": 0.022,
+    "Speed up development and remove restrictions": 0.0604
+   },
+   "uses_n": 412,
+   "uses": {
+    "AI products": 0.0,
+    "Business and careers": 0.085,
+    "Creativity and play": 0.0607,
+    "Documents and writing": 0.0995,
+    "Home and daily life": 0.0461,
+    "Learning and research": 0.1408,
+    "Money and admin": 0.068,
+    "Other": 0.0485,
+    "Society and AI": 0.0024,
+    "Software and automation": 0.4053,
+    "Wellbeing and relationships": 0.0437
+   }
+  },
+  {
+   "iso3": "BOL",
+   "asks_n": 398,
+   "asks": {
+    "Develop AI more safely": 0.196,
+    "Help people and society": 0.1508,
+    "Improve Claude's responses": 0.108,
+    "Improve access to it": 0.3744,
+    "Keep things as they are": 0.0804,
+    "Other": 0.0402,
+    "Rethink company direction": 0.0126,
+    "Speed up development and remove restrictions": 0.0377
+   },
+   "uses_n": 433,
+   "uses": {
+    "AI products": 0.0046,
+    "Business and careers": 0.0831,
+    "Creativity and play": 0.0739,
+    "Documents and writing": 0.2079,
+    "Home and daily life": 0.03,
+    "Learning and research": 0.2494,
+    "Money and admin": 0.0462,
+    "Other": 0.03,
+    "Society and AI": 0.0,
+    "Software and automation": 0.2356,
+    "Wellbeing and relationships": 0.0393
+   }
+  },
+  {
+   "iso3": "BRA",
+   "asks_n": 10299,
+   "asks": {
+    "Develop AI more safely": 0.2292,
+    "Help people and society": 0.1813,
+    "Improve Claude's responses": 0.0861,
+    "Improve access to it": 0.3179,
+    "Keep things as they are": 0.083,
+    "Other": 0.0524,
+    "Rethink company direction": 0.0105,
+    "Speed up development and remove restrictions": 0.0395
+   },
+   "uses_n": 12369,
+   "uses": {
+    "AI products": 0.0016,
+    "Business and careers": 0.0925,
+    "Creativity and play": 0.0711,
+    "Documents and writing": 0.1737,
+    "Home and daily life": 0.0387,
+    "Learning and research": 0.1777,
+    "Money and admin": 0.084,
+    "Other": 0.0424,
+    "Society and AI": 0.0015,
+    "Software and automation": 0.2859,
+    "Wellbeing and relationships": 0.0309
+   }
+  },
+  {
+   "iso3": "CAN",
+   "asks_n": 3784,
+   "asks": {
+    "Develop AI more safely": 0.4049,
+    "Help people and society": 0.1409,
+    "Improve Claude's responses": 0.0706,
+    "Improve access to it": 0.1728,
+    "Keep things as they are": 0.065,
+    "Other": 0.0595,
+    "Rethink company direction": 0.028,
+    "Speed up development and remove restrictions": 0.0584
+   },
+   "uses_n": 4135,
+   "uses": {
+    "AI products": 0.0039,
+    "Business and careers": 0.0875,
+    "Creativity and play": 0.0626,
+    "Documents and writing": 0.1168,
+    "Home and daily life": 0.0672,
+    "Learning and research": 0.1753,
+    "Money and admin": 0.0638,
+    "Other": 0.0409,
+    "Society and AI": 0.0085,
+    "Software and automation": 0.3238,
+    "Wellbeing and relationships": 0.0496
+   }
+  },
+  {
+   "iso3": "CHE",
+   "asks_n": 1280,
+   "asks": {
+    "Develop AI more safely": 0.4289,
+    "Help people and society": 0.1266,
+    "Improve Claude's responses": 0.0484,
+    "Improve access to it": 0.1977,
+    "Keep things as they are": 0.0797,
+    "Other": 0.0461,
+    "Rethink company direction": 0.0242,
+    "Speed up development and remove restrictions": 0.0484
+   },
+   "uses_n": 1416,
+   "uses": {
+    "AI products": 0.0021,
+    "Business and careers": 0.0742,
+    "Creativity and play": 0.0572,
+    "Documents and writing": 0.1229,
+    "Home and daily life": 0.0657,
+    "Learning and research": 0.1808,
+    "Money and admin": 0.0516,
+    "Other": 0.0473,
+    "Society and AI": 0.0021,
+    "Software and automation": 0.3623,
+    "Wellbeing and relationships": 0.0339
+   }
+  },
+  {
+   "iso3": "CHL",
+   "asks_n": 1694,
+   "asks": {
+    "Develop AI more safely": 0.278,
+    "Help people and society": 0.1942,
+    "Improve Claude's responses": 0.0797,
+    "Improve access to it": 0.2627,
+    "Keep things as they are": 0.0773,
+    "Other": 0.0555,
+    "Rethink company direction": 0.0142,
+    "Speed up development and remove restrictions": 0.0384
+   },
+   "uses_n": 1929,
+   "uses": {
+    "AI products": 0.0057,
+    "Business and careers": 0.0861,
+    "Creativity and play": 0.0544,
+    "Documents and writing": 0.198,
+    "Home and daily life": 0.043,
+    "Learning and research": 0.2074,
+    "Money and admin": 0.0622,
+    "Other": 0.0441,
+    "Society and AI": 0.0016,
+    "Software and automation": 0.2613,
+    "Wellbeing and relationships": 0.0363
+   }
+  },
+  {
+   "iso3": "CIV",
+   "asks_n": 399,
+   "asks": {
+    "Develop AI more safely": 0.1704,
+    "Help people and society": 0.2055,
+    "Improve Claude's responses": 0.0902,
+    "Improve access to it": 0.3634,
+    "Keep things as they are": 0.0802,
+    "Other": 0.0476,
+    "Rethink company direction": 0.0025,
+    "Speed up development and remove restrictions": 0.0401
+   },
+   "uses_n": 477,
+   "uses": {
+    "AI products": 0.0,
+    "Business and careers": 0.1279,
+    "Creativity and play": 0.0985,
+    "Documents and writing": 0.1761,
+    "Home and daily life": 0.0377,
+    "Learning and research": 0.2222,
+    "Money and admin": 0.0419,
+    "Other": 0.0503,
+    "Society and AI": 0.0021,
+    "Software and automation": 0.2243,
+    "Wellbeing and relationships": 0.0189
+   }
+  },
+  {
+   "iso3": "CMR",
+   "asks_n": 450,
+   "asks": {
+    "Develop AI more safely": 0.16,
+    "Help people and society": 0.1356,
+    "Improve Claude's responses": 0.1667,
+    "Improve access to it": 0.3578,
+    "Keep things as they are": 0.0756,
+    "Other": 0.0622,
+    "Rethink company direction": 0.0022,
+    "Speed up development and remove restrictions": 0.04
+   },
+   "uses_n": 537,
+   "uses": {
+    "AI products": 0.0056,
+    "Business and careers": 0.1024,
+    "Creativity and play": 0.0782,
+    "Documents and writing": 0.2235,
+    "Home and daily life": 0.0335,
+    "Learning and research": 0.2365,
+    "Money and admin": 0.0317,
+    "Other": 0.041,
+    "Society and AI": 0.0019,
+    "Software and automation": 0.2216,
+    "Wellbeing and relationships": 0.0242
+   }
+  },
+  {
+   "iso3": "COL",
+   "asks_n": 3284,
+   "asks": {
+    "Develop AI more safely": 0.2351,
+    "Help people and society": 0.2202,
+    "Improve Claude's responses": 0.0947,
+    "Improve access to it": 0.2734,
+    "Keep things as they are": 0.0831,
+    "Other": 0.0469,
+    "Rethink company direction": 0.0104,
+    "Speed up development and remove restrictions": 0.0362
+   },
+   "uses_n": 3764,
+   "uses": {
+    "AI products": 0.0011,
+    "Business and careers": 0.1033,
+    "Creativity and play": 0.0627,
+    "Documents and writing": 0.1838,
+    "Home and daily life": 0.0306,
+    "Learning and research": 0.2253,
+    "Money and admin": 0.0733,
+    "Other": 0.0343,
+    "Society and AI": 0.0024,
+    "Software and automation": 0.2545,
+    "Wellbeing and relationships": 0.0287
+   }
+  },
+  {
+   "iso3": "CRI",
+   "asks_n": 373,
+   "asks": {
+    "Develop AI more safely": 0.2735,
+    "Help people and society": 0.1716,
+    "Improve Claude's responses": 0.0697,
+    "Improve access to it": 0.2708,
+    "Keep things as they are": 0.0992,
+    "Other": 0.0536,
+    "Rethink company direction": 0.0134,
+    "Speed up development and remove restrictions": 0.0483
+   },
+   "uses_n": 416,
+   "uses": {
+    "AI products": 0.0024,
+    "Business and careers": 0.1226,
+    "Creativity and play": 0.0577,
+    "Documents and writing": 0.1827,
+    "Home and daily life": 0.0433,
+    "Learning and research": 0.1923,
+    "Money and admin": 0.0601,
+    "Other": 0.0337,
+    "Society and AI": 0.0048,
+    "Software and automation": 0.274,
+    "Wellbeing and relationships": 0.0264
+   }
+  },
+  {
+   "iso3": "CZE",
+   "asks_n": 628,
+   "asks": {
+    "Develop AI more safely": 0.3997,
+    "Help people and society": 0.1115,
+    "Improve Claude's responses": 0.0669,
+    "Improve access to it": 0.2102,
+    "Keep things as they are": 0.0669,
+    "Other": 0.0621,
+    "Rethink company direction": 0.0111,
+    "Speed up development and remove restrictions": 0.0717
+   },
+   "uses_n": 717,
+   "uses": {
+    "AI products": 0.0112,
+    "Business and careers": 0.0488,
+    "Creativity and play": 0.0418,
+    "Documents and writing": 0.0934,
+    "Home and daily life": 0.053,
+    "Learning and research": 0.1367,
+    "Money and admin": 0.0614,
+    "Other": 0.0391,
+    "Society and AI": 0.0014,
+    "Software and automation": 0.4742,
+    "Wellbeing and relationships": 0.0391
+   }
+  },
+  {
+   "iso3": "DEU",
+   "asks_n": 8057,
+   "asks": {
+    "Develop AI more safely": 0.4081,
+    "Help people and society": 0.1121,
+    "Improve Claude's responses": 0.0716,
+    "Improve access to it": 0.2023,
+    "Keep things as they are": 0.0727,
+    "Other": 0.0572,
+    "Rethink company direction": 0.0207,
+    "Speed up development and remove restrictions": 0.0552
+   },
+   "uses_n": 8912,
+   "uses": {
+    "AI products": 0.0042,
+    "Business and careers": 0.0607,
+    "Creativity and play": 0.0508,
+    "Documents and writing": 0.1104,
+    "Home and daily life": 0.0601,
+    "Learning and research": 0.1774,
+    "Money and admin": 0.0591,
+    "Other": 0.047,
+    "Society and AI": 0.0049,
+    "Software and automation": 0.3885,
+    "Wellbeing and relationships": 0.0368
+   }
+  },
+  {
+   "iso3": "DNK",
+   "asks_n": 455,
+   "asks": {
+    "Develop AI more safely": 0.4242,
+    "Help people and society": 0.1385,
+    "Improve Claude's responses": 0.0593,
+    "Improve access to it": 0.1473,
+    "Keep things as they are": 0.0769,
+    "Other": 0.0549,
+    "Rethink company direction": 0.0286,
+    "Speed up development and remove restrictions": 0.0703
+   },
+   "uses_n": 504,
+   "uses": {
+    "AI products": 0.002,
+    "Business and careers": 0.0774,
+    "Creativity and play": 0.0397,
+    "Documents and writing": 0.1171,
+    "Home and daily life": 0.0853,
+    "Learning and research": 0.1885,
+    "Money and admin": 0.0694,
+    "Other": 0.0337,
+    "Society and AI": 0.0119,
+    "Software and automation": 0.3413,
+    "Wellbeing and relationships": 0.0337
+   }
+  },
+  {
+   "iso3": "DOM",
+   "asks_n": 355,
+   "asks": {
+    "Develop AI more safely": 0.1718,
+    "Help people and society": 0.1803,
+    "Improve Claude's responses": 0.093,
+    "Improve access to it": 0.3437,
+    "Keep things as they are": 0.1155,
+    "Other": 0.0535,
+    "Rethink company direction": 0.0028,
+    "Speed up development and remove restrictions": 0.0394
+   },
+   "uses_n": 425,
+   "uses": {
+    "AI products": 0.0071,
+    "Business and careers": 0.0941,
+    "Creativity and play": 0.1012,
+    "Documents and writing": 0.1671,
+    "Home and daily life": 0.0541,
+    "Learning and research": 0.2094,
+    "Money and admin": 0.0306,
+    "Other": 0.0282,
+    "Society and AI": 0.0024,
+    "Software and automation": 0.2706,
+    "Wellbeing and relationships": 0.0353
+   }
+  },
+  {
+   "iso3": "DZA",
+   "asks_n": 362,
+   "asks": {
+    "Develop AI more safely": 0.1823,
+    "Help people and society": 0.1271,
+    "Improve Claude's responses": 0.1354,
+    "Improve access to it": 0.3591,
+    "Keep things as they are": 0.0497,
+    "Other": 0.0856,
+    "Rethink company direction": 0.0166,
+    "Speed up development and remove restrictions": 0.0442
+   },
+   "uses_n": 406,
+   "uses": {
+    "AI products": 0.0049,
+    "Business and careers": 0.0665,
+    "Creativity and play": 0.0911,
+    "Documents and writing": 0.133,
+    "Home and daily life": 0.0369,
+    "Learning and research": 0.2291,
+    "Money and admin": 0.0542,
+    "Other": 0.0493,
+    "Society and AI": 0.0025,
+    "Software and automation": 0.2783,
+    "Wellbeing and relationships": 0.0542
+   }
+  },
+  {
+   "iso3": "ECU",
+   "asks_n": 827,
+   "asks": {
+    "Develop AI more safely": 0.1935,
+    "Help people and society": 0.208,
+    "Improve Claude's responses": 0.1112,
+    "Improve access to it": 0.3011,
+    "Keep things as they are": 0.0907,
+    "Other": 0.0484,
+    "Rethink company direction": 0.0133,
+    "Speed up development and remove restrictions": 0.0339
+   },
+   "uses_n": 909,
+   "uses": {
+    "AI products": 0.0033,
+    "Business and careers": 0.099,
+    "Creativity and play": 0.0506,
+    "Documents and writing": 0.209,
+    "Home and daily life": 0.0462,
+    "Learning and research": 0.2189,
+    "Money and admin": 0.0572,
+    "Other": 0.0418,
+    "Society and AI": 0.0022,
+    "Software and automation": 0.2409,
+    "Wellbeing and relationships": 0.0308
+   }
+  },
+  {
+   "iso3": "EGY",
+   "asks_n": 866,
+   "asks": {
+    "Develop AI more safely": 0.1998,
+    "Help people and society": 0.1293,
+    "Improve Claude's responses": 0.1074,
+    "Improve access to it": 0.4169,
+    "Keep things as they are": 0.0554,
+    "Other": 0.0577,
+    "Rethink company direction": 0.0035,
+    "Speed up development and remove restrictions": 0.03
+   },
+   "uses_n": 1028,
+   "uses": {
+    "AI products": 0.0078,
+    "Business and careers": 0.0992,
+    "Creativity and play": 0.0895,
+    "Documents and writing": 0.1401,
+    "Home and daily life": 0.0331,
+    "Learning and research": 0.1936,
+    "Money and admin": 0.0447,
+    "Other": 0.0389,
+    "Society and AI": 0.0019,
+    "Software and automation": 0.3181,
+    "Wellbeing and relationships": 0.0331
+   }
+  },
+  {
+   "iso3": "ESP",
+   "asks_n": 3572,
+   "asks": {
+    "Develop AI more safely": 0.3298,
+    "Help people and society": 0.1579,
+    "Improve Claude's responses": 0.0801,
+    "Improve access to it": 0.2307,
+    "Keep things as they are": 0.0837,
+    "Other": 0.0599,
+    "Rethink company direction": 0.0146,
+    "Speed up development and remove restrictions": 0.0434
+   },
+   "uses_n": 4064,
+   "uses": {
+    "AI products": 0.0057,
+    "Business and careers": 0.0782,
+    "Creativity and play": 0.0591,
+    "Documents and writing": 0.128,
+    "Home and daily life": 0.0618,
+    "Learning and research": 0.1663,
+    "Money and admin": 0.0888,
+    "Other": 0.0485,
+    "Society and AI": 0.0042,
+    "Software and automation": 0.3167,
+    "Wellbeing and relationships": 0.0428
+   }
+  },
+  {
+   "iso3": "FIN",
+   "asks_n": 617,
+   "asks": {
+    "Develop AI more safely": 0.3306,
+    "Help people and society": 0.1313,
+    "Improve Claude's responses": 0.0648,
+    "Improve access to it": 0.2075,
+    "Keep things as they are": 0.0891,
+    "Other": 0.0713,
+    "Rethink company direction": 0.0227,
+    "Speed up development and remove restrictions": 0.0827
+   },
+   "uses_n": 684,
+   "uses": {
+    "AI products": 0.0015,
+    "Business and careers": 0.0395,
+    "Creativity and play": 0.0512,
+    "Documents and writing": 0.0833,
+    "Home and daily life": 0.0468,
+    "Learning and research": 0.2193,
+    "Money and admin": 0.0468,
+    "Other": 0.0424,
+    "Society and AI": 0.0088,
+    "Software and automation": 0.4225,
+    "Wellbeing and relationships": 0.038
+   }
+  },
+  {
+   "iso3": "FRA",
+   "asks_n": 6614,
+   "asks": {
+    "Develop AI more safely": 0.3949,
+    "Help people and society": 0.1581,
+    "Improve Claude's responses": 0.0745,
+    "Improve access to it": 0.1917,
+    "Keep things as they are": 0.0573,
+    "Other": 0.0523,
+    "Rethink company direction": 0.0186,
+    "Speed up development and remove restrictions": 0.0525
+   },
+   "uses_n": 7690,
+   "uses": {
+    "AI products": 0.003,
+    "Business and careers": 0.067,
+    "Creativity and play": 0.062,
+    "Documents and writing": 0.1269,
+    "Home and daily life": 0.0637,
+    "Learning and research": 0.1849,
+    "Money and admin": 0.078,
+    "Other": 0.0447,
+    "Society and AI": 0.004,
+    "Software and automation": 0.3235,
+    "Wellbeing and relationships": 0.0421
+   }
+  },
+  {
+   "iso3": "GBR",
+   "asks_n": 4584,
+   "asks": {
+    "Develop AI more safely": 0.4116,
+    "Help people and society": 0.1457,
+    "Improve Claude's responses": 0.0633,
+    "Improve access to it": 0.1671,
+    "Keep things as they are": 0.075,
+    "Other": 0.0548,
+    "Rethink company direction": 0.0238,
+    "Speed up development and remove restrictions": 0.0587
+   },
+   "uses_n": 4964,
+   "uses": {
+    "AI products": 0.0054,
+    "Business and careers": 0.0832,
+    "Creativity and play": 0.052,
+    "Documents and writing": 0.1322,
+    "Home and daily life": 0.0776,
+    "Learning and research": 0.1579,
+    "Money and admin": 0.0729,
+    "Other": 0.0419,
+    "Society and AI": 0.0071,
+    "Software and automation": 0.3231,
+    "Wellbeing and relationships": 0.0467
+   }
+  },
+  {
+   "iso3": "GEO",
+   "asks_n": 266,
+   "asks": {
+    "Develop AI more safely": 0.2632,
+    "Help people and society": 0.1316,
+    "Improve Claude's responses": 0.0827,
+    "Improve access to it": 0.2669,
+    "Keep things as they are": 0.0977,
+    "Other": 0.0639,
+    "Rethink company direction": 0.0113,
+    "Speed up development and remove restrictions": 0.0827
+   },
+   "uses_n": 295,
+   "uses": {
+    "AI products": 0.0068,
+    "Business and careers": 0.0881,
+    "Creativity and play": 0.0576,
+    "Documents and writing": 0.0712,
+    "Home and daily life": 0.0508,
+    "Learning and research": 0.0949,
+    "Money and admin": 0.0475,
+    "Other": 0.0203,
+    "Society and AI": 0.0034,
+    "Software and automation": 0.522,
+    "Wellbeing and relationships": 0.0373
+   }
+  },
+  {
+   "iso3": "GHA",
+   "asks_n": 391,
+   "asks": {
+    "Develop AI more safely": 0.1458,
+    "Help people and society": 0.1458,
+    "Improve Claude's responses": 0.1049,
+    "Improve access to it": 0.4399,
+    "Keep things as they are": 0.0691,
+    "Other": 0.0588,
+    "Rethink company direction": 0.0026,
+    "Speed up development and remove restrictions": 0.0332
+   },
+   "uses_n": 468,
+   "uses": {
+    "AI products": 0.0,
+    "Business and careers": 0.094,
+    "Creativity and play": 0.0962,
+    "Documents and writing": 0.1517,
+    "Home and daily life": 0.0342,
+    "Learning and research": 0.2628,
+    "Money and admin": 0.0321,
+    "Other": 0.0427,
+    "Society and AI": 0.0,
+    "Software and automation": 0.2585,
+    "Wellbeing and relationships": 0.0278
+   }
+  },
+  {
+   "iso3": "GRC",
+   "asks_n": 462,
+   "asks": {
+    "Develop AI more safely": 0.3745,
+    "Help people and society": 0.1429,
+    "Improve Claude's responses": 0.0606,
+    "Improve access to it": 0.2424,
+    "Keep things as they are": 0.0671,
+    "Other": 0.0433,
+    "Rethink company direction": 0.0195,
+    "Speed up development and remove restrictions": 0.0498
+   },
+   "uses_n": 515,
+   "uses": {
+    "AI products": 0.0058,
+    "Business and careers": 0.0524,
+    "Creativity and play": 0.0466,
+    "Documents and writing": 0.1165,
+    "Home and daily life": 0.0602,
+    "Learning and research": 0.1592,
+    "Money and admin": 0.0699,
+    "Other": 0.0447,
+    "Society and AI": 0.0058,
+    "Software and automation": 0.3864,
+    "Wellbeing and relationships": 0.0524
+   }
+  },
+  {
+   "iso3": "GTM",
+   "asks_n": 326,
+   "asks": {
+    "Develop AI more safely": 0.2209,
+    "Help people and society": 0.1503,
+    "Improve Claude's responses": 0.1166,
+    "Improve access to it": 0.3129,
+    "Keep things as they are": 0.1227,
+    "Other": 0.0307,
+    "Rethink company direction": 0.0092,
+    "Speed up development and remove restrictions": 0.0368
+   },
+   "uses_n": 372,
+   "uses": {
+    "AI products": 0.0,
+    "Business and careers": 0.1237,
+    "Creativity and play": 0.0538,
+    "Documents and writing": 0.2016,
+    "Home and daily life": 0.0565,
+    "Learning and research": 0.1989,
+    "Money and admin": 0.0591,
+    "Other": 0.043,
+    "Society and AI": 0.0027,
+    "Software and automation": 0.2339,
+    "Wellbeing and relationships": 0.0269
+   }
+  },
+  {
+   "iso3": "HND",
+   "uses_n": 202,
+   "uses": {
+    "AI products": 0.0,
+    "Business and careers": 0.1386,
+    "Creativity and play": 0.0842,
+    "Documents and writing": 0.099,
+    "Home and daily life": 0.0743,
+    "Learning and research": 0.2426,
+    "Money and admin": 0.0446,
+    "Other": 0.0446,
+    "Society and AI": 0.0,
+    "Software and automation": 0.2525,
+    "Wellbeing and relationships": 0.0198
+   }
+  },
+  {
+   "iso3": "HRV",
+   "uses_n": 204,
+   "uses": {
+    "AI products": 0.0049,
+    "Business and careers": 0.0784,
+    "Creativity and play": 0.0784,
+    "Documents and writing": 0.049,
+    "Home and daily life": 0.0343,
+    "Learning and research": 0.1569,
+    "Money and admin": 0.0882,
+    "Other": 0.0294,
+    "Society and AI": 0.0147,
+    "Software and automation": 0.402,
+    "Wellbeing and relationships": 0.0637
+   }
+  },
+  {
+   "iso3": "HUN",
+   "asks_n": 356,
+   "asks": {
+    "Develop AI more safely": 0.3427,
+    "Help people and society": 0.1348,
+    "Improve Claude's responses": 0.0674,
+    "Improve access to it": 0.2303,
+    "Keep things as they are": 0.0702,
+    "Other": 0.0787,
+    "Rethink company direction": 0.014,
+    "Speed up development and remove restrictions": 0.0618
+   },
+   "uses_n": 387,
+   "uses": {
+    "AI products": 0.0,
+    "Business and careers": 0.0724,
+    "Creativity and play": 0.0568,
+    "Documents and writing": 0.1214,
+    "Home and daily life": 0.0594,
+    "Learning and research": 0.1421,
+    "Money and admin": 0.031,
+    "Other": 0.0284,
+    "Society and AI": 0.0026,
+    "Software and automation": 0.4548,
+    "Wellbeing and relationships": 0.031
+   }
+  },
+  {
+   "iso3": "IDN",
+   "asks_n": 2386,
+   "asks": {
+    "Develop AI more safely": 0.1995,
+    "Help people and society": 0.1903,
+    "Improve Claude's responses": 0.1161,
+    "Improve access to it": 0.29,
+    "Keep things as they are": 0.075,
+    "Other": 0.0738,
+    "Rethink company direction": 0.0096,
+    "Speed up development and remove restrictions": 0.0457
+   },
+   "uses_n": 2766,
+   "uses": {
+    "AI products": 0.0025,
+    "Business and careers": 0.0557,
+    "Creativity and play": 0.0839,
+    "Documents and writing": 0.1743,
+    "Home and daily life": 0.0289,
+    "Learning and research": 0.2307,
+    "Money and admin": 0.0452,
+    "Other": 0.0416,
+    "Society and AI": 0.0014,
+    "Software and automation": 0.3167,
+    "Wellbeing and relationships": 0.0192
+   }
+  },
+  {
+   "iso3": "IND",
+   "asks_n": 10502,
+   "asks": {
+    "Develop AI more safely": 0.2088,
+    "Help people and society": 0.181,
+    "Improve Claude's responses": 0.128,
+    "Improve access to it": 0.3135,
+    "Keep things as they are": 0.066,
+    "Other": 0.0582,
+    "Rethink company direction": 0.0099,
+    "Speed up development and remove restrictions": 0.0347
+   },
+   "uses_n": 11931,
+   "uses": {
+    "AI products": 0.0036,
+    "Business and careers": 0.1069,
+    "Creativity and play": 0.0661,
+    "Documents and writing": 0.1299,
+    "Home and daily life": 0.037,
+    "Learning and research": 0.2307,
+    "Money and admin": 0.0596,
+    "Other": 0.0257,
+    "Society and AI": 0.0028,
+    "Software and automation": 0.3031,
+    "Wellbeing and relationships": 0.0345
+   }
+  },
+  {
+   "iso3": "IRL",
+   "asks_n": 447,
+   "asks": {
+    "Develop AI more safely": 0.4139,
+    "Help people and society": 0.1499,
+    "Improve Claude's responses": 0.0626,
+    "Improve access to it": 0.1588,
+    "Keep things as they are": 0.0604,
+    "Other": 0.0537,
+    "Rethink company direction": 0.0224,
+    "Speed up development and remove restrictions": 0.0783
+   },
+   "uses_n": 485,
+   "uses": {
+    "AI products": 0.0041,
+    "Business and careers": 0.0969,
+    "Creativity and play": 0.0639,
+    "Documents and writing": 0.1423,
+    "Home and daily life": 0.0722,
+    "Learning and research": 0.1918,
+    "Money and admin": 0.0619,
+    "Other": 0.0495,
+    "Society and AI": 0.0021,
+    "Software and automation": 0.2845,
+    "Wellbeing and relationships": 0.0309
+   }
+  },
+  {
+   "iso3": "IRQ",
+   "asks_n": 264,
+   "asks": {
+    "Develop AI more safely": 0.1818,
+    "Help people and society": 0.1326,
+    "Improve Claude's responses": 0.1061,
+    "Improve access to it": 0.3864,
+    "Keep things as they are": 0.0417,
+    "Other": 0.0682,
+    "Rethink company direction": 0.0076,
+    "Speed up development and remove restrictions": 0.0758
+   },
+   "uses_n": 299,
+   "uses": {
+    "AI products": 0.0167,
+    "Business and careers": 0.0401,
+    "Creativity and play": 0.087,
+    "Documents and writing": 0.107,
+    "Home and daily life": 0.0201,
+    "Learning and research": 0.2441,
+    "Money and admin": 0.0201,
+    "Other": 0.0268,
+    "Society and AI": 0.0033,
+    "Software and automation": 0.3913,
+    "Wellbeing and relationships": 0.0435
+   }
+  },
+  {
+   "iso3": "ISR",
+   "asks_n": 674,
+   "asks": {
+    "Develop AI more safely": 0.2537,
+    "Help people and society": 0.1706,
+    "Improve Claude's responses": 0.1009,
+    "Improve access to it": 0.2596,
+    "Keep things as they are": 0.0786,
+    "Other": 0.0593,
+    "Rethink company direction": 0.0148,
+    "Speed up development and remove restrictions": 0.0623
+   },
+   "uses_n": 765,
+   "uses": {
+    "AI products": 0.0052,
+    "Business and careers": 0.0693,
+    "Creativity and play": 0.0654,
+    "Documents and writing": 0.0902,
+    "Home and daily life": 0.0667,
+    "Learning and research": 0.1882,
+    "Money and admin": 0.0771,
+    "Other": 0.0353,
+    "Society and AI": 0.0039,
+    "Software and automation": 0.3608,
+    "Wellbeing and relationships": 0.0379
+   }
+  },
+  {
+   "iso3": "ITA",
+   "asks_n": 5140,
+   "asks": {
+    "Develop AI more safely": 0.3346,
+    "Help people and society": 0.1451,
+    "Improve Claude's responses": 0.0872,
+    "Improve access to it": 0.2407,
+    "Keep things as they are": 0.0842,
+    "Other": 0.0494,
+    "Rethink company direction": 0.0154,
+    "Speed up development and remove restrictions": 0.0434
+   },
+   "uses_n": 5804,
+   "uses": {
+    "AI products": 0.0022,
+    "Business and careers": 0.0565,
+    "Creativity and play": 0.0684,
+    "Documents and writing": 0.1585,
+    "Home and daily life": 0.0648,
+    "Learning and research": 0.1744,
+    "Money and admin": 0.0901,
+    "Other": 0.046,
+    "Society and AI": 0.0026,
+    "Software and automation": 0.2939,
+    "Wellbeing and relationships": 0.0426
+   }
+  },
+  {
+   "iso3": "JPN",
+   "asks_n": 11923,
+   "asks": {
+    "Develop AI more safely": 0.2727,
+    "Help people and society": 0.1498,
+    "Improve Claude's responses": 0.097,
+    "Improve access to it": 0.1964,
+    "Keep things as they are": 0.0559,
+    "Other": 0.11,
+    "Rethink company direction": 0.0169,
+    "Speed up development and remove restrictions": 0.1013
+   },
+   "uses_n": 12755,
+   "uses": {
+    "AI products": 0.006,
+    "Business and careers": 0.0425,
+    "Creativity and play": 0.0812,
+    "Documents and writing": 0.1472,
+    "Home and daily life": 0.0601,
+    "Learning and research": 0.1713,
+    "Money and admin": 0.0517,
+    "Other": 0.0582,
+    "Society and AI": 0.0082,
+    "Software and automation": 0.326,
+    "Wellbeing and relationships": 0.0476
+   }
+  },
+  {
+   "iso3": "KAZ",
+   "asks_n": 415,
+   "asks": {
+    "Develop AI more safely": 0.2217,
+    "Help people and society": 0.1229,
+    "Improve Claude's responses": 0.0964,
+    "Improve access to it": 0.2988,
+    "Keep things as they are": 0.1349,
+    "Other": 0.0482,
+    "Rethink company direction": 0.0096,
+    "Speed up development and remove restrictions": 0.0675
+   },
+   "uses_n": 452,
+   "uses": {
+    "AI products": 0.0066,
+    "Business and careers": 0.0752,
+    "Creativity and play": 0.0619,
+    "Documents and writing": 0.1217,
+    "Home and daily life": 0.0487,
+    "Learning and research": 0.1681,
+    "Money and admin": 0.042,
+    "Other": 0.0442,
+    "Society and AI": 0.0,
+    "Software and automation": 0.4093,
+    "Wellbeing and relationships": 0.0221
+   }
+  },
+  {
+   "iso3": "KEN",
+   "asks_n": 585,
+   "asks": {
+    "Develop AI more safely": 0.1402,
+    "Help people and society": 0.1744,
+    "Improve Claude's responses": 0.1009,
+    "Improve access to it": 0.3795,
+    "Keep things as they are": 0.1026,
+    "Other": 0.0376,
+    "Rethink company direction": 0.0068,
+    "Speed up development and remove restrictions": 0.0581
+   },
+   "uses_n": 686,
+   "uses": {
+    "AI products": 0.0015,
+    "Business and careers": 0.1385,
+    "Creativity and play": 0.0496,
+    "Documents and writing": 0.1327,
+    "Home and daily life": 0.0423,
+    "Learning and research": 0.2187,
+    "Money and admin": 0.0554,
+    "Other": 0.0248,
+    "Society and AI": 0.0,
+    "Software and automation": 0.3076,
+    "Wellbeing and relationships": 0.0292
+   }
+  },
+  {
+   "iso3": "KOR",
+   "asks_n": 5687,
+   "asks": {
+    "Develop AI more safely": 0.2173,
+    "Help people and society": 0.1449,
+    "Improve Claude's responses": 0.1231,
+    "Improve access to it": 0.2659,
+    "Keep things as they are": 0.0654,
+    "Other": 0.0853,
+    "Rethink company direction": 0.012,
+    "Speed up development and remove restrictions": 0.0862
+   },
+   "uses_n": 6237,
+   "uses": {
+    "AI products": 0.0022,
+    "Business and careers": 0.0595,
+    "Creativity and play": 0.0701,
+    "Documents and writing": 0.1563,
+    "Home and daily life": 0.0332,
+    "Learning and research": 0.1756,
+    "Money and admin": 0.0654,
+    "Other": 0.0391,
+    "Society and AI": 0.0016,
+    "Software and automation": 0.366,
+    "Wellbeing and relationships": 0.0309
+   }
+  },
+  {
+   "iso3": "LKA",
+   "asks_n": 240,
+   "asks": {
+    "Develop AI more safely": 0.2125,
+    "Help people and society": 0.1583,
+    "Improve Claude's responses": 0.1083,
+    "Improve access to it": 0.375,
+    "Keep things as they are": 0.0625,
+    "Other": 0.0583,
+    "Rethink company direction": 0.0,
+    "Speed up development and remove restrictions": 0.025
+   },
+   "uses_n": 283,
+   "uses": {
+    "AI products": 0.0035,
+    "Business and careers": 0.0777,
+    "Creativity and play": 0.0777,
+    "Documents and writing": 0.1343,
+    "Home and daily life": 0.0459,
+    "Learning and research": 0.2367,
+    "Money and admin": 0.053,
+    "Other": 0.0247,
+    "Society and AI": 0.0071,
+    "Software and automation": 0.311,
+    "Wellbeing and relationships": 0.0283
+   }
+  },
+  {
+   "iso3": "LTU",
+   "asks_n": 208,
+   "asks": {
+    "Develop AI more safely": 0.2837,
+    "Help people and society": 0.1154,
+    "Improve Claude's responses": 0.1058,
+    "Improve access to it": 0.1971,
+    "Keep things as they are": 0.1202,
+    "Other": 0.0865,
+    "Rethink company direction": 0.0096,
+    "Speed up development and remove restrictions": 0.0817
+   },
+   "uses_n": 236,
+   "uses": {
+    "AI products": 0.0169,
+    "Business and careers": 0.0508,
+    "Creativity and play": 0.0297,
+    "Documents and writing": 0.0847,
+    "Home and daily life": 0.072,
+    "Learning and research": 0.1864,
+    "Money and admin": 0.0551,
+    "Other": 0.0297,
+    "Society and AI": 0.0,
+    "Software and automation": 0.4025,
+    "Wellbeing and relationships": 0.072
+   }
+  },
+  {
+   "iso3": "LVA",
+   "asks_n": 217,
+   "asks": {
+    "Develop AI more safely": 0.235,
+    "Help people and society": 0.1659,
+    "Improve Claude's responses": 0.1244,
+    "Improve access to it": 0.1659,
+    "Keep things as they are": 0.1521,
+    "Other": 0.0369,
+    "Rethink company direction": 0.0092,
+    "Speed up development and remove restrictions": 0.1106
+   },
+   "uses_n": 244,
+   "uses": {
+    "AI products": 0.0082,
+    "Business and careers": 0.0779,
+    "Creativity and play": 0.0533,
+    "Documents and writing": 0.0902,
+    "Home and daily life": 0.0492,
+    "Learning and research": 0.2213,
+    "Money and admin": 0.0492,
+    "Other": 0.0287,
+    "Society and AI": 0.0,
+    "Software and automation": 0.4016,
+    "Wellbeing and relationships": 0.0205
+   }
+  },
+  {
+   "iso3": "MAR",
+   "asks_n": 412,
+   "asks": {
+    "Develop AI more safely": 0.1869,
+    "Help people and society": 0.1408,
+    "Improve Claude's responses": 0.1286,
+    "Improve access to it": 0.3544,
+    "Keep things as they are": 0.0777,
+    "Other": 0.0583,
+    "Rethink company direction": 0.0049,
+    "Speed up development and remove restrictions": 0.0485
+   },
+   "uses_n": 465,
+   "uses": {
+    "AI products": 0.0,
+    "Business and careers": 0.0731,
+    "Creativity and play": 0.0774,
+    "Documents and writing": 0.1419,
+    "Home and daily life": 0.0409,
+    "Learning and research": 0.2022,
+    "Money and admin": 0.0495,
+    "Other": 0.0323,
+    "Society and AI": 0.0022,
+    "Software and automation": 0.329,
+    "Wellbeing and relationships": 0.0516
+   }
+  },
+  {
+   "iso3": "MEX",
+   "asks_n": 4883,
+   "asks": {
+    "Develop AI more safely": 0.2732,
+    "Help people and society": 0.1819,
+    "Improve Claude's responses": 0.0971,
+    "Improve access to it": 0.2404,
+    "Keep things as they are": 0.1028,
+    "Other": 0.0492,
+    "Rethink company direction": 0.0109,
+    "Speed up development and remove restrictions": 0.0446
+   },
+   "uses_n": 5572,
+   "uses": {
+    "AI products": 0.0022,
+    "Business and careers": 0.0998,
+    "Creativity and play": 0.079,
+    "Documents and writing": 0.1775,
+    "Home and daily life": 0.0398,
+    "Learning and research": 0.2111,
+    "Money and admin": 0.0655,
+    "Other": 0.0418,
+    "Society and AI": 0.0023,
+    "Software and automation": 0.2412,
+    "Wellbeing and relationships": 0.0398
+   }
+  },
+  {
+   "iso3": "MYS",
+   "asks_n": 622,
+   "asks": {
+    "Develop AI more safely": 0.2186,
+    "Help people and society": 0.1367,
+    "Improve Claude's responses": 0.1302,
+    "Improve access to it": 0.3151,
+    "Keep things as they are": 0.0691,
+    "Other": 0.0659,
+    "Rethink company direction": 0.0129,
+    "Speed up development and remove restrictions": 0.0514
+   },
+   "uses_n": 699,
+   "uses": {
+    "AI products": 0.0014,
+    "Business and careers": 0.0801,
+    "Creativity and play": 0.083,
+    "Documents and writing": 0.1388,
+    "Home and daily life": 0.0429,
+    "Learning and research": 0.176,
+    "Money and admin": 0.0658,
+    "Other": 0.0315,
+    "Society and AI": 0.0029,
+    "Software and automation": 0.3433,
+    "Wellbeing and relationships": 0.0343
+   }
+  },
+  {
+   "iso3": "NGA",
+   "asks_n": 2824,
+   "asks": {
+    "Develop AI more safely": 0.1055,
+    "Help people and society": 0.1431,
+    "Improve Claude's responses": 0.1788,
+    "Improve access to it": 0.4093,
+    "Keep things as they are": 0.0797,
+    "Other": 0.0538,
+    "Rethink company direction": 0.0025,
+    "Speed up development and remove restrictions": 0.0273
+   },
+   "uses_n": 3361,
+   "uses": {
+    "AI products": 0.0012,
+    "Business and careers": 0.1386,
+    "Creativity and play": 0.1265,
+    "Documents and writing": 0.1741,
+    "Home and daily life": 0.0247,
+    "Learning and research": 0.2214,
+    "Money and admin": 0.0372,
+    "Other": 0.0354,
+    "Society and AI": 0.0009,
+    "Software and automation": 0.2145,
+    "Wellbeing and relationships": 0.0256
+   }
+  },
+  {
+   "iso3": "NLD",
+   "asks_n": 2182,
+   "asks": {
+    "Develop AI more safely": 0.3625,
+    "Help people and society": 0.1347,
+    "Improve Claude's responses": 0.0687,
+    "Improve access to it": 0.1948,
+    "Keep things as they are": 0.0793,
+    "Other": 0.0752,
+    "Rethink company direction": 0.0261,
+    "Speed up development and remove restrictions": 0.0587
+   },
+   "uses_n": 2423,
+   "uses": {
+    "AI products": 0.0037,
+    "Business and careers": 0.064,
+    "Creativity and play": 0.0561,
+    "Documents and writing": 0.1193,
+    "Home and daily life": 0.0652,
+    "Learning and research": 0.1725,
+    "Money and admin": 0.0508,
+    "Other": 0.0404,
+    "Society and AI": 0.0021,
+    "Software and automation": 0.3908,
+    "Wellbeing and relationships": 0.0351
+   }
+  },
+  {
+   "iso3": "NOR",
+   "asks_n": 460,
+   "asks": {
+    "Develop AI more safely": 0.4283,
+    "Help people and society": 0.1283,
+    "Improve Claude's responses": 0.0848,
+    "Improve access to it": 0.1522,
+    "Keep things as they are": 0.063,
+    "Other": 0.0478,
+    "Rethink company direction": 0.0283,
+    "Speed up development and remove restrictions": 0.0674
+   },
+   "uses_n": 515,
+   "uses": {
+    "AI products": 0.0078,
+    "Business and careers": 0.0524,
+    "Creativity and play": 0.0544,
+    "Documents and writing": 0.0874,
+    "Home and daily life": 0.0699,
+    "Learning and research": 0.1922,
+    "Money and admin": 0.0621,
+    "Other": 0.0524,
+    "Society and AI": 0.0097,
+    "Software and automation": 0.3612,
+    "Wellbeing and relationships": 0.0505
+   }
+  },
+  {
+   "iso3": "NPL",
+   "asks_n": 242,
+   "asks": {
+    "Develop AI more safely": 0.2149,
+    "Help people and society": 0.157,
+    "Improve Claude's responses": 0.1157,
+    "Improve access to it": 0.3471,
+    "Keep things as they are": 0.0702,
+    "Other": 0.0579,
+    "Rethink company direction": 0.0124,
+    "Speed up development and remove restrictions": 0.0248
+   },
+   "uses_n": 270,
+   "uses": {
+    "AI products": 0.0,
+    "Business and careers": 0.0481,
+    "Creativity and play": 0.0704,
+    "Documents and writing": 0.1444,
+    "Home and daily life": 0.0481,
+    "Learning and research": 0.3037,
+    "Money and admin": 0.0148,
+    "Other": 0.0296,
+    "Society and AI": 0.0,
+    "Software and automation": 0.2963,
+    "Wellbeing and relationships": 0.0444
+   }
+  },
+  {
+   "iso3": "NZL",
+   "asks_n": 463,
+   "asks": {
+    "Develop AI more safely": 0.4384,
+    "Help people and society": 0.1231,
+    "Improve Claude's responses": 0.0583,
+    "Improve access to it": 0.1663,
+    "Keep things as they are": 0.0691,
+    "Other": 0.0691,
+    "Rethink company direction": 0.0281,
+    "Speed up development and remove restrictions": 0.0475
+   },
+   "uses_n": 508,
+   "uses": {
+    "AI products": 0.0,
+    "Business and careers": 0.0768,
+    "Creativity and play": 0.0531,
+    "Documents and writing": 0.1378,
+    "Home and daily life": 0.0709,
+    "Learning and research": 0.2087,
+    "Money and admin": 0.061,
+    "Other": 0.0295,
+    "Society and AI": 0.002,
+    "Software and automation": 0.3209,
+    "Wellbeing and relationships": 0.0394
+   }
+  },
+  {
+   "iso3": "PAK",
+   "asks_n": 1822,
+   "asks": {
+    "Develop AI more safely": 0.1915,
+    "Help people and society": 0.1597,
+    "Improve Claude's responses": 0.1432,
+    "Improve access to it": 0.348,
+    "Keep things as they are": 0.0741,
+    "Other": 0.0477,
+    "Rethink company direction": 0.0088,
+    "Speed up development and remove restrictions": 0.0269
+   },
+   "uses_n": 2070,
+   "uses": {
+    "AI products": 0.0014,
+    "Business and careers": 0.1237,
+    "Creativity and play": 0.0908,
+    "Documents and writing": 0.1415,
+    "Home and daily life": 0.0169,
+    "Learning and research": 0.2193,
+    "Money and admin": 0.0469,
+    "Other": 0.028,
+    "Society and AI": 0.001,
+    "Software and automation": 0.301,
+    "Wellbeing and relationships": 0.0295
+   }
+  },
+  {
+   "iso3": "PAN",
+   "asks_n": 255,
+   "asks": {
+    "Develop AI more safely": 0.2392,
+    "Help people and society": 0.1608,
+    "Improve Claude's responses": 0.0941,
+    "Improve access to it": 0.298,
+    "Keep things as they are": 0.1098,
+    "Other": 0.0588,
+    "Rethink company direction": 0.0078,
+    "Speed up development and remove restrictions": 0.0314
+   },
+   "uses_n": 288,
+   "uses": {
+    "AI products": 0.0035,
+    "Business and careers": 0.1076,
+    "Creativity and play": 0.0556,
+    "Documents and writing": 0.2049,
+    "Home and daily life": 0.0451,
+    "Learning and research": 0.184,
+    "Money and admin": 0.0486,
+    "Other": 0.0382,
+    "Society and AI": 0.0035,
+    "Software and automation": 0.2396,
+    "Wellbeing and relationships": 0.0694
+   }
+  },
+  {
+   "iso3": "PER",
+   "asks_n": 1475,
+   "asks": {
+    "Develop AI more safely": 0.1919,
+    "Help people and society": 0.1729,
+    "Improve Claude's responses": 0.1037,
+    "Improve access to it": 0.3444,
+    "Keep things as they are": 0.0922,
+    "Other": 0.0461,
+    "Rethink company direction": 0.0081,
+    "Speed up development and remove restrictions": 0.0407
+   },
+   "uses_n": 1639,
+   "uses": {
+    "AI products": 0.0018,
+    "Business and careers": 0.0738,
+    "Creativity and play": 0.0628,
+    "Documents and writing": 0.2056,
+    "Home and daily life": 0.0238,
+    "Learning and research": 0.2807,
+    "Money and admin": 0.0482,
+    "Other": 0.0366,
+    "Society and AI": 0.0024,
+    "Software and automation": 0.2325,
+    "Wellbeing and relationships": 0.0317
+   }
+  },
+  {
+   "iso3": "PHL",
+   "asks_n": 720,
+   "asks": {
+    "Develop AI more safely": 0.2542,
+    "Help people and society": 0.1444,
+    "Improve Claude's responses": 0.0903,
+    "Improve access to it": 0.3,
+    "Keep things as they are": 0.1083,
+    "Other": 0.0611,
+    "Rethink company direction": 0.0139,
+    "Speed up development and remove restrictions": 0.0278
+   },
+   "uses_n": 864,
+   "uses": {
+    "AI products": 0.0012,
+    "Business and careers": 0.0961,
+    "Creativity and play": 0.0949,
+    "Documents and writing": 0.1539,
+    "Home and daily life": 0.0428,
+    "Learning and research": 0.184,
+    "Money and admin": 0.0382,
+    "Other": 0.0394,
+    "Society and AI": 0.0023,
+    "Software and automation": 0.3218,
+    "Wellbeing and relationships": 0.0255
+   }
+  },
+  {
+   "iso3": "POL",
+   "asks_n": 1395,
+   "asks": {
+    "Develop AI more safely": 0.3039,
+    "Help people and society": 0.1004,
+    "Improve Claude's responses": 0.0789,
+    "Improve access to it": 0.2624,
+    "Keep things as they are": 0.0853,
+    "Other": 0.0667,
+    "Rethink company direction": 0.0215,
+    "Speed up development and remove restrictions": 0.081
+   },
+   "uses_n": 1568,
+   "uses": {
+    "AI products": 0.0045,
+    "Business and careers": 0.0631,
+    "Creativity and play": 0.0472,
+    "Documents and writing": 0.0727,
+    "Home and daily life": 0.0568,
+    "Learning and research": 0.1327,
+    "Money and admin": 0.0472,
+    "Other": 0.0466,
+    "Society and AI": 0.0057,
+    "Software and automation": 0.4885,
+    "Wellbeing and relationships": 0.0351
+   }
+  },
+  {
+   "iso3": "PRT",
+   "asks_n": 815,
+   "asks": {
+    "Develop AI more safely": 0.3902,
+    "Help people and society": 0.135,
+    "Improve Claude's responses": 0.0785,
+    "Improve access to it": 0.1963,
+    "Keep things as they are": 0.0724,
+    "Other": 0.054,
+    "Rethink company direction": 0.0123,
+    "Speed up development and remove restrictions": 0.0613
+   },
+   "uses_n": 931,
+   "uses": {
+    "AI products": 0.0021,
+    "Business and careers": 0.0806,
+    "Creativity and play": 0.043,
+    "Documents and writing": 0.1386,
+    "Home and daily life": 0.0623,
+    "Learning and research": 0.1815,
+    "Money and admin": 0.0913,
+    "Other": 0.0451,
+    "Society and AI": 0.0021,
+    "Software and automation": 0.3179,
+    "Wellbeing and relationships": 0.0354
+   }
+  },
+  {
+   "iso3": "PRY",
+   "asks_n": 294,
+   "asks": {
+    "Develop AI more safely": 0.2041,
+    "Help people and society": 0.1701,
+    "Improve Claude's responses": 0.0884,
+    "Improve access to it": 0.3163,
+    "Keep things as they are": 0.1224,
+    "Other": 0.051,
+    "Rethink company direction": 0.0068,
+    "Speed up development and remove restrictions": 0.0408
+   },
+   "uses_n": 336,
+   "uses": {
+    "AI products": 0.0089,
+    "Business and careers": 0.0774,
+    "Creativity and play": 0.0476,
+    "Documents and writing": 0.1905,
+    "Home and daily life": 0.0417,
+    "Learning and research": 0.2054,
+    "Money and admin": 0.0833,
+    "Other": 0.0298,
+    "Society and AI": 0.0,
+    "Software and automation": 0.2738,
+    "Wellbeing and relationships": 0.0417
+   }
+  },
+  {
+   "iso3": "ROU",
+   "asks_n": 788,
+   "asks": {
+    "Develop AI more safely": 0.3008,
+    "Help people and society": 0.1383,
+    "Improve Claude's responses": 0.0787,
+    "Improve access to it": 0.2234,
+    "Keep things as they are": 0.0977,
+    "Other": 0.0685,
+    "Rethink company direction": 0.0216,
+    "Speed up development and remove restrictions": 0.0711
+   },
+   "uses_n": 873,
+   "uses": {
+    "AI products": 0.0023,
+    "Business and careers": 0.0619,
+    "Creativity and play": 0.0573,
+    "Documents and writing": 0.0974,
+    "Home and daily life": 0.0401,
+    "Learning and research": 0.1695,
+    "Money and admin": 0.0779,
+    "Other": 0.0332,
+    "Society and AI": 0.0046,
+    "Software and automation": 0.4032,
+    "Wellbeing and relationships": 0.0527
+   }
+  },
+  {
+   "iso3": "SAU",
+   "asks_n": 617,
+   "asks": {
+    "Develop AI more safely": 0.2123,
+    "Help people and society": 0.1199,
+    "Improve Claude's responses": 0.107,
+    "Improve access to it": 0.3825,
+    "Keep things as they are": 0.0535,
+    "Other": 0.0697,
+    "Rethink company direction": 0.0162,
+    "Speed up development and remove restrictions": 0.0389
+   },
+   "uses_n": 726,
+   "uses": {
+    "AI products": 0.0069,
+    "Business and careers": 0.0895,
+    "Creativity and play": 0.0689,
+    "Documents and writing": 0.1887,
+    "Home and daily life": 0.0331,
+    "Learning and research": 0.2107,
+    "Money and admin": 0.0496,
+    "Other": 0.0358,
+    "Society and AI": 0.0028,
+    "Software and automation": 0.2824,
+    "Wellbeing and relationships": 0.0317
+   }
+  },
+  {
+   "iso3": "SGP",
+   "asks_n": 901,
+   "asks": {
+    "Develop AI more safely": 0.273,
+    "Help people and society": 0.162,
+    "Improve Claude's responses": 0.091,
+    "Improve access to it": 0.2009,
+    "Keep things as they are": 0.071,
+    "Other": 0.1065,
+    "Rethink company direction": 0.0178,
+    "Speed up development and remove restrictions": 0.0777
+   },
+   "uses_n": 993,
+   "uses": {
+    "AI products": 0.006,
+    "Business and careers": 0.0705,
+    "Creativity and play": 0.0463,
+    "Documents and writing": 0.1158,
+    "Home and daily life": 0.0604,
+    "Learning and research": 0.2115,
+    "Money and admin": 0.0675,
+    "Other": 0.0363,
+    "Society and AI": 0.004,
+    "Software and automation": 0.3484,
+    "Wellbeing and relationships": 0.0332
+   }
+  },
+  {
+   "iso3": "SLV",
+   "asks_n": 219,
+   "asks": {
+    "Develop AI more safely": 0.2329,
+    "Help people and society": 0.1735,
+    "Improve Claude's responses": 0.0822,
+    "Improve access to it": 0.3333,
+    "Keep things as they are": 0.0913,
+    "Other": 0.032,
+    "Rethink company direction": 0.0046,
+    "Speed up development and remove restrictions": 0.0502
+   },
+   "uses_n": 242,
+   "uses": {
+    "AI products": 0.0041,
+    "Business and careers": 0.062,
+    "Creativity and play": 0.0826,
+    "Documents and writing": 0.1983,
+    "Home and daily life": 0.0289,
+    "Learning and research": 0.2107,
+    "Money and admin": 0.0661,
+    "Other": 0.0331,
+    "Society and AI": 0.0083,
+    "Software and automation": 0.2686,
+    "Wellbeing and relationships": 0.0372
+   }
+  },
+  {
+   "iso3": "SRB",
+   "asks_n": 312,
+   "asks": {
+    "Develop AI more safely": 0.2949,
+    "Help people and society": 0.0833,
+    "Improve Claude's responses": 0.1058,
+    "Improve access to it": 0.25,
+    "Keep things as they are": 0.0962,
+    "Other": 0.0385,
+    "Rethink company direction": 0.0353,
+    "Speed up development and remove restrictions": 0.0962
+   },
+   "uses_n": 346,
+   "uses": {
+    "AI products": 0.0029,
+    "Business and careers": 0.078,
+    "Creativity and play": 0.0491,
+    "Documents and writing": 0.0867,
+    "Home and daily life": 0.0723,
+    "Learning and research": 0.1127,
+    "Money and admin": 0.0405,
+    "Other": 0.0491,
+    "Society and AI": 0.0058,
+    "Software and automation": 0.4769,
+    "Wellbeing and relationships": 0.026
+   }
+  },
+  {
+   "iso3": "SVK",
+   "asks_n": 221,
+   "asks": {
+    "Develop AI more safely": 0.3846,
+    "Help people and society": 0.0724,
+    "Improve Claude's responses": 0.0407,
+    "Improve access to it": 0.2715,
+    "Keep things as they are": 0.1086,
+    "Other": 0.0633,
+    "Rethink company direction": 0.0226,
+    "Speed up development and remove restrictions": 0.0362
+   },
+   "uses_n": 243,
+   "uses": {
+    "AI products": 0.0041,
+    "Business and careers": 0.0658,
+    "Creativity and play": 0.0576,
+    "Documents and writing": 0.0947,
+    "Home and daily life": 0.0453,
+    "Learning and research": 0.1523,
+    "Money and admin": 0.0412,
+    "Other": 0.0658,
+    "Society and AI": 0.0041,
+    "Software and automation": 0.4403,
+    "Wellbeing and relationships": 0.0288
+   }
+  },
+  {
+   "iso3": "SWE",
+   "asks_n": 979,
+   "asks": {
+    "Develop AI more safely": 0.3912,
+    "Help people and society": 0.1134,
+    "Improve Claude's responses": 0.0664,
+    "Improve access to it": 0.1736,
+    "Keep things as they are": 0.0848,
+    "Other": 0.0715,
+    "Rethink company direction": 0.0286,
+    "Speed up development and remove restrictions": 0.0705
+   },
+   "uses_n": 1053,
+   "uses": {
+    "AI products": 0.0085,
+    "Business and careers": 0.056,
+    "Creativity and play": 0.0627,
+    "Documents and writing": 0.113,
+    "Home and daily life": 0.0741,
+    "Learning and research": 0.1776,
+    "Money and admin": 0.0465,
+    "Other": 0.0275,
+    "Society and AI": 0.0066,
+    "Software and automation": 0.3932,
+    "Wellbeing and relationships": 0.0342
+   }
+  },
+  {
+   "iso3": "THA",
+   "asks_n": 1311,
+   "asks": {
+    "Develop AI more safely": 0.1808,
+    "Help people and society": 0.1297,
+    "Improve Claude's responses": 0.1297,
+    "Improve access to it": 0.3211,
+    "Keep things as they are": 0.0862,
+    "Other": 0.0709,
+    "Rethink company direction": 0.0114,
+    "Speed up development and remove restrictions": 0.0702
+   },
+   "uses_n": 1470,
+   "uses": {
+    "AI products": 0.002,
+    "Business and careers": 0.0619,
+    "Creativity and play": 0.0633,
+    "Documents and writing": 0.1449,
+    "Home and daily life": 0.0361,
+    "Learning and research": 0.1687,
+    "Money and admin": 0.0497,
+    "Other": 0.0367,
+    "Society and AI": 0.0034,
+    "Software and automation": 0.4048,
+    "Wellbeing and relationships": 0.0286
+   }
+  },
+  {
+   "iso3": "TUR",
+   "asks_n": 1639,
+   "asks": {
+    "Develop AI more safely": 0.2532,
+    "Help people and society": 0.1318,
+    "Improve Claude's responses": 0.1025,
+    "Improve access to it": 0.3063,
+    "Keep things as they are": 0.0702,
+    "Other": 0.0616,
+    "Rethink company direction": 0.0165,
+    "Speed up development and remove restrictions": 0.058
+   },
+   "uses_n": 1803,
+   "uses": {
+    "AI products": 0.0067,
+    "Business and careers": 0.0566,
+    "Creativity and play": 0.0571,
+    "Documents and writing": 0.0976,
+    "Home and daily life": 0.0283,
+    "Learning and research": 0.1714,
+    "Money and admin": 0.0455,
+    "Other": 0.0372,
+    "Society and AI": 0.005,
+    "Software and automation": 0.4598,
+    "Wellbeing and relationships": 0.0349
+   }
+  },
+  {
+   "iso3": "TWN",
+   "asks_n": 1350,
+   "asks": {
+    "Develop AI more safely": 0.2385,
+    "Help people and society": 0.1756,
+    "Improve Claude's responses": 0.1178,
+    "Improve access to it": 0.2326,
+    "Keep things as they are": 0.0496,
+    "Other": 0.1022,
+    "Rethink company direction": 0.0178,
+    "Speed up development and remove restrictions": 0.0659
+   },
+   "uses_n": 1463,
+   "uses": {
+    "AI products": 0.0068,
+    "Business and careers": 0.0424,
+    "Creativity and play": 0.0533,
+    "Documents and writing": 0.123,
+    "Home and daily life": 0.0431,
+    "Learning and research": 0.1887,
+    "Money and admin": 0.0636,
+    "Other": 0.0431,
+    "Society and AI": 0.0096,
+    "Software and automation": 0.3958,
+    "Wellbeing and relationships": 0.0308
+   }
+  },
+  {
+   "iso3": "UGA",
+   "asks_n": 231,
+   "asks": {
+    "Develop AI more safely": 0.1472,
+    "Help people and society": 0.1255,
+    "Improve Claude's responses": 0.0952,
+    "Improve access to it": 0.4632,
+    "Keep things as they are": 0.0563,
+    "Other": 0.0649,
+    "Rethink company direction": 0.0087,
+    "Speed up development and remove restrictions": 0.039
+   },
+   "uses_n": 256,
+   "uses": {
+    "AI products": 0.0,
+    "Business and careers": 0.1328,
+    "Creativity and play": 0.0703,
+    "Documents and writing": 0.1875,
+    "Home and daily life": 0.0195,
+    "Learning and research": 0.25,
+    "Money and admin": 0.0508,
+    "Other": 0.0195,
+    "Society and AI": 0.0,
+    "Software and automation": 0.2422,
+    "Wellbeing and relationships": 0.0273
+   }
+  },
+  {
+   "iso3": "UKR",
+   "asks_n": 960,
+   "asks": {
+    "Develop AI more safely": 0.1948,
+    "Help people and society": 0.1177,
+    "Improve Claude's responses": 0.0938,
+    "Improve access to it": 0.2833,
+    "Keep things as they are": 0.1375,
+    "Other": 0.0719,
+    "Rethink company direction": 0.0115,
+    "Speed up development and remove restrictions": 0.0896
+   },
+   "uses_n": 1093,
+   "uses": {
+    "AI products": 0.0101,
+    "Business and careers": 0.054,
+    "Creativity and play": 0.0613,
+    "Documents and writing": 0.0915,
+    "Home and daily life": 0.0375,
+    "Learning and research": 0.1702,
+    "Money and admin": 0.0339,
+    "Other": 0.043,
+    "Society and AI": 0.0055,
+    "Software and automation": 0.4629,
+    "Wellbeing and relationships": 0.0302
+   }
+  },
+  {
+   "iso3": "URY",
+   "asks_n": 289,
+   "asks": {
+    "Develop AI more safely": 0.2699,
+    "Help people and society": 0.1626,
+    "Improve Claude's responses": 0.0969,
+    "Improve access to it": 0.2388,
+    "Keep things as they are": 0.1073,
+    "Other": 0.0657,
+    "Rethink company direction": 0.0104,
+    "Speed up development and remove restrictions": 0.0484
+   },
+   "uses_n": 329,
+   "uses": {
+    "AI products": 0.0,
+    "Business and careers": 0.0881,
+    "Creativity and play": 0.0699,
+    "Documents and writing": 0.1246,
+    "Home and daily life": 0.0578,
+    "Learning and research": 0.1368,
+    "Money and admin": 0.0638,
+    "Other": 0.0426,
+    "Society and AI": 0.0091,
+    "Software and automation": 0.3799,
+    "Wellbeing and relationships": 0.0274
+   }
+  },
+  {
+   "iso3": "USA",
+   "asks_n": 29145,
+   "asks": {
+    "Develop AI more safely": 0.3838,
+    "Help people and society": 0.1431,
+    "Improve Claude's responses": 0.0679,
+    "Improve access to it": 0.1671,
+    "Keep things as they are": 0.0724,
+    "Other": 0.064,
+    "Rethink company direction": 0.0276,
+    "Speed up development and remove restrictions": 0.074
+   },
+   "uses_n": 31847,
+   "uses": {
+    "AI products": 0.0058,
+    "Business and careers": 0.0913,
+    "Creativity and play": 0.0678,
+    "Documents and writing": 0.1155,
+    "Home and daily life": 0.0788,
+    "Learning and research": 0.1766,
+    "Money and admin": 0.0699,
+    "Other": 0.0419,
+    "Society and AI": 0.0079,
+    "Software and automation": 0.2976,
+    "Wellbeing and relationships": 0.0468
+   }
+  },
+  {
+   "iso3": "UZB",
+   "asks_n": 377,
+   "asks": {
+    "Develop AI more safely": 0.1671,
+    "Help people and society": 0.1273,
+    "Improve Claude's responses": 0.1485,
+    "Improve access to it": 0.3475,
+    "Keep things as they are": 0.0716,
+    "Other": 0.0743,
+    "Rethink company direction": 0.0053,
+    "Speed up development and remove restrictions": 0.0584
+   },
+   "uses_n": 421,
+   "uses": {
+    "AI products": 0.0024,
+    "Business and careers": 0.057,
+    "Creativity and play": 0.0974,
+    "Documents and writing": 0.0736,
+    "Home and daily life": 0.0285,
+    "Learning and research": 0.1829,
+    "Money and admin": 0.0333,
+    "Other": 0.0404,
+    "Society and AI": 0.0024,
+    "Software and automation": 0.4656,
+    "Wellbeing and relationships": 0.0166
+   }
+  },
+  {
+   "iso3": "VNM",
+   "asks_n": 1183,
+   "asks": {
+    "Develop AI more safely": 0.2046,
+    "Help people and society": 0.131,
+    "Improve Claude's responses": 0.115,
+    "Improve access to it": 0.3407,
+    "Keep things as they are": 0.0778,
+    "Other": 0.0634,
+    "Rethink company direction": 0.011,
+    "Speed up development and remove restrictions": 0.0566
+   },
+   "uses_n": 1403,
+   "uses": {
+    "AI products": 0.0014,
+    "Business and careers": 0.0706,
+    "Creativity and play": 0.0613,
+    "Documents and writing": 0.149,
+    "Home and daily life": 0.0356,
+    "Learning and research": 0.1796,
+    "Money and admin": 0.0299,
+    "Other": 0.0321,
+    "Society and AI": 0.0021,
+    "Software and automation": 0.4184,
+    "Wellbeing and relationships": 0.02
+   }
+  },
+  {
+   "iso3": "ZAF",
+   "asks_n": 1101,
+   "asks": {
+    "Develop AI more safely": 0.2579,
+    "Help people and society": 0.1417,
+    "Improve Claude's responses": 0.0836,
+    "Improve access to it": 0.2861,
+    "Keep things as they are": 0.1199,
+    "Other": 0.0509,
+    "Rethink company direction": 0.0127,
+    "Speed up development and remove restrictions": 0.0472
+   },
+   "uses_n": 1279,
+   "uses": {
+    "AI products": 0.0016,
+    "Business and careers": 0.1134,
+    "Creativity and play": 0.0672,
+    "Documents and writing": 0.1603,
+    "Home and daily life": 0.0453,
+    "Learning and research": 0.1704,
+    "Money and admin": 0.0555,
+    "Other": 0.0375,
+    "Society and AI": 0.0047,
+    "Software and automation": 0.3143,
+    "Wellbeing and relationships": 0.0297
+   }
+  }
+ ]
+}
