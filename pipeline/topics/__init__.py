@@ -173,7 +173,46 @@ def language_name(code: str) -> str:
     return _LANGUAGE_NAMES.get(name, name)
 
 
-def site_json(topic: Topic, keys: list[str], rows: list[dict], source: dict) -> dict:
+def examples(con: duckdb.DuckDBPyConnection, topic: str) -> dict[str, dict]:
+    """The Atlas examples for a topic, checked against the release.
+
+    Each example is the Atlas author's AI-assisted English paraphrase of one
+    participant reply. We check that the interview exists, that it took place
+    in the stated country (or a member of the stated region), that its
+    language matches, and that the cited turn is a participant reply with text.
+    Returned keys are ISO-3 codes for countries and region codes for regions.
+    """
+    pinned = json.loads(Path(__file__).with_name("atlas_examples.json").read_text())[topic]
+    ids = [e["id"] for e in pinned.values()]
+    found = {
+        i: (place, lang, {t["idx"]: t for t in turns})
+        for i, place, lang, turns in con.execute(
+            "SELECT id, country, language, turns FROM interviews WHERE list_contains(?, id)", [ids]
+        ).fetchall()
+    }
+    out = {}
+    for code, e in sorted(pinned.items()):
+        if e["id"] not in found:
+            raise ValueError(f"{topic} example for {code}: interview {e['id']} not in the release")
+        place, lang, turns = found[e["id"]]
+        members = REGIONS[code][1].split() if code in REGIONS else [code]
+        if place not in members:
+            raise ValueError(f"{topic} example for {code}: interview {e['id']} took place in {place}")
+        if language_name(lang) != e["l"]:
+            raise ValueError(f"{topic} example for {code}: language {lang}, Atlas says {e['l']}")
+        turn = turns.get(e["n"])
+        if turn is None or turn["role"] != "user" or not turn["text"].strip():
+            raise ValueError(f"{topic} example for {code}: turn {e['n']} is not a participant reply")
+        key = code if code in REGIONS else iso3(code)
+        if key is None:
+            raise ValueError(f"{topic} example for {code}: no ISO-3 code")
+        out[key] = {"id": e["id"], "reply": e["n"], "language": e["l"], "text": e["p"]}
+        if code in REGIONS:
+            out[key]["where"] = e["where"]
+    return out
+
+
+def site_json(topic: Topic, keys: list[str], rows: list[dict], source: dict, picked: dict | None = None) -> dict:
     """Shape counts for the site: display measures only, with regions pooled."""
     wanted = ["interviews"] + sorted({k for m in topic.display for k in (m.key, m.base)} - {"interviews"})
     missing = set(wanted) - set(keys)
@@ -213,4 +252,5 @@ def site_json(topic: Topic, keys: list[str], rows: list[dict], source: dict) -> 
         "regions": regions,
         "countries": countries,
         "languages": languages,
+        "examples": picked or {},
     }

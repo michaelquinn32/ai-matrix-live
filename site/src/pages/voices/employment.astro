@@ -5,8 +5,22 @@ import TopicPage from '../../components/TopicPage.astro';
   topic="employment"
   title="Work in their words"
   description="What Claude users said about AI and work, by country, set against the AI Matrix."
+  aeiField="usecase_work"
+  aeiLabel="work share"
 >
   People told Anthropic's interviewer how AI helped or hurt their work,
   whether they lost work to it, and what they want to change or keep about
   jobs. Pick a measure to see it by country.
+  <Fragment slot="finding">
+    <p>
+      Work comes up more often where access is higher, and the link holds
+      within income groups. This is the mirror image of education.
+    </p>
+    <p>
+      The usage data does not back it up. Countries where a larger share of
+      Claude conversations is work do not have more interviewees talking about
+      work. The interviews and the usage data disagree here, and the interviews
+      alone cannot say why.
+    </p>
+  </Fragment>
 </TopicPage>

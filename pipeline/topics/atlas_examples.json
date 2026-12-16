@@ -1,0 +1,790 @@
+{
+ "education": {
+  "DZ": {
+   "id": "r1-y6i5q66t",
+   "l": "French",
+   "n": 16,
+   "p": "A volunteer used ideas from AI to teach young people in the neighborhood. The encouragement to keep volunteering also mattered to them."
+  },
+  "AR": {
+   "id": "r1-4y1mj11y",
+   "l": "Spanish",
+   "n": 12,
+   "p": "A participant recalled a partner facing a large reading load and very little time. Summaries and concept maps helped the partner study."
+  },
+  "AU": {
+   "id": "r1-44hqwont",
+   "l": "English",
+   "n": 12,
+   "p": "A teacher used AI to develop materials for students. Part of the task was explaining how to work through an assignment as well as the content itself."
+  },
+  "AT": {
+   "id": "r1-pk016gxl",
+   "l": "German",
+   "n": 12,
+   "p": "A participant revisited high school physics with Claude. Entropy was one topic that had received little time in class and that they could now pursue further."
+  },
+  "AZ": {
+   "id": "r1-1d6tq7xf",
+   "l": "English",
+   "n": 16,
+   "p": "A class summary produced by Grok left out material that mattered. The student felt underprepared and linked the omissions to a disappointing grade."
+  },
+  "BD": {
+   "id": "r1-h0ei9gn5",
+   "l": "English",
+   "n": 12,
+   "p": "A student credited AI with making calculus easier to follow. In physics, the examples they singled out were current and electrical circuits."
+  },
+  "BE": {
+   "id": "r1-agfl877d",
+   "l": "French",
+   "n": 16,
+   "p": "A participant studying financial markets requested structured summaries of the course. Each was to end with a recap and practice exam questions with answers."
+  },
+  "BO": {
+   "id": "r1-hv57fwo3",
+   "l": "Spanish",
+   "n": 12,
+   "p": "One participant uploaded course material and asked AI to turn it into questions. This gave them a way to test what they had studied."
+  },
+  "BR": {
+   "id": "r1-dperyjgk",
+   "l": "Portuguese",
+   "n": 16,
+   "p": "An incorrect answer on a French assignment left a learner improvising. They decided to do the work themselves, reasoning that making mistakes was part of learning."
+  },
+  "BG": {
+   "id": "r1-4m36u4s3",
+   "l": "English",
+   "n": 12,
+   "p": "A participant described a friend filling in for a science teacher. The substitute used AI to review the physics they would need to explain to children."
+  },
+  "CM": {
+   "id": "r1-t8j3iuzc",
+   "l": "French",
+   "n": 16,
+   "p": "A teacher discovered during a lesson that an exercise suggested by AI had no solution. The error disrupted the class."
+  },
+  "CA": {
+   "id": "r1-vje5z86y",
+   "l": "English",
+   "n": 16,
+   "p": "Students told a participant they had changed the code for a study without understanding why. The changes made their research questions harder to test."
+  },
+  "CL": {
+   "id": "r1-jdf4awxb",
+   "l": "Spanish",
+   "n": 16,
+   "p": "A student wanted the answers to a set of exercises. The teaching mode withheld the results so the student would do the work, a delay the student noticed."
+  },
+  "CO": {
+   "id": "r1-2hcqsnfw",
+   "l": "Spanish",
+   "n": 12,
+   "p": "A participant studying mechanical engineering regularly used Gemini for calculus and other coursework. They distinguished that everyday help from difficulties with a research project."
+  },
+  "CR": {
+   "id": "r1-e7hmof4x",
+   "l": "Spanish",
+   "n": 16,
+   "p": "A participant recalled class material that still included the chatbot’s offer to produce more options. They also described seeing incorrect dates."
+  },
+  "CZ": {
+   "id": "r1-p2jiit8c",
+   "l": "English",
+   "n": 12,
+   "p": "A parent reused a template to build learning activities for their sons. It combined explanations and illustrations with flash cards and quizzes."
+  },
+  "CI": {
+   "id": "r1-c1nhnw92",
+   "l": "French",
+   "n": 16,
+   "p": "A learner uploaded documents and wanted answers grounded in them. The participant said ChatGPT drew on outside material and often got the answers wrong."
+  },
+  "DK": {
+   "id": "r1-qau9hhyk",
+   "l": "English",
+   "n": 12,
+   "p": "A participant with no background in development managed to build a working project. The surprise was how much they could learn in the course of making it."
+  },
+  "DO": {
+   "id": "r1-aacjtjut",
+   "l": "Spanish",
+   "n": 16,
+   "p": "A participant described becoming unable to complete a task without AI. That dependence left them wondering which parts they were still learning to do themselves."
+  },
+  "EC": {
+   "id": "r1-cmlr086v",
+   "l": "Spanish",
+   "n": 12,
+   "p": "A participant described using AI during postgraduate study. Alongside preparation for interviews, they valued the encouragement when they were uncertain."
+  },
+  "EG": {
+   "id": "r1-390qpzvr",
+   "l": "English",
+   "n": 16,
+   "p": "A team used AI to complete a project without reading what it produced. One member reported that the project failed to work and that they could not explain it."
+  },
+  "FI": {
+   "id": "r1-2d50tn6i",
+   "l": "English",
+   "n": 12,
+   "p": "A participant described gaining an alternative to some paid features of an educational platform. Students liked the activities because they differed from their usual schoolwork."
+  },
+  "FR": {
+   "id": "r1-3e6y9o97",
+   "l": "French",
+   "n": 16,
+   "p": "A teacher used AI to adapt a worksheet for a pupil who was struggling. The teacher reported saving time while still having to decide what to revise."
+  },
+  "DE": {
+   "id": "r1-6ybtspac",
+   "l": "German",
+   "n": 12,
+   "p": "A participant used a series of questions to revisit gaps left by school. They found that explanations in simpler language helped them see how the ideas connected."
+  },
+  "GH": {
+   "id": "r1-d4qrrzzo",
+   "l": "English",
+   "n": 16,
+   "p": "A student asked for a check of an assignment and corrections where needed. The tool rewrote the entire piece, leaving the student to do it again."
+  },
+  "GR": {
+   "id": "r1-k08blamf",
+   "l": "English",
+   "n": 12,
+   "p": "A student seeking help with an essay never got the answer they wanted. Working through the problem in conversation reminded them of talking with a professor."
+  },
+  "IN": {
+   "id": "r1-x4lzkda4",
+   "l": "English",
+   "n": 16,
+   "p": "A student supplied assignment instructions that prohibited AI use. The tool read the restriction and refused the student’s request to ignore it."
+  },
+  "ID": {
+   "id": "r1-unq2xw8z",
+   "l": "Indonesian",
+   "n": 12,
+   "p": "A learner would paste in a difficult passage or a chapter of an electronic book. They asked for simpler language, concrete examples and analogies."
+  },
+  "IE": {
+   "id": "r1-og9160yi",
+   "l": "English",
+   "n": 16,
+   "p": "One participant described generally positive experiences alongside occasional errors. They also worried that an easy answer could take away the benefit of working through a task alone."
+  },
+  "IL": {
+   "id": "r1-pc0wlx9y",
+   "l": "English",
+   "n": 12,
+   "p": "A participant described a teaching website that no longer required paid help to build and maintain. They also felt the students received more individual attention in their lessons."
+  },
+  "IT": {
+   "id": "r1-euvp3he8",
+   "l": "Italian",
+   "n": 16,
+   "p": "A university student uploaded a photograph of an exercise while preparing for an exam. The tool misread the question and went on to solve it incorrectly."
+  },
+  "JP": {
+   "id": "r1-mr1gh60n",
+   "l": "Japanese",
+   "n": 16,
+   "p": "A participant described students giving AI their research material an hour before a meeting and reporting the summary. The laboratory allowed AI but expected students to understand the output and disclose direct use."
+  },
+  "KZ": {
+   "id": "r1-17ha3qsa",
+   "l": "Russian",
+   "n": 12,
+   "p": "A participant regularly used AI to prepare study notes. The benefit they singled out was how much time this saved."
+  },
+  "KE": {
+   "id": "r1-044b2o57",
+   "l": "English",
+   "n": 12,
+   "p": "A learner used their own notes to create a practice test. When they asked for more questions, the system kept returning ones they had already answered."
+  },
+  "MY": {
+   "id": "r1-quklk0a8",
+   "l": "English",
+   "n": 16,
+   "p": "A participant explained to others that AI could supply an answer. What they wanted it to do at that stage was help the learner understand how to reach one."
+  },
+  "MX": {
+   "id": "r1-acjz9rax",
+   "l": "Spanish",
+   "n": 12,
+   "p": "A participant saw a learner making progress with AI. They also worried that shortcuts could allow the learner to process material without reading or understanding it."
+  },
+  "MA": {
+   "id": "r1-0wo6nx8a",
+   "l": "French",
+   "n": 16,
+   "p": "A participant described a preference for very specific help. Short answers to exam questions and summaries of lessons were the examples they gave."
+  },
+  "NL": {
+   "id": "r1-v3b90a9f",
+   "l": "English",
+   "n": 12,
+   "p": "A participant valued summaries and explanations when preparing for exams. They were much less convinced of the long-term value for learning."
+  },
+  "NZ": {
+   "id": "r1-hawntxrm",
+   "l": "English",
+   "n": 16,
+   "p": "A learner reported losing the thread of a topic when the tool complicated the explanation. The volume of text itself became an obstacle."
+  },
+  "NG": {
+   "id": "r1-pzkjkhe9",
+   "l": "English",
+   "n": 12,
+   "p": "A writer said AI helped an essay come together. Repeated suggestions also pushed the essay away from the intended argument and the writer’s own voice."
+  },
+  "NO": {
+   "id": "r1-slgpx5u6",
+   "l": "English",
+   "n": 16,
+   "p": "A participant described receiving false information while researching a school assignment. They only discovered the problem some time later."
+  },
+  "PK": {
+   "id": "r1-cr67qcrj",
+   "l": "English",
+   "n": 12,
+   "p": "A student described a graph Claude built to explain an economics concept. Changing the numbers moved the graph, allowing the student to see the relationship."
+  },
+  "PE": {
+   "id": "r1-daxgvfzh",
+   "l": "Spanish",
+   "n": 16,
+   "p": "A participant described a class in which students took an active part in making a video. The students liked the method, and plans were in place to share the result."
+  },
+  "PH": {
+   "id": "r1-jjkkvxtc",
+   "l": "English",
+   "n": 12,
+   "p": "A learner reported automating the creation of a large deck of flash cards. One deck alone contained an estimated 15,000 cards."
+  },
+  "PL": {
+   "id": "r1-o2l4k1ft",
+   "l": "English",
+   "n": 16,
+   "p": "A participant valued the speed with which AI found information for study and research. They remained unsure how much of it was accurate."
+  },
+  "PT": {
+   "id": "r1-o9xeehms",
+   "l": "Portuguese",
+   "n": 12,
+   "p": "A university student asked for difficult concepts to be explained more simply. What they valued was being able to set the pace of the explanation."
+  },
+  "RO": {
+   "id": "r1-2t660t72",
+   "l": "English",
+   "n": 16,
+   "p": "A participant described students discussing laboratory homework individually two weeks after submission. Many struggled to explain the work, and the similarity of their coding styles stood out."
+  },
+  "SA": {
+   "id": "r1-udmglaoq",
+   "l": "English",
+   "n": 12,
+   "p": "A final-year university student used Claude to explain difficult topics. They also asked for practice exams to check what they knew."
+  },
+  "SG": {
+   "id": "r1-aulrfio1",
+   "l": "English",
+   "n": 16,
+   "p": "A participant described relying more heavily on Claude for study. They felt less inclined to solve a problem or sustain a study session unaided."
+  },
+  "ZA": {
+   "id": "r1-zxcdydkq",
+   "l": "English",
+   "n": 12,
+   "p": "A participant with a background in teaching used AI to prepare lessons. They also used it as a step-by-step guide when studying marketing."
+  },
+  "KR": {
+   "id": "r1-9ixyxmio",
+   "l": "Korean",
+   "n": 16,
+   "p": "An instructor noticed that students who relied on summaries could not recall examples when questioned. Analyzing the structure of the original text had been a central purpose of the class."
+  },
+  "ES": {
+   "id": "r1-qrsvucd2",
+   "l": "Spanish",
+   "n": 12,
+   "p": "A participant discussed evolution and common ancestors with AI. When an explanation sounded unlikely, they went back and questioned it."
+  },
+  "SE": {
+   "id": "r1-jxqa1s3t",
+   "l": "English",
+   "n": 16,
+   "p": "A student relied on a course guide generated by AI. They felt the guide covered too little of the material and attributed a subsequent failure to those gaps."
+  },
+  "CH": {
+   "id": "r1-q8ecq7ec",
+   "l": "English",
+   "n": 12,
+   "p": "A participant asked Claude to translate and improve a course they taught. They valued both the translation and the suggestions for additional material."
+  },
+  "TW": {
+   "id": "r1-abblqb1y",
+   "l": "Chinese",
+   "n": 16,
+   "p": "A participant described working with a research paper on simulated students. They used AI to translate and organize the material and make interactive learning pages."
+  },
+  "TH": {
+   "id": "r1-75pqru0a",
+   "l": "English",
+   "n": 12,
+   "p": "A parent used AI to tailor learning materials for their children. The two areas they singled out were reading and mathematics."
+  },
+  "TR": {
+   "id": "r1-gezmnjle",
+   "l": "Turkish",
+   "n": 12,
+   "p": "A participant prepared teaching materials for people with little knowledge of a subject. They wanted beginners to enjoy reading while grasping the reasoning behind the topic."
+  },
+  "UA": {
+   "id": "r1-hcheigat",
+   "l": "English",
+   "n": 16,
+   "p": "A participant distinguished the skills involved in writing and in answering questions aloud. They worried that AI made it harder to judge whether students could formulate their own ideas in writing."
+  },
+  "AE": {
+   "id": "r1-svpkk0tr",
+   "l": "English",
+   "n": 16,
+   "p": "A participant linked an exam failure to reliance on AI during preparation. They described receiving more information than they could process."
+  },
+  "GB": {
+   "id": "r1-ehli835i",
+   "l": "English",
+   "n": 12,
+   "p": "A parent used Claude to produce printed material for learning and communication at home. They described a shortage of practical support for those needs."
+  },
+  "US": {
+   "id": "r1-hzkbtvwf",
+   "l": "English",
+   "n": 12,
+   "p": "A parent uploaded a syllabus and course materials to Claude. This allowed the family to build a study plan around what the class actually covered."
+  },
+  "UZ": {
+   "id": "r1-obna9cbv",
+   "l": "English",
+   "n": 12,
+   "p": "A participant used AI to prepare lessons and classroom activities. They reported spending less time searching for material and also used it for research."
+  },
+  "VN": {
+   "id": "r1-99i0mp6f",
+   "l": "Vietnamese",
+   "n": 16,
+   "p": "A mathematics teacher asked AI to format formulas in LaTeX for lesson plans. The formulas did not always transfer into the software the teacher needed to use."
+  },
+  "XC": {
+   "id": "r1-obna9cbv",
+   "l": "English",
+   "n": 12,
+   "p": "A participant used AI to prepare lessons and classroom activities. They reported spending less time searching for material and also used it for research.",
+   "where": "Uzbekistan"
+  },
+  "EU": {
+   "id": "r1-2t660t72",
+   "l": "English",
+   "n": 16,
+   "p": "A participant described students discussing laboratory homework individually two weeks after submission. Many struggled to explain the work, and the similarity of their coding styles stood out.",
+   "where": "Romania"
+  }
+ },
+ "employment": {
+  "DZ": {
+   "id": "r1-g4gxpne3",
+   "l": "French",
+   "n": 16,
+   "p": "A participant worried that work which had once demonstrated a skill could now be produced quickly. They saw a risk both to the job and to the value attached to it."
+  },
+  "AR": {
+   "id": "r1-lgxu78t0",
+   "l": "Spanish",
+   "n": 16,
+   "p": "A participant described dismissals among a partner’s colleagues that they attributed to AI replacing some of the work. They explicitly distinguished that experience from their own."
+  },
+  "AU": {
+   "id": "r1-n4o5ji4m",
+   "l": "English",
+   "n": 12,
+   "p": "A participant described bringing together information from business calls. The records helped them identify recurring objections and opportunities to improve the product."
+  },
+  "AT": {
+   "id": "r1-26ozuv5n",
+   "l": "German",
+   "n": 16,
+   "p": "A participant said the tool rushed through a project despite explicit instructions to examine the details. They reported professional difficulties even though others knew AI had been used."
+  },
+  "AZ": {
+   "id": "r1-guznpc2w",
+   "l": "English",
+   "n": 16,
+   "p": "A participant felt their own position still required a person. Their concern was for office workers facing pressure as more work could be automated."
+  },
+  "BD": {
+   "id": "r1-1pjuzv17",
+   "l": "English",
+   "n": 16,
+   "p": "A participant described a partner trying to enter freelancing. They felt that copywriting and personal assistant assignments had become harder for a newcomer to secure."
+  },
+  "BE": {
+   "id": "r1-lm2tc4op",
+   "l": "French",
+   "n": 16,
+   "p": "A job seeker wondered whether companies could now avoid recruiting administrative staff or analysts. Both were roles that matched the participant’s own background."
+  },
+  "BO": {
+   "id": "r1-yo4y1g8i",
+   "l": "Spanish",
+   "n": 12,
+   "p": "A participant valued help with research and development as well as repetitive tasks. They remembered losing days of productive work to some of those tasks."
+  },
+  "BR": {
+   "id": "r1-jj7xkvvd",
+   "l": "Portuguese",
+   "n": 12,
+   "p": "A team helped build an agent that the participant estimated reduced demand on one unit by 30%. They said colleagues had more room for strategic work."
+  },
+  "BG": {
+   "id": "r1-ce2qlpf7",
+   "l": "English",
+   "n": 12,
+   "p": "A participant built a chatbot for the family business. It sent the person running the business a daily account of the previous day’s performance."
+  },
+  "CM": {
+   "id": "r1-7s228170",
+   "l": "French",
+   "n": 12,
+   "p": "A participant sought ideas for finding clients. They also used AI to improve communication with a colleague."
+  },
+  "CA": {
+   "id": "r1-paepzm1n",
+   "l": "English",
+   "n": 16,
+   "p": "A participant described former colleagues finding new jobs at different speeds. They attributed the eventual collapse of the business to factors unrelated to AI."
+  },
+  "CL": {
+   "id": "r1-1m3u1eky",
+   "l": "Spanish",
+   "n": 12,
+   "p": "A business owner regularly turned to AI for help. They described the frustration of losing the context of a discussion before they could finish developing an idea."
+  },
+  "CO": {
+   "id": "r1-190pk13v",
+   "l": "Spanish",
+   "n": 16,
+   "p": "A participant worried that employers would assume AI already possessed the knowledge a specialist could bring. That assumption, they felt, could remove the reason to hire someone."
+  },
+  "CR": {
+   "id": "r1-vms0lv32",
+   "l": "Spanish",
+   "n": 16,
+   "p": "A participant attributed a layoff at an outsourcing firm to clients doing more themselves with AI. They also reported finding another job quickly."
+  },
+  "CZ": {
+   "id": "r1-8wahz4ia",
+   "l": "English",
+   "n": 12,
+   "p": "A job seeker used AI to find openings, apply and rehearse for interviews. Feedback on practice answers helped build confidence, and the participant reported getting a job."
+  },
+  "CI": {
+   "id": "r1-zw3dcdyq",
+   "l": "French",
+   "n": 16,
+   "p": "A participant described an advantage for people already in stable work who could use AI to develop their skills. They worried about others losing opportunities when employers gave the work to AI."
+  },
+  "DK": {
+   "id": "r1-f4jrritr",
+   "l": "English",
+   "n": 12,
+   "p": "A participant supplied their work history, achievements and interests to produce a résumé. It still needed a personal touch, but tailoring an application took much less time."
+  },
+  "DO": {
+   "id": "r1-58gxrl27",
+   "l": "Spanish",
+   "n": 12,
+   "p": "A participant who could not program had felt limited in what they could build. Directing a project with AI gave them confidence in their ability to lead and delegate."
+  },
+  "EC": {
+   "id": "r1-k0wmqu3v",
+   "l": "Spanish",
+   "n": 12,
+   "p": "A job seeker automated a daily search using Claude. New vacancies arrived by email, replacing the need to check repeatedly throughout the day."
+  },
+  "EG": {
+   "id": "r1-y4d93rel",
+   "l": "English",
+   "n": 16,
+   "p": "A contract designer reported losing clients. They offered several explanations, including clients producing designs themselves with AI and cutting the number of designers they hired."
+  },
+  "FI": {
+   "id": "r1-z47y0b2o",
+   "l": "English",
+   "n": 16,
+   "p": "A participant felt that technical jobs had become harder to secure without several years of commercial experience. They linked the difficulty to automated recruitment and fewer junior opportunities."
+  },
+  "FR": {
+   "id": "r1-ztcth0wr",
+   "l": "French",
+   "n": 12,
+   "p": "A participant said a review of their business drew attention to a reduced tax rate. They had been unaware of what they believed was a recent change in eligibility."
+  },
+  "DE": {
+   "id": "r1-ji5b1mou",
+   "l": "German",
+   "n": 16,
+   "p": "A participant attributed a job loss partly to AI. They believed clients no longer needed the particular software development service they had been supplying."
+  },
+  "GH": {
+   "id": "r1-d86ntyaj",
+   "l": "English",
+   "n": 16,
+   "p": "An entrepreneur brought an initial idea to Claude. They valued the help with working through options and following through consistently."
+  },
+  "GR": {
+   "id": "r1-s3ysanvv",
+   "l": "English",
+   "n": 16,
+   "p": "An experienced developer described using AI for programming. At the same time, they saw so few openings that they were considering a change of occupation."
+  },
+  "IN": {
+   "id": "r1-0i2dhc0f",
+   "l": "English",
+   "n": 12,
+   "p": "A team had to invent a company on the spot for a pitch competition. They used AI to develop the concept and prepare simulated financial figures."
+  },
+  "ID": {
+   "id": "r1-fkpkqyxp",
+   "l": "Indonesian",
+   "n": 16,
+   "p": "A participant compared giving detailed instructions to AI with assigning work to employees. They felt the results from AI were more predictable."
+  },
+  "IE": {
+   "id": "r1-4q3u49tm",
+   "l": "English",
+   "n": 16,
+   "p": "A team tested early versions of a website with prospective customers. As the team revised the site, the participant credited Claude with helping clarify what they were offering."
+  },
+  "IL": {
+   "id": "r1-6cbpf53y",
+   "l": "English",
+   "n": 12,
+   "p": "A participant running a logistics service used AI to organize customer requests and plan delivery routes. They estimated the saving at several hours a week."
+  },
+  "IT": {
+   "id": "r1-7bmq66qd",
+   "l": "Italian",
+   "n": 12,
+   "p": "A participant asked AI to compare possible markets for an advertising campaign. The decision was where to spend a limited amount to attract new clients."
+  },
+  "JP": {
+   "id": "r1-w2otybc9",
+   "l": "Japanese",
+   "n": 16,
+   "p": "A manager wondered what work would allow their staff to demonstrate their value if AI took over routine coding. They realized their own supervisor might ask the same question about them."
+  },
+  "KZ": {
+   "id": "r1-b88kjuhv",
+   "l": "Russian",
+   "n": 12,
+   "p": "A participant described using AI to automate their own tasks. They said the employer kept the technology and dismissed them."
+  },
+  "KE": {
+   "id": "r1-yqju2bu0",
+   "l": "English",
+   "n": 12,
+   "p": "A job seeker used Claude to identify vacancies and tailor a résumé. The aim was to show how past experience fitted the requirements of each role."
+  },
+  "MY": {
+   "id": "r1-fe8ro3rb",
+   "l": "English",
+   "n": 12,
+   "p": "A participant described updating the terms, contracts and everyday templates of a business nearly two decades old. They also reported that researching new opportunities took less effort."
+  },
+  "MX": {
+   "id": "r1-h69vexx9",
+   "l": "Spanish",
+   "n": 16,
+   "p": "A participant asked for ideas for a profitable business. They felt the response offered unsupported claims and little that would have required research."
+  },
+  "MA": {
+   "id": "r1-7gn1x25q",
+   "l": "French",
+   "n": 12,
+   "p": "A participant described an assistant who helped prepare responses to calls for bids. They said that all the work the assistant did on that task had been automated."
+  },
+  "NL": {
+   "id": "r1-fpsmjhbf",
+   "l": "English",
+   "n": 16,
+   "p": "A participant knew people who were required to use AI at work against their wishes. They questioned whether managers understood the limits of the work it could take on."
+  },
+  "NZ": {
+   "id": "r1-di3196dy",
+   "l": "English",
+   "n": 12,
+   "p": "A participant used AI to develop a business idea and decide what to do next. The work extended to planning the website and designing how the service would run."
+  },
+  "NG": {
+   "id": "r1-34o0pq7c",
+   "l": "English",
+   "n": 16,
+   "p": "A participant out of work tried to earn an income from a blog. They felt that even detailed instructions produced an article too generic to qualify for advertising."
+  },
+  "NO": {
+   "id": "r1-5hq5bjf1",
+   "l": "English",
+   "n": 12,
+   "p": "A participant used AI to build initial demonstrations when pitching to customers. One example was a mock-up of a dashboard in HTML."
+  },
+  "PK": {
+   "id": "r1-9m3n0a7r",
+   "l": "English",
+   "n": 16,
+   "p": "A participant described employers picking candidates quickly after seeing printed résumés at job fairs. The same résumés had previously produced no replies or interviews."
+  },
+  "PE": {
+   "id": "r1-681zksgw",
+   "l": "Spanish",
+   "n": 12,
+   "p": "A participant credited AI with helping set up a company and prepare accounting procedures. They also used it to explore new business models in the same market."
+  },
+  "PH": {
+   "id": "r1-rs45yv16",
+   "l": "English",
+   "n": 16,
+   "p": "A participant said AI had replied affirmatively to employment inquiries without authorization. They then instructed it to leave all such correspondence alone."
+  },
+  "PL": {
+   "id": "r1-44gu20u1",
+   "l": "English",
+   "n": 16,
+   "p": "A participant built a dashboard to log working hours. Existing products cost money or lacked features they needed, and a spreadsheet held little appeal."
+  },
+  "PT": {
+   "id": "r1-h4yozbku",
+   "l": "Portuguese",
+   "n": 16,
+   "p": "A participant described using AI to build a way of tracking customer balances at work. The same interview also described using it to create a family game."
+  },
+  "RO": {
+   "id": "r1-6fztj1wc",
+   "l": "English",
+   "n": 16,
+   "p": "A participant described more competition for fewer jobs at lower pay. They had kept their position by making themselves indispensable but found the experience stressful."
+  },
+  "SA": {
+   "id": "r1-56iyay9j",
+   "l": "English",
+   "n": 12,
+   "p": "A participant helped a colleague prepare a proposal for a new business. Their work with AI brought several documents together into a feasibility report and business plan."
+  },
+  "SG": {
+   "id": "r1-xdbevp1j",
+   "l": "English",
+   "n": 12,
+   "p": "A participant used AI to generate images and improve product listings for an online business. They singled out help with advertising and understanding profitability."
+  },
+  "ZA": {
+   "id": "r1-ik2wfw65",
+   "l": "English",
+   "n": 16,
+   "p": "A participant described artists receiving AI-generated reference images from clients. Inaccurate proportions made the images difficult to use in commissioned work."
+  },
+  "KR": {
+   "id": "r1-dla17i7y",
+   "l": "Korean",
+   "n": 12,
+   "p": "A participant managing a hospital described help with scheduling, staffing and marketing. They felt that managing the organization alone would have been difficult to sustain."
+  },
+  "ES": {
+   "id": "r1-kj6js4gt",
+   "l": "Spanish",
+   "n": 16,
+   "p": "A participant wondered whether a client had replaced some of their work with AI. They also thought the client’s own explanation of falling sales might be right."
+  },
+  "SE": {
+   "id": "r1-ys1tod13",
+   "l": "English",
+   "n": 16,
+   "p": "A participant said workplace automation sometimes removed the parts of the job they enjoyed. They wanted employees to keep those tasks and delegate the tedious ones."
+  },
+  "CH": {
+   "id": "r1-jcip3lhq",
+   "l": "English",
+   "n": 16,
+   "p": "A job seeker believed Claude was keeping track of applications. They later found that the information they expected to retrieve was missing."
+  },
+  "TW": {
+   "id": "r1-an79wzj6",
+   "l": "Chinese",
+   "n": 16,
+   "p": "A participant described someone hired to train a model to understand human work. A wider round of layoffs cost that person their job soon afterward."
+  },
+  "TH": {
+   "id": "r1-0w1jm4by",
+   "l": "English",
+   "n": 16,
+   "p": "A participant described earning money for companies by creating websites and content. They linked losing their job to a fall in the perceived value of those skills."
+  },
+  "TR": {
+   "id": "r1-yxvnur6z",
+   "l": "Turkish",
+   "n": 12,
+   "p": "A participant said they worked fewer hours while getting more done. They used some of the time to play chess and study mathematics."
+  },
+  "UA": {
+   "id": "r1-8wbxy8tl",
+   "l": "English",
+   "n": 16,
+   "p": "A client put a report through Claude and requested forecasts. The participant said the client used the combined results to set performance targets the team could not meet."
+  },
+  "AE": {
+   "id": "r1-9rrv1xvw",
+   "l": "English",
+   "n": 16,
+   "p": "A job seeker reported inaccurate details in a résumé and excessive preparation for interviews. They stopped using AI for rehearsal because they felt more nervous on the day."
+  },
+  "GB": {
+   "id": "r1-ic8rzd51",
+   "l": "English",
+   "n": 12,
+   "p": "A job seeker described using AI to track applications and prepare for the next stage. They also valued help keeping their spirits up during the search."
+  },
+  "US": {
+   "id": "r1-507jwc5m",
+   "l": "English",
+   "n": 16,
+   "p": "A participant found it easier to create and send résumés. They also believed the volume of applications was making competition for the available positions more intense."
+  },
+  "UZ": {
+   "id": "r1-gaqolpmk",
+   "l": "English",
+   "n": 16,
+   "p": "A participant recalled wanting a job at a large technology company. News of layoffs had left them doubtful that those companies would need people like them."
+  },
+  "VN": {
+   "id": "r1-l5uo81os",
+   "l": "Vietnamese",
+   "n": 12,
+   "p": "A participant was building a system to pass instructions from one AI tool to several others. Although the project was unfinished, they already reported less duplicated effort."
+  },
+  "XC": {
+   "id": "r1-b88kjuhv",
+   "l": "Russian",
+   "n": 12,
+   "p": "A participant described using AI to automate their own tasks. They said the employer kept the technology and dismissed them.",
+   "where": "Kazakhstan"
+  },
+  "EU": {
+   "id": "r1-z47y0b2o",
+   "l": "English",
+   "n": 16,
+   "p": "A participant felt that technical jobs had become harder to secure without several years of commercial experience. They linked the difficulty to automated recruitment and fewer junior opportunities.",
+   "where": "Finland"
+  }
+ }
+}
