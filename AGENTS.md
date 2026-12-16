@@ -23,6 +23,7 @@ Cloudflare Pages site. Deploys automatically on push to `main`.
 - Install Python deps: `uv sync`
 - Install site deps: `npm install` (from `site/`)
 - Run pipeline: `uv run python pipeline/run.py`
+- Rebuild interview topic measures (education): `uv run python -m pipeline.topics --check`
 - Run notebooks: `uv run marimo edit <notebook.py>`
 - Dev server: `npm run dev` (from `site/`)
 - Build site: `npm run build` (from `site/`, outputs to `site/dist/`)
@@ -39,6 +40,7 @@ Cloudflare Pages site. Deploys automatically on push to `main`.
 ## Project Structure
 
 - `pipeline/` — Python data pipeline and methodology module
+- `pipeline/topics/` — interview topic measures (Voices), ported from Ewan Simpson's AI Interview Atlas; `fixtures/` holds the Atlas audit tables used as the test oracle
 - `notebooks/` — Marimo notebooks for exploration
 - `site/` — Astro static site (HTML, CSS, JS)
 - `site/public/data/` — JSON output consumed by the site
@@ -75,3 +77,4 @@ introduction, rewrite it.
 1. Pipeline produces valid JSON: `python -c "import json; json.load(open('site/public/data/countries.json')); json.load(open('site/public/data/waves.json'))"`
 2. Site builds: `npm run build` (from `site/`) exits cleanly
 3. All countries have required fields: `name`, `iso3`, `stage`, `access`, `agency`
+4. Topic measures match the Atlas audit tables: `uv run python -m pipeline.topics --check` reports 0 cells differ
