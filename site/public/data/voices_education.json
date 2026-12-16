@@ -9230,5 +9230,399 @@
     142
    ]
   }
- ]
+ ],
+ "examples": {
+  "ARE": {
+   "id": "r1-svpkk0tr",
+   "reply": 16,
+   "language": "English",
+   "text": "A participant linked an exam failure to reliance on AI during preparation. They described receiving more information than they could process."
+  },
+  "ARG": {
+   "id": "r1-4y1mj11y",
+   "reply": 12,
+   "language": "Spanish",
+   "text": "A participant recalled a partner facing a large reading load and very little time. Summaries and concept maps helped the partner study."
+  },
+  "AUT": {
+   "id": "r1-pk016gxl",
+   "reply": 12,
+   "language": "German",
+   "text": "A participant revisited high school physics with Claude. Entropy was one topic that had received little time in class and that they could now pursue further."
+  },
+  "AUS": {
+   "id": "r1-44hqwont",
+   "reply": 12,
+   "language": "English",
+   "text": "A teacher used AI to develop materials for students. Part of the task was explaining how to work through an assignment as well as the content itself."
+  },
+  "AZE": {
+   "id": "r1-1d6tq7xf",
+   "reply": 16,
+   "language": "English",
+   "text": "A class summary produced by Grok left out material that mattered. The student felt underprepared and linked the omissions to a disappointing grade."
+  },
+  "BGD": {
+   "id": "r1-h0ei9gn5",
+   "reply": 12,
+   "language": "English",
+   "text": "A student credited AI with making calculus easier to follow. In physics, the examples they singled out were current and electrical circuits."
+  },
+  "BEL": {
+   "id": "r1-agfl877d",
+   "reply": 16,
+   "language": "French",
+   "text": "A participant studying financial markets requested structured summaries of the course. Each was to end with a recap and practice exam questions with answers."
+  },
+  "BGR": {
+   "id": "r1-4m36u4s3",
+   "reply": 12,
+   "language": "English",
+   "text": "A participant described a friend filling in for a science teacher. The substitute used AI to review the physics they would need to explain to children."
+  },
+  "BOL": {
+   "id": "r1-hv57fwo3",
+   "reply": 12,
+   "language": "Spanish",
+   "text": "One participant uploaded course material and asked AI to turn it into questions. This gave them a way to test what they had studied."
+  },
+  "BRA": {
+   "id": "r1-dperyjgk",
+   "reply": 16,
+   "language": "Portuguese",
+   "text": "An incorrect answer on a French assignment left a learner improvising. They decided to do the work themselves, reasoning that making mistakes was part of learning."
+  },
+  "CAN": {
+   "id": "r1-vje5z86y",
+   "reply": 16,
+   "language": "English",
+   "text": "Students told a participant they had changed the code for a study without understanding why. The changes made their research questions harder to test."
+  },
+  "CHE": {
+   "id": "r1-q8ecq7ec",
+   "reply": 12,
+   "language": "English",
+   "text": "A participant asked Claude to translate and improve a course they taught. They valued both the translation and the suggestions for additional material."
+  },
+  "CIV": {
+   "id": "r1-c1nhnw92",
+   "reply": 16,
+   "language": "French",
+   "text": "A learner uploaded documents and wanted answers grounded in them. The participant said ChatGPT drew on outside material and often got the answers wrong."
+  },
+  "CHL": {
+   "id": "r1-jdf4awxb",
+   "reply": 16,
+   "language": "Spanish",
+   "text": "A student wanted the answers to a set of exercises. The teaching mode withheld the results so the student would do the work, a delay the student noticed."
+  },
+  "CMR": {
+   "id": "r1-t8j3iuzc",
+   "reply": 16,
+   "language": "French",
+   "text": "A teacher discovered during a lesson that an exercise suggested by AI had no solution. The error disrupted the class."
+  },
+  "COL": {
+   "id": "r1-2hcqsnfw",
+   "reply": 12,
+   "language": "Spanish",
+   "text": "A participant studying mechanical engineering regularly used Gemini for calculus and other coursework. They distinguished that everyday help from difficulties with a research project."
+  },
+  "CRI": {
+   "id": "r1-e7hmof4x",
+   "reply": 16,
+   "language": "Spanish",
+   "text": "A participant recalled class material that still included the chatbot’s offer to produce more options. They also described seeing incorrect dates."
+  },
+  "CZE": {
+   "id": "r1-p2jiit8c",
+   "reply": 12,
+   "language": "English",
+   "text": "A parent reused a template to build learning activities for their sons. It combined explanations and illustrations with flash cards and quizzes."
+  },
+  "DEU": {
+   "id": "r1-6ybtspac",
+   "reply": 12,
+   "language": "German",
+   "text": "A participant used a series of questions to revisit gaps left by school. They found that explanations in simpler language helped them see how the ideas connected."
+  },
+  "DNK": {
+   "id": "r1-qau9hhyk",
+   "reply": 12,
+   "language": "English",
+   "text": "A participant with no background in development managed to build a working project. The surprise was how much they could learn in the course of making it."
+  },
+  "DOM": {
+   "id": "r1-aacjtjut",
+   "reply": 16,
+   "language": "Spanish",
+   "text": "A participant described becoming unable to complete a task without AI. That dependence left them wondering which parts they were still learning to do themselves."
+  },
+  "DZA": {
+   "id": "r1-y6i5q66t",
+   "reply": 16,
+   "language": "French",
+   "text": "A volunteer used ideas from AI to teach young people in the neighborhood. The encouragement to keep volunteering also mattered to them."
+  },
+  "ECU": {
+   "id": "r1-cmlr086v",
+   "reply": 12,
+   "language": "Spanish",
+   "text": "A participant described using AI during postgraduate study. Alongside preparation for interviews, they valued the encouragement when they were uncertain."
+  },
+  "EGY": {
+   "id": "r1-390qpzvr",
+   "reply": 16,
+   "language": "English",
+   "text": "A team used AI to complete a project without reading what it produced. One member reported that the project failed to work and that they could not explain it."
+  },
+  "ESP": {
+   "id": "r1-qrsvucd2",
+   "reply": 12,
+   "language": "Spanish",
+   "text": "A participant discussed evolution and common ancestors with AI. When an explanation sounded unlikely, they went back and questioned it."
+  },
+  "EU": {
+   "id": "r1-2t660t72",
+   "reply": 16,
+   "language": "English",
+   "text": "A participant described students discussing laboratory homework individually two weeks after submission. Many struggled to explain the work, and the similarity of their coding styles stood out.",
+   "where": "Romania"
+  },
+  "FIN": {
+   "id": "r1-2d50tn6i",
+   "reply": 12,
+   "language": "English",
+   "text": "A participant described gaining an alternative to some paid features of an educational platform. Students liked the activities because they differed from their usual schoolwork."
+  },
+  "FRA": {
+   "id": "r1-3e6y9o97",
+   "reply": 16,
+   "language": "French",
+   "text": "A teacher used AI to adapt a worksheet for a pupil who was struggling. The teacher reported saving time while still having to decide what to revise."
+  },
+  "GBR": {
+   "id": "r1-ehli835i",
+   "reply": 12,
+   "language": "English",
+   "text": "A parent used Claude to produce printed material for learning and communication at home. They described a shortage of practical support for those needs."
+  },
+  "GHA": {
+   "id": "r1-d4qrrzzo",
+   "reply": 16,
+   "language": "English",
+   "text": "A student asked for a check of an assignment and corrections where needed. The tool rewrote the entire piece, leaving the student to do it again."
+  },
+  "GRC": {
+   "id": "r1-k08blamf",
+   "reply": 12,
+   "language": "English",
+   "text": "A student seeking help with an essay never got the answer they wanted. Working through the problem in conversation reminded them of talking with a professor."
+  },
+  "IDN": {
+   "id": "r1-unq2xw8z",
+   "reply": 12,
+   "language": "Indonesian",
+   "text": "A learner would paste in a difficult passage or a chapter of an electronic book. They asked for simpler language, concrete examples and analogies."
+  },
+  "IRL": {
+   "id": "r1-og9160yi",
+   "reply": 16,
+   "language": "English",
+   "text": "One participant described generally positive experiences alongside occasional errors. They also worried that an easy answer could take away the benefit of working through a task alone."
+  },
+  "ISR": {
+   "id": "r1-pc0wlx9y",
+   "reply": 12,
+   "language": "English",
+   "text": "A participant described a teaching website that no longer required paid help to build and maintain. They also felt the students received more individual attention in their lessons."
+  },
+  "IND": {
+   "id": "r1-x4lzkda4",
+   "reply": 16,
+   "language": "English",
+   "text": "A student supplied assignment instructions that prohibited AI use. The tool read the restriction and refused the student’s request to ignore it."
+  },
+  "ITA": {
+   "id": "r1-euvp3he8",
+   "reply": 16,
+   "language": "Italian",
+   "text": "A university student uploaded a photograph of an exercise while preparing for an exam. The tool misread the question and went on to solve it incorrectly."
+  },
+  "JPN": {
+   "id": "r1-mr1gh60n",
+   "reply": 16,
+   "language": "Japanese",
+   "text": "A participant described students giving AI their research material an hour before a meeting and reporting the summary. The laboratory allowed AI but expected students to understand the output and disclose direct use."
+  },
+  "KEN": {
+   "id": "r1-044b2o57",
+   "reply": 12,
+   "language": "English",
+   "text": "A learner used their own notes to create a practice test. When they asked for more questions, the system kept returning ones they had already answered."
+  },
+  "KOR": {
+   "id": "r1-9ixyxmio",
+   "reply": 16,
+   "language": "Korean",
+   "text": "An instructor noticed that students who relied on summaries could not recall examples when questioned. Analyzing the structure of the original text had been a central purpose of the class."
+  },
+  "KAZ": {
+   "id": "r1-17ha3qsa",
+   "reply": 12,
+   "language": "Russian",
+   "text": "A participant regularly used AI to prepare study notes. The benefit they singled out was how much time this saved."
+  },
+  "MAR": {
+   "id": "r1-0wo6nx8a",
+   "reply": 16,
+   "language": "French",
+   "text": "A participant described a preference for very specific help. Short answers to exam questions and summaries of lessons were the examples they gave."
+  },
+  "MEX": {
+   "id": "r1-acjz9rax",
+   "reply": 12,
+   "language": "Spanish",
+   "text": "A participant saw a learner making progress with AI. They also worried that shortcuts could allow the learner to process material without reading or understanding it."
+  },
+  "MYS": {
+   "id": "r1-quklk0a8",
+   "reply": 16,
+   "language": "English",
+   "text": "A participant explained to others that AI could supply an answer. What they wanted it to do at that stage was help the learner understand how to reach one."
+  },
+  "NGA": {
+   "id": "r1-pzkjkhe9",
+   "reply": 12,
+   "language": "English",
+   "text": "A writer said AI helped an essay come together. Repeated suggestions also pushed the essay away from the intended argument and the writer’s own voice."
+  },
+  "NLD": {
+   "id": "r1-v3b90a9f",
+   "reply": 12,
+   "language": "English",
+   "text": "A participant valued summaries and explanations when preparing for exams. They were much less convinced of the long-term value for learning."
+  },
+  "NOR": {
+   "id": "r1-slgpx5u6",
+   "reply": 16,
+   "language": "English",
+   "text": "A participant described receiving false information while researching a school assignment. They only discovered the problem some time later."
+  },
+  "NZL": {
+   "id": "r1-hawntxrm",
+   "reply": 16,
+   "language": "English",
+   "text": "A learner reported losing the thread of a topic when the tool complicated the explanation. The volume of text itself became an obstacle."
+  },
+  "PER": {
+   "id": "r1-daxgvfzh",
+   "reply": 16,
+   "language": "Spanish",
+   "text": "A participant described a class in which students took an active part in making a video. The students liked the method, and plans were in place to share the result."
+  },
+  "PHL": {
+   "id": "r1-jjkkvxtc",
+   "reply": 12,
+   "language": "English",
+   "text": "A learner reported automating the creation of a large deck of flash cards. One deck alone contained an estimated 15,000 cards."
+  },
+  "PAK": {
+   "id": "r1-cr67qcrj",
+   "reply": 12,
+   "language": "English",
+   "text": "A student described a graph Claude built to explain an economics concept. Changing the numbers moved the graph, allowing the student to see the relationship."
+  },
+  "POL": {
+   "id": "r1-o2l4k1ft",
+   "reply": 16,
+   "language": "English",
+   "text": "A participant valued the speed with which AI found information for study and research. They remained unsure how much of it was accurate."
+  },
+  "PRT": {
+   "id": "r1-o9xeehms",
+   "reply": 12,
+   "language": "Portuguese",
+   "text": "A university student asked for difficult concepts to be explained more simply. What they valued was being able to set the pace of the explanation."
+  },
+  "ROU": {
+   "id": "r1-2t660t72",
+   "reply": 16,
+   "language": "English",
+   "text": "A participant described students discussing laboratory homework individually two weeks after submission. Many struggled to explain the work, and the similarity of their coding styles stood out."
+  },
+  "SAU": {
+   "id": "r1-udmglaoq",
+   "reply": 12,
+   "language": "English",
+   "text": "A final-year university student used Claude to explain difficult topics. They also asked for practice exams to check what they knew."
+  },
+  "SWE": {
+   "id": "r1-jxqa1s3t",
+   "reply": 16,
+   "language": "English",
+   "text": "A student relied on a course guide generated by AI. They felt the guide covered too little of the material and attributed a subsequent failure to those gaps."
+  },
+  "SGP": {
+   "id": "r1-aulrfio1",
+   "reply": 16,
+   "language": "English",
+   "text": "A participant described relying more heavily on Claude for study. They felt less inclined to solve a problem or sustain a study session unaided."
+  },
+  "THA": {
+   "id": "r1-75pqru0a",
+   "reply": 12,
+   "language": "English",
+   "text": "A parent used AI to tailor learning materials for their children. The two areas they singled out were reading and mathematics."
+  },
+  "TUR": {
+   "id": "r1-gezmnjle",
+   "reply": 12,
+   "language": "Turkish",
+   "text": "A participant prepared teaching materials for people with little knowledge of a subject. They wanted beginners to enjoy reading while grasping the reasoning behind the topic."
+  },
+  "TWN": {
+   "id": "r1-abblqb1y",
+   "reply": 16,
+   "language": "Chinese",
+   "text": "A participant described working with a research paper on simulated students. They used AI to translate and organize the material and make interactive learning pages."
+  },
+  "UKR": {
+   "id": "r1-hcheigat",
+   "reply": 16,
+   "language": "English",
+   "text": "A participant distinguished the skills involved in writing and in answering questions aloud. They worried that AI made it harder to judge whether students could formulate their own ideas in writing."
+  },
+  "USA": {
+   "id": "r1-hzkbtvwf",
+   "reply": 12,
+   "language": "English",
+   "text": "A parent uploaded a syllabus and course materials to Claude. This allowed the family to build a study plan around what the class actually covered."
+  },
+  "UZB": {
+   "id": "r1-obna9cbv",
+   "reply": 12,
+   "language": "English",
+   "text": "A participant used AI to prepare lessons and classroom activities. They reported spending less time searching for material and also used it for research."
+  },
+  "VNM": {
+   "id": "r1-99i0mp6f",
+   "reply": 16,
+   "language": "Vietnamese",
+   "text": "A mathematics teacher asked AI to format formulas in LaTeX for lesson plans. The formulas did not always transfer into the software the teacher needed to use."
+  },
+  "XC": {
+   "id": "r1-obna9cbv",
+   "reply": 12,
+   "language": "English",
+   "text": "A participant used AI to prepare lessons and classroom activities. They reported spending less time searching for material and also used it for research.",
+   "where": "Uzbekistan"
+  },
+  "ZAF": {
+   "id": "r1-zxcdydkq",
+   "reply": 12,
+   "language": "English",
+   "text": "A participant with a background in teaching used AI to prepare lessons. They also used it as a step-by-step guide when studying marketing."
+  }
+ }
 }

@@ -60,7 +60,36 @@ const releases = [
 // Ewan Simpson's papers on the AI Matrix and the vendor usage reports.
 // Summaries paraphrase each paper's Zenodo abstract.
 const doi = (id) => `https://doi.org/10.5281/zenodo.${id}`;
+const atlas = (file) => `https://github.com/michaelquinn32/ai-matrix-live/releases/download/atlas-case-studies-2026-12/${file}.pdf`;
 const research = [
+  {
+    kind: 'research',
+    id: 'research-2026-12-14',
+    date: '2026-12-14',
+    title: 'The AI Interview Atlas',
+    papers: [
+      { title: 'AI and education around the world', url: atlas('Global_AI_and_Education') },
+      { title: 'AI and employment around the world', url: atlas('Global_AI_and_Employment') },
+      { title: 'AI and education in the United States', url: atlas('United_States_AI_and_Education') },
+      { title: 'AI and employment in the United States', url: atlas('United_States_AI_and_Employment') },
+      { title: 'AI and education in the European Union', url: atlas('European_Union_AI_and_Education') },
+      { title: 'AI and employment in the European Union', url: atlas('European_Union_AI_and_Employment') },
+      { title: 'AI and education in the OECD', url: atlas('OECD_AI_and_Education') },
+      { title: 'AI and employment in the OECD', url: atlas('OECD_AI_and_Employment') },
+      { title: 'AI and education in the United Kingdom', url: atlas('UK_AI_and_Education') },
+      { title: 'AI and employment in the United Kingdom', url: atlas('UK_AI_and_Employment') },
+      { title: 'AI and education in Central Asia', url: atlas('Central_Asia_AI_Education_Case_Study') },
+      { title: 'AI and employment in Central Asia', url: atlas('Central_Asia_AI_and_Employment_Case_Study') },
+      { title: 'AI and education in Central Asia and the United Kingdom', url: atlas('Education_Central_Asia_and_UK') },
+      { title: 'AI and employment in Central Asia and the United Kingdom', url: atlas('Employment_Central_Asia_and_UK') },
+      { title: 'Visual guide: the figures from all fourteen studies', url: atlas('Atlas_Visual_Guide') },
+    ],
+    body: [
+      'Anthropic released 187,098 interviews in which Claude users described when AI helped them, when it made things worse, and what they want to change or keep. Ewan built the AI Interview Atlas to read them for education and work, country by country.',
+      'His measures now drive the <a href="/voices/education">Education</a> and <a href="/voices/employment">Employment</a> tabs on Voices. We rebuild every count from the public release and check it against his published tables. The case studies below each take one place, open with a single interview, and test it against the counts.',
+    ],
+    credit: 'Simpson, E. AI Interview Atlas case studies, December 2026. Built on Handa et al. (2026), CC BY 4.0.',
+  },
   {
     kind: 'research',
     id: 'research-2026-03-27',
@@ -230,7 +259,7 @@ const fmtDate = (d) =>
               </li>
             ))}
           </ul>
-          <p class="papers__credit">Simpson, E. Zenodo working papers, CC BY 4.0.</p>
+          <p class="papers__credit">{n.credit ?? 'Simpson, E. Zenodo working papers, CC BY 4.0.'}</p>
         </article>
       ))}
       <template id="auto-entry">

@@ -188,6 +188,35 @@ import Base from '../layouts/Base.astro';
         <li><strong>Variable availability.</strong> Earlier releases have fewer agency components, so cross-wave comparisons are less precise.</li>
       </ul>
 
+      <h2 id="interview-topics">Interview topics</h2>
+      <p>
+        The <a href="/voices">Voices</a> pages use a second source: Anthropic's
+        public release of 187,098 interviews, held from September 29 to October 7,
+        2026. Claude asked people when AI helped them, when it made things worse,
+        and what they would change or keep. Anthropic's model tagged every answer.
+        We count those tags. We never use the transcript text.
+      </p>
+      <p>
+        The education and employment measures come from Ewan Simpson's AI
+        Interview Atlas. The pipeline rebuilds them from the pinned release and
+        compares every count with his published tables: 35,462 cells for
+        education and 51,408 for employment. All of them match.
+      </p>
+      <ul>
+        <li><strong>The unit is one interview.</strong> An interview counts at most once per measure, and it can count toward several measures.</li>
+        <li><strong>Each measure has its own base.</strong> The base is the set of interviews that answered the relevant question. A share of a worse-time topic, for example, divides by interviews with a worse time classified.</li>
+        <li><strong>Two floors.</strong> A country appears on its own with at least 200 public interviews, the same floor the conversation data uses. A share is hidden when fewer than 30 interviews qualify for its base.</li>
+        <li><strong>Regions are pooled.</strong> EU-27, OECD and Central Asia figures add counts and bases across members, including members below the floors. The groups overlap: the United States is in the OECD, and 22 EU members are too. Do not add them together.</li>
+        <li><strong>Location is where the interview took place.</strong> Anthropic does not say how it assigns it. It need not match nationality.</li>
+        <li><strong>Examples are paraphrases.</strong> Each is Ewan Simpson's AI-assisted English paraphrase of one reply. The pipeline checks that the cited reply exists and matches the country and language. They illustrate; they do not estimate how common something is.</li>
+      </ul>
+      <p>
+        These are voluntary interviews with Claude users, and only 38% of
+        participants made theirs public. The shares describe this sample, not a
+        country's population. The labels come from a model and can be wrong,
+        and their accuracy may vary by language.
+      </p>
+
       <h2>Papers</h2>
       <p>
         The AI Matrix framework is developed across three foundational papers.

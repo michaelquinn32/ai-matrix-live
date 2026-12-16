@@ -5,8 +5,23 @@ import TopicPage from '../../components/TopicPage.astro';
   topic="education"
   title="Education in their words"
   description="What Claude users said about AI and education, by country, set against the AI Matrix."
+  aeiField="usecase_coursework"
+  aeiLabel="coursework share"
 >
   People told Anthropic's interviewer when AI helped them study or teach,
   when it let them down, and what they want schools to keep. Pick a
   measure to see it by country.
+  <Fragment slot="finding">
+    <p>
+      Studying and teaching come up most where Claude reaches the fewest
+      people. In Ghana, Uganda and Peru, 35% to 40% of interviewees described
+      it. Most high-access countries sit between 10% and 20%.
+    </p>
+    <p>
+      The usage data agrees. Where a larger share of Claude conversations is
+      coursework, more interviewees describe studying or teaching. Most of the
+      link to access runs through income, though. Compare countries within the
+      same income group and it nearly disappears.
+    </p>
+  </Fragment>
 </TopicPage>

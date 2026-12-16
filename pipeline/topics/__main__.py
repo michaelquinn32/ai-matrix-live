@@ -19,7 +19,7 @@ from pathlib import Path
 import duckdb
 
 from pipeline import interviews
-from pipeline.topics import count, flag_table, load, site_json
+from pipeline.topics import count, examples, flag_table, load, site_json
 from pipeline.topics.education import TOPIC as EDUCATION
 from pipeline.topics.employment import TOPIC as EMPLOYMENT
 
@@ -92,7 +92,7 @@ def main() -> int:
             if args.check:
                 failures += check(topic.name, keys, rows)
             out = OUT_DIR / f"voices_{topic.name}.json"
-            out.write_text(json.dumps(site_json(topic, keys, rows, SOURCE), indent=1, ensure_ascii=False))
+            out.write_text(json.dumps(site_json(topic, keys, rows, SOURCE, examples(con, topic.name)), indent=1, ensure_ascii=False))
             logger.info("Wrote %s", out)
     return 1 if failures else 0
 

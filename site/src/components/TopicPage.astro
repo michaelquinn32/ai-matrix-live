@@ -6,8 +6,11 @@ interface Props {
   topic: string;
   title: string;
   description: string;
+  /** Field in waves.json with the matching Economic Index use-case share. */
+  aeiField: string;
+  aeiLabel: string;
 }
-const { topic, title, description } = Astro.props;
+const { topic, title, description, aeiField, aeiLabel } = Astro.props;
 ---
 <Base title={title} description={description}>
   <section class="container page-content">
@@ -29,10 +32,14 @@ const { topic, title, description } = Astro.props;
       <p class="caption" id="map-caption"></p>
 
       <h2>Against the matrix</h2>
+      <div class="finding"><slot name="finding" /></div>
+      <div class="stats" id="corr-stats"></div>
       <div id="chart-access" class="chart"></div>
       <p class="caption">
         Each dot is a country with at least 200 public interviews and a matrix
-        score. Colour shows the May 2026 stage.
+        score. Colour shows the May 2026 stage. The figures above update with
+        the selected measure. "Within income groups" removes each World Bank
+        income group's average before correlating.
       </p>
 
       <h2>Compare two samples</h2>
@@ -42,6 +49,7 @@ const { topic, title, description } = Astro.props;
       </div>
       <div id="chart-compare" class="chart"></div>
       <p class="caption">All measures in the selected group. Bars start at zero. Hover for counts.</p>
+      <div class="examples" id="examples"></div>
 
       <h2>The numbers</h2>
       <div class="table-wrap">
@@ -78,7 +86,7 @@ const { topic, title, description } = Astro.props;
 </Base>
 
 <script is:inline src="https://cdn.plot.ly/plotly-2.35.3.min.js"></script>
-<script is:inline define:vars={{ topic }}>
+<script is:inline define:vars={{ topic, aeiField, aeiLabel }}>
 (async function () {
   var MIN_INTERVIEWS = 200, MIN_BASE = 30;
   var data, waves, iv;
@@ -150,6 +158,68 @@ const { topic, title, description } = Astro.props;
   var isPhone = window.matchMedia('(max-width: 600px)').matches;
 
   function current() { return data.measures[+sel.value]; }
+
+  function rank(v) {
+    var idx = v.map(function (x, i) { return i; }).sort(function (a, b) { return v[a] - v[b]; });
+    var r = new Array(v.length);
+    idx.forEach(function (i, k) { r[i] = k; });
+    return r;
+  }
+  function pearson(x, y) {
+    var n = x.length, mx = 0, my = 0;
+    for (var i = 0; i < n; i++) { mx += x[i]; my += y[i]; }
+    mx /= n; my /= n;
+    var sxy = 0, sxx = 0, syy = 0;
+    for (var j = 0; j < n; j++) { sxy += (x[j] - mx) * (y[j] - my); sxx += (x[j] - mx) * (x[j] - mx); syy += (y[j] - my) * (y[j] - my); }
+    return sxy / Math.sqrt(sxx * syy);
+  }
+  function spearman(x, y) { return pearson(rank(x), rank(y)); }
+  function withinGroups(rows, x, y) {
+    var sums = {};
+    rows.forEach(function (r, i) {
+      var g = r.m.income_level; sums[g] = sums[g] || { x: 0, y: 0, n: 0 };
+      sums[g].x += x[i]; sums[g].y += y[i]; sums[g].n++;
+    });
+    var dx = [], dy = [];
+    rows.forEach(function (r, i) { var s = sums[r.m.income_level]; dx.push(x[i] - s.x / s.n); dy.push(y[i] - s.y / s.n); });
+    return pearson(dx, dy);
+  }
+  function fmt(r) { return isFinite(r) ? r.toFixed(2) : '–'; }
+
+  function drawCorr(m) {
+    var rows = countries.filter(function (c) {
+      return c.m && c.m.access_score != null && c.m[aeiField] != null && c.m.income_level && share(c, m) != null;
+    });
+    var y = rows.map(function (c) { return share(c, m); });
+    var acc = rows.map(function (c) { return c.m.access_score; });
+    var aei = rows.map(function (c) { return c.m[aeiField]; });
+    var tiles = rows.length < 10 ? [['Countries compared', rows.length]] : [
+      ['Countries compared', rows.length],
+      ['Rank correlation with access', fmt(spearman(acc, y))],
+      ['Within income groups', fmt(withinGroups(rows, acc, y))],
+      ['Rank correlation with ' + aeiLabel, fmt(spearman(aei, y))],
+    ];
+    document.getElementById('corr-stats').innerHTML = tiles.map(function (t) {
+      return '<div class="stat"><span class="stat__label">' + t[0] + '</span><span class="stat__value">' + t[1] + '</span></div>';
+    }).join('');
+  }
+
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function drawExamples() {
+    var cards = ['sample-a', 'sample-b'].map(function (id) {
+      var s = byKey[document.getElementById(id).value];
+      var e = s && data.examples[s.key];
+      if (!e) return '';
+      var where = e.where ? e.where + ', ' : '';
+      return '<figure class="example"><figcaption>' + esc(s.name) + '</figcaption><blockquote>' + esc(e.text) + '</blockquote>'
+        + '<p class="example__src">' + esc(where) + 'interview ' + esc(e.id) + ', reply ' + e.reply + ', in ' + esc(e.language) + '</p></figure>';
+    }).filter(Boolean);
+    document.getElementById('examples').innerHTML = cards.length
+      ? '<h3>In their words</h3><div class="example-grid">' + cards.join('') + '</div>'
+        + '<p class="caption">AI-assisted English paraphrases by Ewan Simpson of one reply each, chosen to illustrate, not to estimate how common an experience is. '
+        + 'Interview IDs refer to Anthropic\'s public release. We check that each cited reply exists and matches its country and language.</p>'
+      : '';
+  }
 
   function drawStats(m) {
     document.getElementById('definition').textContent = m.definition;
@@ -247,11 +317,11 @@ const { topic, title, description } = Astro.props;
 
   function draw() {
     var m = current();
-    drawStats(m); drawMap(m); drawAccess(m); drawCompare(m); drawTable(m);
+    drawStats(m); drawMap(m); drawCorr(m); drawAccess(m); drawCompare(m); drawTable(m); drawExamples();
   }
   sel.addEventListener('change', draw);
-  document.getElementById('sample-a').addEventListener('change', function () { drawCompare(current()); });
-  document.getElementById('sample-b').addEventListener('change', function () { drawCompare(current()); });
+  document.getElementById('sample-a').addEventListener('change', function () { drawCompare(current()); drawExamples(); });
+  document.getElementById('sample-b').addEventListener('change', function () { drawCompare(current()); drawExamples(); });
   draw();
 })();
 </script>
@@ -286,4 +356,13 @@ const { topic, title, description } = Astro.props;
     border-radius: 6px; padding: 6px 12px; font: inherit; font-size: var(--text-small); cursor: pointer;
   }
   .sources li { font-size: var(--text-small); }
+  .finding { max-width: var(--max-width-prose); }
+  .examples :global(.example-grid) { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-sm); }
+  .examples :global(.example) {
+    margin: 0; background: var(--bg-surface); border: 1px solid var(--border); border-left: 3px solid var(--accent);
+    border-radius: 8px; padding: var(--space-sm);
+  }
+  .examples :global(figcaption) { font-size: var(--text-small); color: var(--text-muted); }
+  .examples :global(blockquote) { margin: 8px 0; font-size: var(--text-body); color: var(--text-primary); }
+  .examples :global(.example__src) { margin: 0; font-family: var(--font-mono); font-size: var(--text-mono); color: var(--text-muted); }
 </style>

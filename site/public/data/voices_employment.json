@@ -20165,5 +20165,399 @@
     279
    ]
   }
- ]
+ ],
+ "examples": {
+  "ARE": {
+   "id": "r1-9rrv1xvw",
+   "reply": 16,
+   "language": "English",
+   "text": "A job seeker reported inaccurate details in a résumé and excessive preparation for interviews. They stopped using AI for rehearsal because they felt more nervous on the day."
+  },
+  "ARG": {
+   "id": "r1-lgxu78t0",
+   "reply": 16,
+   "language": "Spanish",
+   "text": "A participant described dismissals among a partner’s colleagues that they attributed to AI replacing some of the work. They explicitly distinguished that experience from their own."
+  },
+  "AUT": {
+   "id": "r1-26ozuv5n",
+   "reply": 16,
+   "language": "German",
+   "text": "A participant said the tool rushed through a project despite explicit instructions to examine the details. They reported professional difficulties even though others knew AI had been used."
+  },
+  "AUS": {
+   "id": "r1-n4o5ji4m",
+   "reply": 12,
+   "language": "English",
+   "text": "A participant described bringing together information from business calls. The records helped them identify recurring objections and opportunities to improve the product."
+  },
+  "AZE": {
+   "id": "r1-guznpc2w",
+   "reply": 16,
+   "language": "English",
+   "text": "A participant felt their own position still required a person. Their concern was for office workers facing pressure as more work could be automated."
+  },
+  "BGD": {
+   "id": "r1-1pjuzv17",
+   "reply": 16,
+   "language": "English",
+   "text": "A participant described a partner trying to enter freelancing. They felt that copywriting and personal assistant assignments had become harder for a newcomer to secure."
+  },
+  "BEL": {
+   "id": "r1-lm2tc4op",
+   "reply": 16,
+   "language": "French",
+   "text": "A job seeker wondered whether companies could now avoid recruiting administrative staff or analysts. Both were roles that matched the participant’s own background."
+  },
+  "BGR": {
+   "id": "r1-ce2qlpf7",
+   "reply": 12,
+   "language": "English",
+   "text": "A participant built a chatbot for the family business. It sent the person running the business a daily account of the previous day’s performance."
+  },
+  "BOL": {
+   "id": "r1-yo4y1g8i",
+   "reply": 12,
+   "language": "Spanish",
+   "text": "A participant valued help with research and development as well as repetitive tasks. They remembered losing days of productive work to some of those tasks."
+  },
+  "BRA": {
+   "id": "r1-jj7xkvvd",
+   "reply": 12,
+   "language": "Portuguese",
+   "text": "A team helped build an agent that the participant estimated reduced demand on one unit by 30%. They said colleagues had more room for strategic work."
+  },
+  "CAN": {
+   "id": "r1-paepzm1n",
+   "reply": 16,
+   "language": "English",
+   "text": "A participant described former colleagues finding new jobs at different speeds. They attributed the eventual collapse of the business to factors unrelated to AI."
+  },
+  "CHE": {
+   "id": "r1-jcip3lhq",
+   "reply": 16,
+   "language": "English",
+   "text": "A job seeker believed Claude was keeping track of applications. They later found that the information they expected to retrieve was missing."
+  },
+  "CIV": {
+   "id": "r1-zw3dcdyq",
+   "reply": 16,
+   "language": "French",
+   "text": "A participant described an advantage for people already in stable work who could use AI to develop their skills. They worried about others losing opportunities when employers gave the work to AI."
+  },
+  "CHL": {
+   "id": "r1-1m3u1eky",
+   "reply": 12,
+   "language": "Spanish",
+   "text": "A business owner regularly turned to AI for help. They described the frustration of losing the context of a discussion before they could finish developing an idea."
+  },
+  "CMR": {
+   "id": "r1-7s228170",
+   "reply": 12,
+   "language": "French",
+   "text": "A participant sought ideas for finding clients. They also used AI to improve communication with a colleague."
+  },
+  "COL": {
+   "id": "r1-190pk13v",
+   "reply": 16,
+   "language": "Spanish",
+   "text": "A participant worried that employers would assume AI already possessed the knowledge a specialist could bring. That assumption, they felt, could remove the reason to hire someone."
+  },
+  "CRI": {
+   "id": "r1-vms0lv32",
+   "reply": 16,
+   "language": "Spanish",
+   "text": "A participant attributed a layoff at an outsourcing firm to clients doing more themselves with AI. They also reported finding another job quickly."
+  },
+  "CZE": {
+   "id": "r1-8wahz4ia",
+   "reply": 12,
+   "language": "English",
+   "text": "A job seeker used AI to find openings, apply and rehearse for interviews. Feedback on practice answers helped build confidence, and the participant reported getting a job."
+  },
+  "DEU": {
+   "id": "r1-ji5b1mou",
+   "reply": 16,
+   "language": "German",
+   "text": "A participant attributed a job loss partly to AI. They believed clients no longer needed the particular software development service they had been supplying."
+  },
+  "DNK": {
+   "id": "r1-f4jrritr",
+   "reply": 12,
+   "language": "English",
+   "text": "A participant supplied their work history, achievements and interests to produce a résumé. It still needed a personal touch, but tailoring an application took much less time."
+  },
+  "DOM": {
+   "id": "r1-58gxrl27",
+   "reply": 12,
+   "language": "Spanish",
+   "text": "A participant who could not program had felt limited in what they could build. Directing a project with AI gave them confidence in their ability to lead and delegate."
+  },
+  "DZA": {
+   "id": "r1-g4gxpne3",
+   "reply": 16,
+   "language": "French",
+   "text": "A participant worried that work which had once demonstrated a skill could now be produced quickly. They saw a risk both to the job and to the value attached to it."
+  },
+  "ECU": {
+   "id": "r1-k0wmqu3v",
+   "reply": 12,
+   "language": "Spanish",
+   "text": "A job seeker automated a daily search using Claude. New vacancies arrived by email, replacing the need to check repeatedly throughout the day."
+  },
+  "EGY": {
+   "id": "r1-y4d93rel",
+   "reply": 16,
+   "language": "English",
+   "text": "A contract designer reported losing clients. They offered several explanations, including clients producing designs themselves with AI and cutting the number of designers they hired."
+  },
+  "ESP": {
+   "id": "r1-kj6js4gt",
+   "reply": 16,
+   "language": "Spanish",
+   "text": "A participant wondered whether a client had replaced some of their work with AI. They also thought the client’s own explanation of falling sales might be right."
+  },
+  "EU": {
+   "id": "r1-z47y0b2o",
+   "reply": 16,
+   "language": "English",
+   "text": "A participant felt that technical jobs had become harder to secure without several years of commercial experience. They linked the difficulty to automated recruitment and fewer junior opportunities.",
+   "where": "Finland"
+  },
+  "FIN": {
+   "id": "r1-z47y0b2o",
+   "reply": 16,
+   "language": "English",
+   "text": "A participant felt that technical jobs had become harder to secure without several years of commercial experience. They linked the difficulty to automated recruitment and fewer junior opportunities."
+  },
+  "FRA": {
+   "id": "r1-ztcth0wr",
+   "reply": 12,
+   "language": "French",
+   "text": "A participant said a review of their business drew attention to a reduced tax rate. They had been unaware of what they believed was a recent change in eligibility."
+  },
+  "GBR": {
+   "id": "r1-ic8rzd51",
+   "reply": 12,
+   "language": "English",
+   "text": "A job seeker described using AI to track applications and prepare for the next stage. They also valued help keeping their spirits up during the search."
+  },
+  "GHA": {
+   "id": "r1-d86ntyaj",
+   "reply": 16,
+   "language": "English",
+   "text": "An entrepreneur brought an initial idea to Claude. They valued the help with working through options and following through consistently."
+  },
+  "GRC": {
+   "id": "r1-s3ysanvv",
+   "reply": 16,
+   "language": "English",
+   "text": "An experienced developer described using AI for programming. At the same time, they saw so few openings that they were considering a change of occupation."
+  },
+  "IDN": {
+   "id": "r1-fkpkqyxp",
+   "reply": 16,
+   "language": "Indonesian",
+   "text": "A participant compared giving detailed instructions to AI with assigning work to employees. They felt the results from AI were more predictable."
+  },
+  "IRL": {
+   "id": "r1-4q3u49tm",
+   "reply": 16,
+   "language": "English",
+   "text": "A team tested early versions of a website with prospective customers. As the team revised the site, the participant credited Claude with helping clarify what they were offering."
+  },
+  "ISR": {
+   "id": "r1-6cbpf53y",
+   "reply": 12,
+   "language": "English",
+   "text": "A participant running a logistics service used AI to organize customer requests and plan delivery routes. They estimated the saving at several hours a week."
+  },
+  "IND": {
+   "id": "r1-0i2dhc0f",
+   "reply": 12,
+   "language": "English",
+   "text": "A team had to invent a company on the spot for a pitch competition. They used AI to develop the concept and prepare simulated financial figures."
+  },
+  "ITA": {
+   "id": "r1-7bmq66qd",
+   "reply": 12,
+   "language": "Italian",
+   "text": "A participant asked AI to compare possible markets for an advertising campaign. The decision was where to spend a limited amount to attract new clients."
+  },
+  "JPN": {
+   "id": "r1-w2otybc9",
+   "reply": 16,
+   "language": "Japanese",
+   "text": "A manager wondered what work would allow their staff to demonstrate their value if AI took over routine coding. They realized their own supervisor might ask the same question about them."
+  },
+  "KEN": {
+   "id": "r1-yqju2bu0",
+   "reply": 12,
+   "language": "English",
+   "text": "A job seeker used Claude to identify vacancies and tailor a résumé. The aim was to show how past experience fitted the requirements of each role."
+  },
+  "KOR": {
+   "id": "r1-dla17i7y",
+   "reply": 12,
+   "language": "Korean",
+   "text": "A participant managing a hospital described help with scheduling, staffing and marketing. They felt that managing the organization alone would have been difficult to sustain."
+  },
+  "KAZ": {
+   "id": "r1-b88kjuhv",
+   "reply": 12,
+   "language": "Russian",
+   "text": "A participant described using AI to automate their own tasks. They said the employer kept the technology and dismissed them."
+  },
+  "MAR": {
+   "id": "r1-7gn1x25q",
+   "reply": 12,
+   "language": "French",
+   "text": "A participant described an assistant who helped prepare responses to calls for bids. They said that all the work the assistant did on that task had been automated."
+  },
+  "MEX": {
+   "id": "r1-h69vexx9",
+   "reply": 16,
+   "language": "Spanish",
+   "text": "A participant asked for ideas for a profitable business. They felt the response offered unsupported claims and little that would have required research."
+  },
+  "MYS": {
+   "id": "r1-fe8ro3rb",
+   "reply": 12,
+   "language": "English",
+   "text": "A participant described updating the terms, contracts and everyday templates of a business nearly two decades old. They also reported that researching new opportunities took less effort."
+  },
+  "NGA": {
+   "id": "r1-34o0pq7c",
+   "reply": 16,
+   "language": "English",
+   "text": "A participant out of work tried to earn an income from a blog. They felt that even detailed instructions produced an article too generic to qualify for advertising."
+  },
+  "NLD": {
+   "id": "r1-fpsmjhbf",
+   "reply": 16,
+   "language": "English",
+   "text": "A participant knew people who were required to use AI at work against their wishes. They questioned whether managers understood the limits of the work it could take on."
+  },
+  "NOR": {
+   "id": "r1-5hq5bjf1",
+   "reply": 12,
+   "language": "English",
+   "text": "A participant used AI to build initial demonstrations when pitching to customers. One example was a mock-up of a dashboard in HTML."
+  },
+  "NZL": {
+   "id": "r1-di3196dy",
+   "reply": 12,
+   "language": "English",
+   "text": "A participant used AI to develop a business idea and decide what to do next. The work extended to planning the website and designing how the service would run."
+  },
+  "PER": {
+   "id": "r1-681zksgw",
+   "reply": 12,
+   "language": "Spanish",
+   "text": "A participant credited AI with helping set up a company and prepare accounting procedures. They also used it to explore new business models in the same market."
+  },
+  "PHL": {
+   "id": "r1-rs45yv16",
+   "reply": 16,
+   "language": "English",
+   "text": "A participant said AI had replied affirmatively to employment inquiries without authorization. They then instructed it to leave all such correspondence alone."
+  },
+  "PAK": {
+   "id": "r1-9m3n0a7r",
+   "reply": 16,
+   "language": "English",
+   "text": "A participant described employers picking candidates quickly after seeing printed résumés at job fairs. The same résumés had previously produced no replies or interviews."
+  },
+  "POL": {
+   "id": "r1-44gu20u1",
+   "reply": 16,
+   "language": "English",
+   "text": "A participant built a dashboard to log working hours. Existing products cost money or lacked features they needed, and a spreadsheet held little appeal."
+  },
+  "PRT": {
+   "id": "r1-h4yozbku",
+   "reply": 16,
+   "language": "Portuguese",
+   "text": "A participant described using AI to build a way of tracking customer balances at work. The same interview also described using it to create a family game."
+  },
+  "ROU": {
+   "id": "r1-6fztj1wc",
+   "reply": 16,
+   "language": "English",
+   "text": "A participant described more competition for fewer jobs at lower pay. They had kept their position by making themselves indispensable but found the experience stressful."
+  },
+  "SAU": {
+   "id": "r1-56iyay9j",
+   "reply": 12,
+   "language": "English",
+   "text": "A participant helped a colleague prepare a proposal for a new business. Their work with AI brought several documents together into a feasibility report and business plan."
+  },
+  "SWE": {
+   "id": "r1-ys1tod13",
+   "reply": 16,
+   "language": "English",
+   "text": "A participant said workplace automation sometimes removed the parts of the job they enjoyed. They wanted employees to keep those tasks and delegate the tedious ones."
+  },
+  "SGP": {
+   "id": "r1-xdbevp1j",
+   "reply": 12,
+   "language": "English",
+   "text": "A participant used AI to generate images and improve product listings for an online business. They singled out help with advertising and understanding profitability."
+  },
+  "THA": {
+   "id": "r1-0w1jm4by",
+   "reply": 16,
+   "language": "English",
+   "text": "A participant described earning money for companies by creating websites and content. They linked losing their job to a fall in the perceived value of those skills."
+  },
+  "TUR": {
+   "id": "r1-yxvnur6z",
+   "reply": 12,
+   "language": "Turkish",
+   "text": "A participant said they worked fewer hours while getting more done. They used some of the time to play chess and study mathematics."
+  },
+  "TWN": {
+   "id": "r1-an79wzj6",
+   "reply": 16,
+   "language": "Chinese",
+   "text": "A participant described someone hired to train a model to understand human work. A wider round of layoffs cost that person their job soon afterward."
+  },
+  "UKR": {
+   "id": "r1-8wbxy8tl",
+   "reply": 16,
+   "language": "English",
+   "text": "A client put a report through Claude and requested forecasts. The participant said the client used the combined results to set performance targets the team could not meet."
+  },
+  "USA": {
+   "id": "r1-507jwc5m",
+   "reply": 16,
+   "language": "English",
+   "text": "A participant found it easier to create and send résumés. They also believed the volume of applications was making competition for the available positions more intense."
+  },
+  "UZB": {
+   "id": "r1-gaqolpmk",
+   "reply": 16,
+   "language": "English",
+   "text": "A participant recalled wanting a job at a large technology company. News of layoffs had left them doubtful that those companies would need people like them."
+  },
+  "VNM": {
+   "id": "r1-l5uo81os",
+   "reply": 12,
+   "language": "Vietnamese",
+   "text": "A participant was building a system to pass instructions from one AI tool to several others. Although the project was unfinished, they already reported less duplicated effort."
+  },
+  "XC": {
+   "id": "r1-b88kjuhv",
+   "reply": 12,
+   "language": "Russian",
+   "text": "A participant described using AI to automate their own tasks. They said the employer kept the technology and dismissed them.",
+   "where": "Kazakhstan"
+  },
+  "ZAF": {
+   "id": "r1-ik2wfw65",
+   "reply": 16,
+   "language": "English",
+   "text": "A participant described artists receiving AI-generated reference images from clients. Inaccurate proportions made the images difficult to use in commissioned work."
+  }
+ }
 }
