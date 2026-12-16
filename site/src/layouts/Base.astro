@@ -31,7 +31,7 @@ const currentPath = Astro.url.pathname;
           <li><a href="/explore" class:list={[{ active: currentPath === '/explore' || currentPath === '/explore/' }]}>Explore</a></li>
           <li><a href="/updates" class:list={[{ active: currentPath === '/updates' || currentPath === '/updates/' }]}>Updates</a></li>
           <li><a href="/compare" class:list={[{ active: currentPath === '/compare' || currentPath === '/compare/' }]}>Compare</a></li>
-          <li><a href="/voices" class:list={[{ active: currentPath === '/voices' || currentPath === '/voices/' }]}>Voices</a></li>
+          <li><a href="/voices" class:list={[{ active: currentPath === '/voices' || currentPath.startsWith('/voices/') }]}>Voices</a></li>
           <li><a href="/framework" class:list={[{ active: currentPath === '/framework' || currentPath === '/framework/' }]}>Framework</a></li>
           <li><a href="/methodology" class:list={[{ active: currentPath === '/methodology' || currentPath === '/methodology/' }]}>Methodology</a></li>
         </ul>

@@ -1,0 +1,671 @@
+{
+ "education": [
+  {
+   "group": "Education in the interviews",
+   "key": "experience",
+   "base": "interviews",
+   "label": "Studying or teaching with AI",
+   "definition": "A study or teaching example in an account of recent use, a memorable experience, a benefit or a problem. This includes observations of other people. The base is all interviews in the row."
+  },
+  {
+   "group": "Education in the interviews",
+   "key": "study",
+   "base": "interviews",
+   "label": "Studying",
+   "definition": "Studying for school, including university, in one or more of the four experience questions. The base is all interviews in the row."
+  },
+  {
+   "group": "Education in the interviews",
+   "key": "teaching",
+   "base": "interviews",
+   "label": "Teaching others",
+   "definition": "Teaching in one or more of the four experience questions, including informal help. The base is all interviews in the row."
+  },
+  {
+   "group": "Education in the interviews",
+   "key": "broad",
+   "base": "interviews",
+   "label": "Any education theme",
+   "definition": "At least one mention of studying, teaching, education and learning as an area for change, or education as an area to protect. The base is all interviews in the row."
+  },
+  {
+   "group": "Education in the interviews",
+   "key": "narrow",
+   "base": "interviews",
+   "label": "Education with change limited to schools",
+   "definition": "The same broad measure, with desired change restricted to schools and education. The base is all interviews in the row."
+  },
+  {
+   "group": "Education in the interviews",
+   "key": "change",
+   "base": "change_base",
+   "label": "Education as an area for change",
+   "definition": "Education and learning was a main or additional topic among interviews naming an area to change. This includes public access to knowledge and digital skills."
+  },
+  {
+   "group": "Education in the interviews",
+   "key": "main_schools",
+   "base": "change_base",
+   "label": "Schools as the main area for change",
+   "definition": "Schools and education was the main topic among interviews naming an area to change."
+  },
+  {
+   "group": "Education in the interviews",
+   "key": "preserve",
+   "base": "preserve_base",
+   "label": "Education as something to protect",
+   "definition": "Education was a main or additional topic among interviews naming something to protect."
+  },
+  {
+   "group": "Main goal for schools",
+   "key": "goal_tailored",
+   "base": "school_goals",
+   "label": "Personalized learning",
+   "definition": "Personalized learning was the main goal. The base is interviews with schools and education as the main area for change and a recorded goal."
+  },
+  {
+   "group": "Main goal for schools",
+   "key": "goal_deep",
+   "base": "school_goals",
+   "label": "Deeper understanding",
+   "definition": "Deeper understanding was the main goal. The base is interviews with schools and education as the main area for change and a recorded goal."
+  },
+  {
+   "group": "Main goal for schools",
+   "key": "goal_wider",
+   "base": "school_goals",
+   "label": "Wider use of AI",
+   "definition": "Wider use of AI was the main goal. The base is interviews with schools and education as the main area for change and a recorded goal."
+  },
+  {
+   "group": "Main goal for schools",
+   "key": "goal_access",
+   "base": "school_goals",
+   "label": "Fairer access",
+   "definition": "Fairer access was the main goal. The base is interviews with schools and education as the main area for change and a recorded goal."
+  },
+  {
+   "group": "Main goal for schools",
+   "key": "goal_support",
+   "base": "school_goals",
+   "label": "AI in a supporting role",
+   "definition": "AI in a supporting role was the main goal. The base is interviews with schools and education as the main area for change and a recorded goal."
+  },
+  {
+   "group": "Main goal for schools",
+   "key": "goal_literacy",
+   "base": "school_goals",
+   "label": "Wider AI literacy",
+   "definition": "Wider AI literacy was the main goal. The base is interviews with schools and education as the main area for change and a recorded goal."
+  },
+  {
+   "group": "Experience of benefits and problems",
+   "key": "paired_help",
+   "base": "paired_base",
+   "label": "A benefit in studying or teaching",
+   "definition": "A benefit in studying or teaching featured in the interview. The base is all interviews with a topic recorded for both the benefit and problem questions."
+  },
+  {
+   "group": "Experience of benefits and problems",
+   "key": "paired_problem",
+   "base": "paired_base",
+   "label": "A problem in studying or teaching",
+   "definition": "A problem in studying or teaching featured in the interview. The base is all interviews with a topic recorded for both the benefit and problem questions."
+  },
+  {
+   "group": "Experience of benefits and problems",
+   "key": "paired_both",
+   "base": "paired_base",
+   "label": "Both a benefit and a problem in education",
+   "definition": "Both a benefit and a problem in education featured in the interview. The base is all interviews with a topic recorded for both the benefit and problem questions."
+  },
+  {
+   "group": "Experience of benefits and problems",
+   "key": "paired_both",
+   "base": "paired_problem",
+   "label": "Educational benefit among those reporting a problem",
+   "definition": "Both answers mentioned study or teaching. The base is interviews with an educational problem and a recorded topic for both questions."
+  },
+  {
+   "group": "Main problem",
+   "key": "adverse_all_main_false_info",
+   "base": "adverse_all_base",
+   "label": "False information · any mention of study or teaching",
+   "definition": "False information was the main problem. The base is negative accounts with study or teaching as a main or additional activity and a problem classified. An additional activity may concern a different part of the answer."
+  },
+  {
+   "group": "Main problem",
+   "key": "adverse_all_main_depend",
+   "base": "adverse_all_base",
+   "label": "Skill loss through dependence · any mention of study or teaching",
+   "definition": "Skill loss through dependence was the main problem. The base is negative accounts with study or teaching as a main or additional activity and a problem classified. An additional activity may concern a different part of the answer."
+  },
+  {
+   "group": "Main problem",
+   "key": "adverse_primary_main_false_info",
+   "base": "adverse_primary_base",
+   "label": "False information · study or teaching as main activity",
+   "definition": "False information was the main problem. The base is negative accounts with study or teaching as the main activity and a problem classified. An additional activity may concern a different part of the answer."
+  },
+  {
+   "group": "Main problem",
+   "key": "adverse_primary_main_depend",
+   "base": "adverse_primary_base",
+   "label": "Skill loss through dependence · study or teaching as main activity",
+   "definition": "Skill loss through dependence was the main problem. The base is negative accounts with study or teaching as the main activity and a problem classified. An additional activity may concern a different part of the answer."
+  },
+  {
+   "group": "Main reason to protect education",
+   "key": "education_thinking",
+   "base": "education_reasons",
+   "label": "Independent thinking",
+   "definition": "Independent thinking was the main reason. The base is interviews identifying education as the main area to protect and giving a reason."
+  },
+  {
+   "group": "Main reason to protect education",
+   "key": "education_connection",
+   "base": "education_reasons",
+   "label": "Human connection",
+   "definition": "Human connection was the main reason. The base is interviews identifying education as the main area to protect and giving a reason."
+  },
+  {
+   "group": "Main reason to protect education",
+   "key": "education_control",
+   "base": "education_reasons",
+   "label": "Human control",
+   "definition": "Human control was the main reason. The base is interviews identifying education as the main area to protect and giving a reason."
+  }
+ ],
+ "employment": [
+  {
+   "group": "Employment in the interviews",
+   "key": "broad",
+   "base": "interviews",
+   "label": "Any of five work topics",
+   "definition": "Across all interviews, how many raised work and the economy as an area for change, jobs to protect, jobs and workload, job hunting, or lost work? Each interview counts once even if it covered several topics."
+  },
+  {
+   "group": "Employment in the interviews",
+   "key": "narrow",
+   "base": "interviews",
+   "label": "Five topics with a narrower definition",
+   "definition": "The same count across all interviews, restricting the area for change to jobs and hiring. The other four topics remain the same."
+  },
+  {
+   "group": "Employment in the interviews",
+   "key": "all_two",
+   "base": "interviews",
+   "label": "Jobs, workload or job hunting in an experience",
+   "definition": "Across all interviews, how often did people mention jobs, workload or job hunting when describing recent use, a memorable moment, help or a problem?"
+  },
+  {
+   "group": "Employment in the interviews",
+   "key": "all_jobs",
+   "base": "interviews",
+   "label": "Jobs and workload in an experience",
+   "definition": "Across all interviews, how often did people mention jobs and workload when describing recent use, a memorable moment, help or a problem?"
+  },
+  {
+   "group": "Employment in the interviews",
+   "key": "all_hunt",
+   "base": "interviews",
+   "label": "Job hunting in an experience",
+   "definition": "Across all interviews, how often did people mention job hunting when describing recent use, a memorable moment, help or a problem?"
+  },
+  {
+   "group": "Employment in the interviews",
+   "key": "change",
+   "base": "change_base",
+   "label": "Work and the economy as an area for change",
+   "definition": "Among interviews with an area for change classified, how many mentioned work and the economy, including as an additional topic? The interviewer offered work as an example."
+  },
+  {
+   "group": "Employment in the interviews",
+   "key": "main_work",
+   "base": "change_base",
+   "label": "Work and the economy as the main priority",
+   "definition": "Among interviews with an area for change classified, how many had work and the economy as the main area?"
+  },
+  {
+   "group": "Employment in the interviews",
+   "key": "preserve",
+   "base": "preserve_base",
+   "label": "Work and jobs to protect",
+   "definition": "Among interviews with a topic classified for what to keep, how many mentioned work and jobs as a main or additional topic?"
+  },
+  {
+   "group": "Employment in the interviews",
+   "key": "paired",
+   "base": "interviews",
+   "label": "Coverage of both experience questions",
+   "definition": "The share of the full archive with a topic recorded for both a helpful and an adverse experience. These interviews form the basis of the activity comparisons."
+  },
+  {
+   "group": "Helpful experiences",
+   "key": "paired_help_six",
+   "base": "paired",
+   "label": "Any of the six activities",
+   "definition": "Among interviews with both experiences classified, how often did any of the six activities listed under methods feature in the helpful answer? Main and additional topics count."
+  },
+  {
+   "group": "Helpful experiences",
+   "key": "paired_help_soft",
+   "base": "paired",
+   "label": "Software development",
+   "definition": "Among interviews with both experiences classified, how often did software development feature in the helpful answer? Main and additional topics count."
+  },
+  {
+   "group": "Helpful experiences",
+   "key": "paired_help_docs",
+   "base": "paired",
+   "label": "Office documents",
+   "definition": "Among interviews with both experiences classified, how often did office documents feature in the helpful answer? Main and additional topics count."
+  },
+  {
+   "group": "Helpful experiences",
+   "key": "paired_help_small",
+   "base": "paired",
+   "label": "Running a small business",
+   "definition": "Among interviews with both experiences classified, how often did running a small business feature in the helpful answer? Main and additional topics count."
+  },
+  {
+   "group": "Helpful experiences",
+   "key": "paired_help_auto",
+   "base": "paired",
+   "label": "Automating computer work",
+   "definition": "Among interviews with both experiences classified, how often did automating computer work feature in the helpful answer? Main and additional topics count."
+  },
+  {
+   "group": "Helpful experiences",
+   "key": "paired_help_jobs",
+   "base": "paired",
+   "label": "Jobs and workload",
+   "definition": "Among interviews with both experiences classified, how often did jobs and workload feature in the helpful answer? Main and additional topics count."
+  },
+  {
+   "group": "Helpful experiences",
+   "key": "paired_help_hunt",
+   "base": "paired",
+   "label": "Job hunting",
+   "definition": "Among interviews with both experiences classified, how often did job hunting feature in the helpful answer? Main and additional topics count."
+  },
+  {
+   "group": "Helpful experiences",
+   "key": "paired_help_five",
+   "base": "paired",
+   "label": "Five activities excluding software",
+   "definition": "Among interviews with both experiences classified, how often did any of the six activities except software development feature in the helpful answer? Main and additional topics count."
+  },
+  {
+   "group": "Helpful experiences",
+   "key": "paired_help_three",
+   "base": "paired",
+   "label": "Small business, jobs or job hunting",
+   "definition": "Among interviews with both experiences classified, how often did running a small business, jobs and workload or job hunting feature in the helpful answer? Main and additional topics count."
+  },
+  {
+   "group": "Helpful experiences",
+   "key": "paired_help_two",
+   "base": "paired",
+   "label": "Jobs and workload or job hunting",
+   "definition": "Among interviews with both experiences classified, how often did jobs and workload or job hunting feature in the helpful answer? Main and additional topics count."
+  },
+  {
+   "group": "Adverse experiences",
+   "key": "paired_problem_six",
+   "base": "paired",
+   "label": "Any of the six activities",
+   "definition": "Among interviews with both experiences classified, how often did any of the six activities listed under methods feature in the adverse answer? Main and additional topics count."
+  },
+  {
+   "group": "Adverse experiences",
+   "key": "paired_problem_soft",
+   "base": "paired",
+   "label": "Software development",
+   "definition": "Among interviews with both experiences classified, how often did software development feature in the adverse answer? Main and additional topics count."
+  },
+  {
+   "group": "Adverse experiences",
+   "key": "paired_problem_docs",
+   "base": "paired",
+   "label": "Office documents",
+   "definition": "Among interviews with both experiences classified, how often did office documents feature in the adverse answer? Main and additional topics count."
+  },
+  {
+   "group": "Adverse experiences",
+   "key": "paired_problem_small",
+   "base": "paired",
+   "label": "Running a small business",
+   "definition": "Among interviews with both experiences classified, how often did running a small business feature in the adverse answer? Main and additional topics count."
+  },
+  {
+   "group": "Adverse experiences",
+   "key": "paired_problem_auto",
+   "base": "paired",
+   "label": "Automating computer work",
+   "definition": "Among interviews with both experiences classified, how often did automating computer work feature in the adverse answer? Main and additional topics count."
+  },
+  {
+   "group": "Adverse experiences",
+   "key": "paired_problem_jobs",
+   "base": "paired",
+   "label": "Jobs and workload",
+   "definition": "Among interviews with both experiences classified, how often did jobs and workload feature in the adverse answer? Main and additional topics count."
+  },
+  {
+   "group": "Adverse experiences",
+   "key": "paired_problem_hunt",
+   "base": "paired",
+   "label": "Job hunting",
+   "definition": "Among interviews with both experiences classified, how often did job hunting feature in the adverse answer? Main and additional topics count."
+  },
+  {
+   "group": "Adverse experiences",
+   "key": "paired_problem_five",
+   "base": "paired",
+   "label": "Five activities excluding software",
+   "definition": "Among interviews with both experiences classified, how often did any of the six activities except software development feature in the adverse answer? Main and additional topics count."
+  },
+  {
+   "group": "Adverse experiences",
+   "key": "paired_problem_three",
+   "base": "paired",
+   "label": "Small business, jobs or job hunting",
+   "definition": "Among interviews with both experiences classified, how often did running a small business, jobs and workload or job hunting feature in the adverse answer? Main and additional topics count."
+  },
+  {
+   "group": "Adverse experiences",
+   "key": "paired_problem_two",
+   "base": "paired",
+   "label": "Jobs and workload or job hunting",
+   "definition": "Among interviews with both experiences classified, how often did jobs and workload or job hunting feature in the adverse answer? Main and additional topics count."
+  },
+  {
+   "group": "Both experiences",
+   "key": "both_six",
+   "base": "paired",
+   "label": "Any of the six activities",
+   "definition": "Among interviews with both experiences classified, how often did any of the six activities listed under methods feature in both answers? Main and additional topics count. The answers may refer to different activities."
+  },
+  {
+   "group": "Both experiences",
+   "key": "both_soft",
+   "base": "paired",
+   "label": "Software development",
+   "definition": "Among interviews with both experiences classified, how often did software development feature in both answers? Main and additional topics count."
+  },
+  {
+   "group": "Both experiences",
+   "key": "both_docs",
+   "base": "paired",
+   "label": "Office documents",
+   "definition": "Among interviews with both experiences classified, how often did office documents feature in both answers? Main and additional topics count."
+  },
+  {
+   "group": "Both experiences",
+   "key": "both_small",
+   "base": "paired",
+   "label": "Running a small business",
+   "definition": "Among interviews with both experiences classified, how often did running a small business feature in both answers? Main and additional topics count."
+  },
+  {
+   "group": "Both experiences",
+   "key": "both_auto",
+   "base": "paired",
+   "label": "Automating computer work",
+   "definition": "Among interviews with both experiences classified, how often did automating computer work feature in both answers? Main and additional topics count."
+  },
+  {
+   "group": "Both experiences",
+   "key": "both_jobs",
+   "base": "paired",
+   "label": "Jobs and workload",
+   "definition": "Among interviews with both experiences classified, how often did jobs and workload feature in both answers? Main and additional topics count."
+  },
+  {
+   "group": "Both experiences",
+   "key": "both_hunt",
+   "base": "paired",
+   "label": "Job hunting",
+   "definition": "Among interviews with both experiences classified, how often did job hunting feature in both answers? Main and additional topics count."
+  },
+  {
+   "group": "Both experiences",
+   "key": "both_five",
+   "base": "paired",
+   "label": "Five activities excluding software",
+   "definition": "Among interviews with both experiences classified, how often did any of the six activities except software development feature in both answers? Main and additional topics count. The answers may refer to different activities."
+  },
+  {
+   "group": "Both experiences",
+   "key": "both_three",
+   "base": "paired",
+   "label": "Small business, jobs or job hunting",
+   "definition": "Among interviews with both experiences classified, how often did running a small business, jobs and workload or job hunting feature in both answers? Main and additional topics count. The answers may refer to different activities."
+  },
+  {
+   "group": "Both experiences",
+   "key": "both_two",
+   "base": "paired",
+   "label": "Jobs and workload or job hunting",
+   "definition": "Among interviews with both experiences classified, how often did jobs and workload or job hunting feature in both answers? Main and additional topics count. The answers may refer to different activities."
+  },
+  {
+   "group": "Both experiences",
+   "key": "paired_six_same",
+   "base": "paired",
+   "label": "Same activity in both answers",
+   "definition": "Among interviews with both experiences classified, how many mentioned at least one of the same six activities in both accounts? The two events could be different."
+  },
+  {
+   "group": "Main topics only",
+   "key": "paired_main_help_six",
+   "base": "paired",
+   "label": "Helpful · Any of the six activities",
+   "definition": "Among interviews with both experiences classified, how often was the main subject of the helpful account any of the six activities listed under methods? Additional topics are excluded."
+  },
+  {
+   "group": "Main topics only",
+   "key": "paired_main_problem_six",
+   "base": "paired",
+   "label": "Adverse · Any of the six activities",
+   "definition": "Among interviews with both experiences classified, how often was the main subject of the adverse account any of the six activities listed under methods? Additional topics are excluded."
+  },
+  {
+   "group": "Main topics only",
+   "key": "paired_main_help_jobs",
+   "base": "paired",
+   "label": "Helpful · Jobs and workload",
+   "definition": "Among interviews with both experiences classified, how often was the main subject of the helpful account jobs and workload? Additional topics are excluded."
+  },
+  {
+   "group": "Main topics only",
+   "key": "paired_main_problem_jobs",
+   "base": "paired",
+   "label": "Adverse · Jobs and workload",
+   "definition": "Among interviews with both experiences classified, how often was the main subject of the adverse account jobs and workload? Additional topics are excluded."
+  },
+  {
+   "group": "Main topics only",
+   "key": "paired_main_help_three",
+   "base": "paired",
+   "label": "Helpful · Small business, jobs or job hunting",
+   "definition": "Among interviews with both experiences classified, how often was the main subject of the helpful account running a small business, jobs and workload or job hunting? Additional topics are excluded."
+  },
+  {
+   "group": "Main topics only",
+   "key": "paired_main_problem_three",
+   "base": "paired",
+   "label": "Adverse · Small business, jobs or job hunting",
+   "definition": "Among interviews with both experiences classified, how often was the main subject of the adverse account running a small business, jobs and workload or job hunting? Additional topics are excluded."
+  },
+  {
+   "group": "Main topics only",
+   "key": "paired_main_help_hunt",
+   "base": "paired",
+   "label": "Helpful · Job hunting",
+   "definition": "Among interviews with both experiences classified, how often was the main subject of the helpful account job hunting? Additional topics are excluded."
+  },
+  {
+   "group": "Main topics only",
+   "key": "paired_main_problem_hunt",
+   "base": "paired",
+   "label": "Adverse · Job hunting",
+   "definition": "Among interviews with both experiences classified, how often was the main subject of the adverse account job hunting? Additional topics are excluded."
+  },
+  {
+   "group": "Lost jobs or work",
+   "key": "loss",
+   "base": "issue_base",
+   "label": "Any reference to lost work",
+   "definition": "Among interviews with a classification of what went wrong, how often did the labels include lost jobs or work? This can cover fewer clients, lost opportunities, fears or events affecting someone else."
+  },
+  {
+   "group": "Lost jobs or work",
+   "key": "main_loss",
+   "base": "issue_base",
+   "label": "Lost work as the main problem",
+   "definition": "Among interviews with a classification of what went wrong, how often was lost work the main problem? Neither loss measure provides a count of dismissals."
+  },
+  {
+   "group": "Lost jobs or work",
+   "key": "loss_workload",
+   "base": "paired_problem_jobs",
+   "label": "Loss among jobs and workload problems",
+   "definition": "Among interviews with both experiences classified and an adverse account about jobs and workload, how many also carried the lost work label? The labels may describe different parts of the answer."
+  },
+  {
+   "group": "Lost jobs or work",
+   "key": "loss_in_help_six",
+   "base": "loss_paired",
+   "label": "Also reported help · Any of the six activities",
+   "definition": "Among interviews mentioning lost work with both experiences classified, how many also described help with any of the six activities listed under methods? The benefit and the loss may involve different people."
+  },
+  {
+   "group": "Lost jobs or work",
+   "key": "loss_in_help_five",
+   "base": "loss_paired",
+   "label": "Also reported help · Five activities excluding software",
+   "definition": "Among interviews mentioning lost work with both experiences classified, how many also described help with any of the six activities except software development? The benefit and the loss may involve different people."
+  },
+  {
+   "group": "Lost jobs or work",
+   "key": "loss_in_help_three",
+   "base": "loss_paired",
+   "label": "Also reported help · Small business, jobs or job hunting",
+   "definition": "Among interviews mentioning lost work with both experiences classified, how many also described help with running a small business, jobs and workload or job hunting? The benefit and the loss may involve different people."
+  },
+  {
+   "group": "Lost jobs or work",
+   "key": "loss_in_help_two",
+   "base": "loss_paired",
+   "label": "Also reported help · Jobs and workload or job hunting",
+   "definition": "Among interviews mentioning lost work with both experiences classified, how many also described help with jobs and workload or job hunting? The benefit and the loss may involve different people."
+  },
+  {
+   "group": "Lost jobs or work",
+   "key": "loss_primary_help_six",
+   "base": "loss_paired",
+   "label": "Also reported help · Main topic only",
+   "definition": "Among interviews mentioning lost work with both experiences classified, how many had one of the six activities as the main topic of the helpful account?"
+  },
+  {
+   "group": "What people wanted to change",
+   "key": "topic_routine",
+   "base": "main_work",
+   "label": "Repetitive work and long hours",
+   "definition": "Among interviews where work and the economy was the main priority for change, how often was the focus repetitive work and long hours? Each interview has one main subject."
+  },
+  {
+   "group": "What people wanted to change",
+   "key": "topic_org",
+   "base": "main_work",
+   "label": "How organizations operate",
+   "definition": "Among interviews where work and the economy was the main priority for change, how often was the focus how organizations operate? Each interview has one main subject."
+  },
+  {
+   "group": "What people wanted to change",
+   "key": "topic_equity",
+   "base": "main_work",
+   "label": "The economy and inequality",
+   "definition": "Among interviews where work and the economy was the main priority for change, how often was the focus the economy and inequality? Each interview has one main subject."
+  },
+  {
+   "group": "What people wanted to change",
+   "key": "topic_hire",
+   "base": "main_work",
+   "label": "Jobs and hiring",
+   "definition": "Among interviews where work and the economy was the main priority for change, how often was the focus jobs and hiring? Each interview has one main subject."
+  },
+  {
+   "group": "What people wanted to change",
+   "key": "goal_repeat",
+   "base": "goal_count",
+   "label": "Less repetitive work",
+   "definition": "Among interviews prioritizing change in work and the economy with a goal classified, how often was the main goal less repetitive work?"
+  },
+  {
+   "group": "What people wanted to change",
+   "key": "goal_hours",
+   "base": "goal_count",
+   "label": "Less need to work",
+   "definition": "Among interviews prioritizing change in work and the economy with a goal classified, how often was the main goal less need to work?"
+  },
+  {
+   "group": "What people wanted to change",
+   "key": "goal_adopt",
+   "base": "goal_count",
+   "label": "Wider use of AI",
+   "definition": "Among interviews prioritizing change in work and the economy with a goal classified, how often was the main goal wider use of ai?"
+  },
+  {
+   "group": "What people wanted to change",
+   "key": "goal_assist",
+   "base": "goal_count",
+   "label": "Keeping AI in a supporting role",
+   "definition": "Among interviews prioritizing change in work and the economy with a goal classified, how often was the main goal keeping ai in a supporting role?"
+  },
+  {
+   "group": "What people wanted to change",
+   "key": "goal_shares",
+   "base": "goal_count",
+   "label": "Fairer wealth sharing",
+   "definition": "Among interviews prioritizing change in work and the economy with a goal classified, how often was the main goal fairer wealth sharing?"
+  },
+  {
+   "group": "Why protect work and jobs?",
+   "key": "reason_purpose",
+   "base": "reason_count",
+   "label": "Meaningful work",
+   "definition": "Among interviews where work and jobs were the main priority for preservation and a reason was classified, how often was the main reason meaningful work?"
+  },
+  {
+   "group": "Why protect work and jobs?",
+   "key": "reason_control",
+   "base": "reason_count",
+   "label": "Human control",
+   "definition": "Among interviews where work and jobs were the main priority for preservation and a reason was classified, how often was the main reason human control?"
+  },
+  {
+   "group": "Why protect work and jobs?",
+   "key": "reason_contact",
+   "base": "reason_count",
+   "label": "Human connection",
+   "definition": "Among interviews where work and jobs were the main priority for preservation and a reason was classified, how often was the main reason human connection?"
+  },
+  {
+   "group": "Why protect work and jobs?",
+   "key": "reason_mind",
+   "base": "reason_count",
+   "label": "Thinking for ourselves",
+   "definition": "Among interviews where work and jobs were the main priority for preservation and a reason was classified, how often was the main reason thinking for ourselves?"
+  },
+  {
+   "group": "Why protect work and jobs?",
+   "key": "reason_dignity",
+   "base": "reason_count",
+   "label": "Human dignity",
+   "definition": "Among interviews where work and jobs were the main priority for preservation and a reason was classified, how often was the main reason human dignity?"
+  }
+ ]
+}

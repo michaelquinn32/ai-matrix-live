@@ -1,0 +1,32 @@
+---
+const path = Astro.url.pathname.replace(/\/$/, '');
+const tabs = [
+  { href: '/voices', label: 'Overview' },
+  { href: '/voices/education', label: 'Education' },
+  { href: '/voices/employment', label: 'Employment' },
+];
+---
+<nav class="voices-tabs" aria-label="Voices sections">
+  {tabs.map((t) => <a href={t.href} class:list={['voices-tabs__tab', { active: path === t.href }]}>{t.label}</a>)}
+</nav>
+
+<style>
+  .voices-tabs {
+    display: flex;
+    gap: var(--space-xs);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: var(--space-md);
+  }
+  .voices-tabs__tab {
+    padding: 8px 14px;
+    font-size: var(--text-small);
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+  .voices-tabs__tab.active {
+    color: var(--text-primary);
+    border-bottom-color: var(--accent);
+  }
+</style>

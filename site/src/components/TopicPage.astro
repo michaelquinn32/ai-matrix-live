@@ -1,0 +1,289 @@
+---
+import Base from '../layouts/Base.astro';
+import VoicesTabs from './VoicesTabs.astro';
+
+interface Props {
+  topic: string;
+  title: string;
+  description: string;
+}
+const { topic, title, description } = Astro.props;
+---
+<Base title={title} description={description}>
+  <section class="container page-content">
+    <div class="wide frost">
+      <VoicesTabs />
+      <h1>{title}</h1>
+      <p class="lede"><slot /></p>
+
+      <div class="controls">
+        <label>Measure
+          <select id="measure"></select>
+        </label>
+      </div>
+      <p class="definition" id="definition"></p>
+      <div class="stats" id="stats"></div>
+
+      <h2>By country</h2>
+      <div id="chart-map" class="chart"></div>
+      <p class="caption" id="map-caption"></p>
+
+      <h2>Against the matrix</h2>
+      <div id="chart-access" class="chart"></div>
+      <p class="caption">
+        Each dot is a country with at least 200 public interviews and a matrix
+        score. Colour shows the May 2026 stage.
+      </p>
+
+      <h2>Compare two samples</h2>
+      <div class="controls">
+        <label>Sample <select id="sample-a"></select></label>
+        <label>Against <select id="sample-b"></select></label>
+      </div>
+      <div id="chart-compare" class="chart"></div>
+      <p class="caption">All measures in the selected group. Bars start at zero. Hover for counts.</p>
+
+      <h2>The numbers</h2>
+      <div class="table-wrap">
+        <table id="table">
+          <thead><tr><th>Country</th><th>Stage</th><th>Share</th><th>Count</th><th>Base</th><th>Interviews</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p><button id="csv" class="button">Download CSV</button></p>
+
+      <h2>Reading the evidence</h2>
+      <ul>
+        <li>These are voluntary interviews with Claude users. The shares describe this sample, not a country's population.</li>
+        <li>Each measure has its own base: the interviews that answered the relevant question. A share is hidden when fewer than 30 interviews qualify.</li>
+        <li>Countries with fewer than 200 public interviews do not appear on their own. They still count in the world, EU, OECD and Central Asia totals.</li>
+        <li>Anthropic's model assigned the topic labels. Labels can be wrong, and their accuracy may vary by language.</li>
+      </ul>
+
+      <h2>Sources</h2>
+      <ul class="sources">
+        <li>
+          Measures and definitions: Ewan Simpson, AI Interview Atlas, December 2026.
+          We rebuild his counts from the public release and check them against his published tables.
+        </li>
+        <li>
+          Anthropic,
+          <a href="https://institute.anthropic.com/your-thoughts-on-ai/" target="_blank" rel="noopener">Your thoughts on AI</a>,
+          public interview dataset version 1, released December 10, 2026.
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.
+        </li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<script is:inline src="https://cdn.plot.ly/plotly-2.35.3.min.js"></script>
+<script is:inline define:vars={{ topic }}>
+(async function () {
+  var MIN_INTERVIEWS = 200, MIN_BASE = 30;
+  var data, waves, iv;
+  try {
+    var res = await Promise.all([fetch('/data/voices_' + topic + '.json'), fetch('/data/waves.json'), fetch('/data/interviews.json')]);
+    data = await res[0].json(); waves = await res[1].json(); iv = await res[2].json();
+  } catch (err) {
+    console.error('Could not load ' + topic + ' data', err);
+    return;
+  }
+  var wave = waves.filter(function (w) { return w.release === iv.claude_wave; })[0] || { countries: [] };
+  var matrix = {};
+  wave.countries.forEach(function (c) { matrix[c.iso3] = c; });
+
+  var F = {};
+  data.fields.forEach(function (f, i) { F[f] = i; });
+  var regionName = new Intl.DisplayNames(['en'], { type: 'region' });
+  function cname(c) { return c.iso2 === 'XK' ? 'Kosovo' : regionName.of(c.iso2); }
+  var countries = data.countries
+    .filter(function (c) { return c.counts[F.interviews] >= MIN_INTERVIEWS; })
+    .map(function (c) { return { key: c.iso3, iso3: c.iso3, name: cname(c), counts: c.counts, m: matrix[c.iso3] }; })
+    .sort(function (a, b) { return a.name.localeCompare(b.name); });
+  var samples = [{ key: 'ALL', name: data.all.name, counts: data.all.counts }]
+    .concat(data.regions.map(function (r) { return { key: r.code, name: r.name, counts: r.counts }; }))
+    .concat(countries);
+  var byKey = {};
+  samples.forEach(function (s) { byKey[s.key] = s; });
+
+  function share(s, m) {
+    var b = s.counts[F[m.base]];
+    return b >= MIN_BASE ? s.counts[F[m.key]] / b : null;
+  }
+  function pct(v) { return v == null ? '–' : (v * 100).toFixed(1) + '%'; }
+
+  // Measure picker, grouped as in the Atlas.
+  var sel = document.getElementById('measure');
+  var groups = {};
+  data.measures.forEach(function (m, i) {
+    if (!groups[m.group]) {
+      groups[m.group] = document.createElement('optgroup');
+      groups[m.group].label = m.group;
+      sel.appendChild(groups[m.group]);
+    }
+    var o = document.createElement('option');
+    o.value = i; o.textContent = m.label;
+    groups[m.group].appendChild(o);
+  });
+
+  function fill(id, value) {
+    var s = document.getElementById(id);
+    s.innerHTML = '';
+    var add = function (label, list) {
+      var g = document.createElement('optgroup'); g.label = label;
+      list.forEach(function (x) { var o = document.createElement('option'); o.value = x.key; o.textContent = x.name; g.appendChild(o); });
+      s.appendChild(g);
+    };
+    add('Groups', samples.filter(function (x) { return !x.iso3; }));
+    add('Countries', countries);
+    s.value = value;
+  }
+  fill('sample-a', 'USA'); fill('sample-b', 'ALL');
+
+  var STAGE_COLORS = { 'Full Dependency': '#f87171', 'Elite Empowerment': '#fbbf24', 'Passive Dependency': '#60a5fa', 'Full Empowerment': '#34d399' };
+  var FONT = { color: 'rgba(240,237,230,0.95)', family: 'Instrument Sans, system-ui, sans-serif', size: 11 };
+  var MONO = { family: 'JetBrains Mono, monospace', size: 10 };
+  var HOVER = { font: { family: 'JetBrains Mono, monospace', size: 11, color: '#f0ede6' }, bgcolor: 'rgba(10,10,14,0.95)', bordercolor: 'rgba(235,230,220,0.3)' };
+  var GRID = 'rgba(235,230,220,0.06)';
+  var CONFIG = { responsive: true, displayModeBar: false };
+  var isPhone = window.matchMedia('(max-width: 600px)').matches;
+
+  function current() { return data.measures[+sel.value]; }
+
+  function drawStats(m) {
+    document.getElementById('definition').textContent = m.definition;
+    var tiles = [['World', share(byKey.ALL, m)], ['EU-27', share(byKey.EU, m)], ['OECD', share(byKey.OECD, m)], ['Central Asia', share(byKey.XC, m)]];
+    document.getElementById('stats').innerHTML = tiles.map(function (t) {
+      return '<div class="stat"><span class="stat__label">' + t[0] + '</span><span class="stat__value">' + pct(t[1]) + '</span></div>';
+    }).join('');
+  }
+
+  function drawMap(m) {
+    var rows = countries.filter(function (c) { return share(c, m) != null; });
+    Plotly.react('chart-map', [{
+      type: 'choropleth', locationmode: 'ISO-3',
+      locations: rows.map(function (c) { return c.iso3; }),
+      z: rows.map(function (c) { return share(c, m) * 100; }),
+      text: rows.map(function (c) { return c.name; }),
+      customdata: rows.map(function (c) { return [c.counts[F[m.key]], c.counts[F[m.base]]]; }),
+      colorscale: [[0, '#132a33'], [1, '#22d3ee']],
+      marker: { line: { color: '#0f1014', width: 0.5 } },
+      colorbar: { ticksuffix: '%', tickfont: MONO, thickness: 10, len: 0.7 },
+      hovertemplate: '<b>%{text}</b><br>%{z:.1f}%<br>%{customdata[0]} of %{customdata[1]}<extra></extra>',
+    }], {
+      paper_bgcolor: '#16171c', font: FONT, hoverlabel: HOVER, height: isPhone ? 300 : 460,
+      margin: { l: 0, r: 0, t: 0, b: 0 },
+      geo: { bgcolor: '#16171c', showframe: false, showcoastlines: false, showland: true, landcolor: '#24252c',
+        showcountries: true, countrycolor: '#0f1014', projection: { type: 'natural earth' }, lataxis: { range: [-58, 85] } },
+    }, CONFIG);
+    document.getElementById('map-caption').textContent = rows.length + ' countries shown. Grey: fewer than '
+      + MIN_INTERVIEWS + ' interviews, or fewer than ' + MIN_BASE + ' in the base for this measure.';
+  }
+
+  function drawAccess(m) {
+    var rows = countries.filter(function (c) { return c.m && c.m.access_score != null && share(c, m) != null; });
+    Plotly.react('chart-access', [{
+      type: 'scatter', mode: 'markers',
+      x: rows.map(function (c) { return c.m.access_score; }),
+      y: rows.map(function (c) { return share(c, m); }),
+      text: rows.map(function (c) { return c.name; }),
+      customdata: rows.map(function (c) { return [c.m.stage_name, c.counts[F[m.key]], c.counts[F[m.base]]]; }),
+      marker: { size: 9, color: rows.map(function (c) { return STAGE_COLORS[c.m.stage_name] || '#9ca3af'; }), opacity: 0.85, line: { color: '#16171c', width: 1 } },
+      hovertemplate: '<b>%{text}</b> (%{customdata[0]})<br>%{y:.1%}: %{customdata[1]} of %{customdata[2]}<br>Access score: %{x:.2f}<extra></extra>',
+      showlegend: false,
+    }], {
+      plot_bgcolor: '#16171c', paper_bgcolor: '#16171c', font: FONT, hoverlabel: HOVER,
+      margin: { l: 60, r: 20, t: 16, b: 56 }, height: isPhone ? 360 : 440,
+      xaxis: { title: 'Access score, May 2026', tickfont: MONO, gridcolor: GRID, zeroline: false },
+      yaxis: { title: m.label, tickformat: '.0%', tickfont: MONO, gridcolor: GRID, zeroline: false, rangemode: 'tozero' },
+    }, CONFIG);
+  }
+
+  function drawCompare(m) {
+    var a = byKey[document.getElementById('sample-a').value];
+    var b = byKey[document.getElementById('sample-b').value];
+    var list = data.measures.filter(function (x) { return x.group === m.group; }).reverse();
+    var trace = function (s, color) {
+      return {
+        type: 'bar', orientation: 'h', name: s.name,
+        y: list.map(function (x) { return x.label; }),
+        x: list.map(function (x) { var v = share(s, x); return v == null ? null : v; }),
+        customdata: list.map(function (x) { return [s.counts[F[x.key]], s.counts[F[x.base]]]; }),
+        marker: { color: color },
+        hovertemplate: s.name + ': %{x:.1%}<br>%{customdata[0]} of %{customdata[1]}<extra></extra>',
+      };
+    };
+    Plotly.react('chart-compare', [trace(b, 'rgba(235,230,220,0.35)'), trace(a, '#22d3ee')], {
+      plot_bgcolor: '#16171c', paper_bgcolor: '#16171c', font: FONT, hoverlabel: HOVER, barmode: 'group',
+      margin: { l: isPhone ? 140 : 300, r: 20, t: 16, b: 40 }, height: 80 + list.length * 56,
+      xaxis: { tickformat: '.0%', tickfont: MONO, gridcolor: GRID, rangemode: 'tozero' },
+      yaxis: { automargin: true },
+      legend: { orientation: 'h', y: 1.08, traceorder: 'reversed' },
+    }, CONFIG);
+  }
+
+  var tableRows = [];
+  function drawTable(m) {
+    tableRows = countries.map(function (c) {
+      return { name: c.name, stage: c.m ? c.m.stage_name : '', share: share(c, m), k: c.counts[F[m.key]], b: c.counts[F[m.base]], n: c.counts[F.interviews] };
+    }).sort(function (x, y) { return (y.share == null ? -1 : y.share) - (x.share == null ? -1 : x.share); });
+    document.querySelector('#table tbody').innerHTML = tableRows.map(function (r) {
+      return '<tr><td>' + r.name + '</td><td>' + r.stage + '</td><td class="num">' + pct(r.share) + '</td><td class="num">'
+        + r.k + '</td><td class="num">' + r.b + '</td><td class="num">' + r.n + '</td></tr>';
+    }).join('');
+  }
+
+  document.getElementById('csv').addEventListener('click', function () {
+    var m = current();
+    var lines = [['country', 'stage', 'measure', 'count', 'base', 'interviews'].join(',')].concat(tableRows.map(function (r) {
+      return ['"' + r.name + '"', '"' + r.stage + '"', '"' + m.label + '"', r.k, r.b, r.n].join(',');
+    }));
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
+    a.download = 'voices-' + topic + '-' + m.key + '-' + m.base + '.csv';
+    a.click();
+  });
+
+  function draw() {
+    var m = current();
+    drawStats(m); drawMap(m); drawAccess(m); drawCompare(m); drawTable(m);
+  }
+  sel.addEventListener('change', draw);
+  document.getElementById('sample-a').addEventListener('change', function () { drawCompare(current()); });
+  document.getElementById('sample-b').addEventListener('change', function () { drawCompare(current()); });
+  draw();
+})();
+</script>
+
+<style>
+  .page-content { padding-block: var(--space-lg); }
+  .wide { max-width: var(--max-width-chart); margin: 0 auto; }
+  .lede { font-size: var(--text-h3); color: var(--text-secondary); max-width: var(--max-width-prose); }
+  .controls { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin: var(--space-sm) 0; }
+  .controls label { display: flex; flex-direction: column; gap: 4px; font-size: var(--text-small); color: var(--text-muted); }
+  .controls select {
+    background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--border-strong);
+    border-radius: 6px; padding: 6px 8px; font: inherit; font-size: var(--text-body); min-width: 260px; max-width: 100%;
+  }
+  .definition { color: var(--text-secondary); font-size: var(--text-small); max-width: var(--max-width-prose); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-sm); margin: var(--space-md) 0; }
+  .stats :global(.stat) {
+    background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px;
+    padding: var(--space-sm); display: flex; flex-direction: column; gap: 4px;
+  }
+  .stats :global(.stat__label) { font-size: var(--text-small); color: var(--text-muted); }
+  .stats :global(.stat__value) { font-family: var(--font-mono); font-size: var(--text-h3); }
+  .chart { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px; min-width: 0; }
+  .caption { font-size: var(--text-small); color: var(--text-muted); }
+  .table-wrap { max-height: 420px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: var(--text-small); }
+  th, td { padding: 6px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { position: sticky; top: 0; background: var(--bg-elevated); }
+  td.num { font-family: var(--font-mono); text-align: right; }
+  .button {
+    background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--border-strong);
+    border-radius: 6px; padding: 6px 12px; font: inherit; font-size: var(--text-small); cursor: pointer;
+  }
+  .sources li { font-size: var(--text-small); }
+</style>
